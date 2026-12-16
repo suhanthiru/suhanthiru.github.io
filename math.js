@@ -1,82 +1,190 @@
 const MATH = [
   {
-    "slug": "matrix",
-    "title": "3 × 3 matrix multiplication in 22 products",
-    "folder": "3×3 Matrix Multiplication with 22 Products",
-    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
-    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
+    "slug": "erdos-617",
+    "title": "Erdős problem 617",
+    "folder": "Erdos 617",
+    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
+    "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
     "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Laderman.lean"
+      "Proof notes": "finite-proof.md",
+      "Python": "verify24.py"
     },
     "updates": [
       {
-        "at": "2026-12-16T17:49:46.451Z",
-        "text": "The binary search now separates checking the archived coverage tables from rebuilding the search trees. The first check can catch missing cases in the records. Establishing that each search really has no solution requires the full replay.",
-        "file": "binary/replay.py"
+        "at": "2026-12-16T18:18:38.586Z",
+        "text": "The revised neighborhood argument bounds the total degree even when extra vertices remain after deletion. It then chooses vertices from several cliques at once to derive additional conditions on a possible counterexample.",
+        "file": "common.md"
       },
       {
-        "at": "2026-12-16T16:52:05.552Z",
-        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
-        "file": "binary/class484.md"
+        "at": "2026-12-16T17:19:34.234Z",
+        "text": "An alternative approach to the middle range removes the vertices shared by two closed neighborhoods. Counting what remains gives necessary conditions for a smallest obstruction in a variant that allows added edges. Those conditions alone do not rule every obstruction out.",
+        "file": "neighbors.md"
       },
       {
-        "at": "2026-12-16T14:39:17.226Z",
-        "file": "three_poles.md",
-        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
+        "at": "2026-12-16T17:00:18.514Z",
+        "headline": "The finite argument reaches 25 colors",
+        "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review.",
+        "file": "twenty-five.md"
       },
       {
-        "at": "2026-12-16T14:38:13.383Z",
-        "file": "search/projection.tex",
-        "headline": "A shorter formula must leave Laderman’s span",
-        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
+        "at": "2026-12-16T13:52:59.411Z",
+        "file": "twenty-four.md",
+        "headline": "The finite checks reach 24 colors",
+        "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
       },
       {
-        "at": "2026-12-16T14:31:13.341Z",
-        "file": "search/README.md",
-        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
+        "at": "2026-12-15T23:42:00.012Z",
+        "file": "isolation.md",
+        "text": "A color with few edges has little room to connect a full clique to the outside. Counting the edges needed for those connections gives a separate test."
       },
       {
-        "at": "2026-12-16T14:30:42.267Z",
-        "file": "support.py",
-        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
+        "at": "2026-12-15T21:40:41.075Z",
+        "file": "twenty-two.md",
+        "text": "For 22 colors, the calculation rules out 21 parameter sets across 2,834 traces."
       },
       {
-        "at": "2026-12-16T14:23:37.774Z",
-        "file": "collision.py",
-        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
+        "at": "2026-12-15T21:24:20.161Z",
+        "file": "linear.md",
+        "headline": "The large-color argument reaches 1,000",
+        "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
       },
       {
-        "at": "2026-12-16T14:18:45.405Z",
-        "file": "finite/README.md",
-        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
+        "at": "2026-12-15T21:17:56.196Z",
+        "file": "sharper.md",
+        "text": "A missing pair inside a proposed part makes the partition more expensive. Counting how those pairs are distributed strengthens the earlier deletion estimate."
       },
       {
-        "at": "2026-12-16T14:15:58.684Z",
-        "file": "independent.py",
-        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
+        "at": "2026-12-15T20:49:21.529Z",
+        "file": "replacement.md",
+        "text": "Replace one vertex at a time and compare the resulting degree requirements. A candidate that passes the total edge count can still fail a local comparison."
       },
       {
-        "at": "2026-12-16T14:14:22.536Z",
-        "file": "test_checker.py",
-        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
+        "at": "2026-12-15T19:40:22.496Z",
+        "file": "twenty.md",
+        "text": "The calculation for 20 colors reuses the refinements for 19. Checking each edge budget separately shows which steps still depend on the precise value of r."
       },
       {
-        "at": "2026-12-16T14:14:03.155Z",
-        "file": "Laderman.lean",
-        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
+        "at": "2026-12-15T17:46:39.838Z",
+        "file": "finite-proof.md",
+        "text": "Assume every set of r + 1 vertices sees all colors. Each color graph then has a small independence number, forcing it to contain many edges."
       },
       {
-        "at": "2026-12-16T14:11:35.126Z",
-        "file": "checker.py",
-        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
+        "at": "2026-12-15T17:42:43.832Z",
+        "file": "nineteen.md",
+        "text": "At 19 colors, rounding becomes part of the argument. Quantities that look feasible over the reals may be impossible once every count has to be an integer."
+      },
+      {
+        "at": "2026-12-15T15:51:24.103Z",
+        "file": "peeling.md",
+        "text": "Take an independent set of pivots and remove the rows that are already full. The remaining graph inherits a tighter restriction on the size of an independent set."
+      },
+      {
+        "at": "2026-12-15T14:15:25.103Z",
+        "file": "full-lines.md",
+        "text": "Full cliques cannot all be packed independently. Their combined demand for edges puts a ceiling on the number of cases the finite argument has to examine."
       }
     ],
-    "field": "Algebra",
-    "formula": "3 × 3 → 22?",
-    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
-    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
-    "pdf": "papers/matrix.pdf"
+    "field": "Combinatorics",
+    "formula": "r² + 1",
+    "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
+    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters."
+  },
+  {
+    "slug": "ramsey",
+    "title": "Ramsey number R(5,5)",
+    "folder": "Ramsey Number R(5,5)",
+    "question": "How many people guarantee five mutual acquaintances or five mutual strangers? Equivalently, when must a red–blue complete graph contain a single-color clique of size five?",
+    "history": "A coloring on 42 vertices avoids both outcomes. Angeltveit and McKay give an upper bound of 46. The next test is whether a coloring on 43 vertices can also avoid them.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Reduction.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T18:11:26.649Z",
+        "headline": "Triangle extensions narrow the 45-vertex conference case",
+        "text": "In the conference case, every edge belongs to ten triangles of its own color. The draft finds that each such triangle must extend to a four-vertex clique of that color in two, three or four ways. This leaves the existence of a qualifying coloring undecided.",
+        "file": "glue45/regular/README.md"
+      },
+      {
+        "at": "2026-12-16T16:59:53.209Z",
+        "headline": "Two neighborhoods must share at least nine vertices",
+        "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction.",
+        "file": "glue45/README.md"
+      },
+      {
+        "at": "2026-12-16T14:33:05.364Z",
+        "file": "note.tex",
+        "headline": "Two defects are unavoidable under near-cyclic symmetry",
+        "text": "If at least 17 of the 21 distances each have a fixed color, every coloring has at least two defects. The other 172 pairs can vary independently. Less symmetric colorings remain possible."
+      },
+      {
+        "at": "2026-12-16T14:33:04.290Z",
+        "file": "upper/upper.tex",
+        "text": "Fix a pair of vertices and count their common neighbors in the color of their connecting edge. The published census limits which neighborhoods can occur together."
+      },
+      {
+        "at": "2026-12-16T14:32:42.041Z",
+        "file": "structure/structure.tex",
+        "text": "Put the vertices on a circle and group pairs by distance. Letting whole distance classes vary makes it possible to test departures from a symmetric coloring."
+      },
+      {
+        "at": "2026-12-16T14:31:47.760Z",
+        "file": "lower/tabu.tex",
+        "text": "Eight unrestricted searches each try 250,000 edge flips. Counting violated constraints after each flip lets the search move through nearly valid colorings."
+      },
+      {
+        "at": "2026-12-16T14:31:46.789Z",
+        "file": "lower/lower.tex",
+        "text": "Count every monochromatic five-set as a defect. A coloring with zero defects would raise the lower bound."
+      },
+      {
+        "at": "2026-12-16T14:30:53.649Z",
+        "file": "structure/README.md",
+        "text": "Begin with a published partial coloring and relax its fixed distance classes. This asks how much of the initial pattern can be discarded while retaining a tractable search."
+      },
+      {
+        "at": "2026-12-16T14:29:26.378Z",
+        "file": "upper/check-join.js",
+        "text": "Two neighborhood descriptions may describe the same graph with different labels. The independent check tries the symmetries of one side before comparing degree budgets."
+      },
+      {
+        "at": "2026-12-16T14:27:08.129Z",
+        "file": "audit.py",
+        "text": "A separate reader parses the logical clauses from the exported files. It checks the encoded problem independently of the program that generated the search."
+      },
+      {
+        "at": "2026-12-16T14:26:23.504Z",
+        "file": "lower/README.md",
+        "text": "Four cyclic distances can be left completely free. Within this restricted family, an example attaining two defects shows that the lower bound cannot be tightened."
+      },
+      {
+        "at": "2026-12-16T14:20:36.788Z",
+        "file": "structure/challenge.js",
+        "text": "Feed deliberately altered certificates to the verifier. A damaged branch should be rejected before the result of the finite search is trusted."
+      }
+    ],
+    "field": "Combinatorics",
+    "formula": "R(5,5)",
+    "goal": "To establish an exact value N, we need a coloring on N − 1 vertices with no monochromatic five-set and a proof that every coloring on N vertices contains one. The two sides of the argument meet at consecutive orders.",
+    "impact": "A clean coloring on 43 vertices would move the lower bound to 44 immediately. Proving that 43 is the answer requires covering all colorings on 43 vertices, including those with no cyclic symmetry.",
+    "pdf": "papers/ramsey.pdf",
+    "resources": [
+      {
+        "file": "glue45/Gluing.lean"
+      },
+      {
+        "file": "glue45/output/pdf/conference.pdf",
+        "pdf": "papers/ramsey-6c20cd342507.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/overlap.pdf",
+        "pdf": "papers/ramsey-9913a4d4054f.pdf"
+      },
+      {
+        "file": "glue45/regular/Moments.lean"
+      }
+    ]
   },
   {
     "slug": "turan",
@@ -89,6 +197,11 @@ const MATH = [
       "Lean": "lean"
     },
     "updates": [
+      {
+        "at": "2026-12-16T18:05:53.699Z",
+        "text": "The new counting argument selects directed paths of two steps so that every directed four-cycle contains at least one selected path. Weighting a path by the product of its three vertex weights turns this covering problem into a quantitative bound.",
+        "file": "extension/notes/cycles.tex"
+      },
       {
         "at": "2026-12-16T17:46:50.819Z",
         "text": "Under the draft’s split-extension assumptions, equality forces a sequence of balanced layers. Each layer assigns equal mass to the three classes, and the cyclic orientation alternates between successive layers. The argument covers this restricted family.",
@@ -158,94 +271,10 @@ const MATH = [
     "pdf": "papers/turan.pdf",
     "resources": [
       {
+        "file": "extension/lean/Cycles.lean"
+      },
+      {
         "file": "extension/lean/Mixed.lean"
-      }
-    ]
-  },
-  {
-    "slug": "efx",
-    "title": "Fair division among four agents",
-    "folder": "EFX",
-    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
-    "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
-    "sources": {
-      "LaTeX": "four_agents.tex",
-      "Lean": "Lifting.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T17:42:51.984Z",
-        "text": "A Lean replay checks the integer comparisons and logical steps in the ten-good certificates. The argument connecting the initial clauses to fair allocations still needs a separate mathematical justification.",
-        "file": "ten/Replay.lean"
-      },
-      {
-        "at": "2026-12-16T17:11:43.404Z",
-        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison.",
-        "file": "ten/terminal.md"
-      },
-      {
-        "at": "2026-12-16T14:33:24.715Z",
-        "file": "README.md",
-        "text": "Adding copies extends the argument under a lower bound on how much each agent values frequently repeated goods. Arbitrary valuations still pose a problem."
-      },
-      {
-        "at": "2026-12-16T14:32:26.879Z",
-        "file": "four_agents.tex",
-        "headline": "Three types covered through 20 goods",
-        "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
-      },
-      {
-        "at": "2026-12-16T14:25:37.399Z",
-        "file": "allocate_types.py",
-        "text": "When several goods are identical, the search can store how many each person receives. A small table of counts can describe an allocation with thousands of physical items."
-      },
-      {
-        "at": "2026-12-16T14:24:31.341Z",
-        "file": "baseline.py",
-        "text": "Exact rational comparisons keep ties and zero valuations in the search."
-      },
-      {
-        "at": "2026-12-16T14:21:58.214Z",
-        "file": "extension_dual.py",
-        "text": "The alternative check combines inequalities with nonnegative weights. This provides a second way to see why the proposed allocation works across a whole region of valuations."
-      },
-      {
-        "at": "2026-12-16T14:21:21.950Z",
-        "file": "extension.py",
-        "text": "Try to strip off equal batches of identical goods until only a small instance remains. The residual cases need their own certificates before the batches can be restored."
-      },
-      {
-        "at": "2026-12-16T14:16:50.078Z",
-        "file": "sweep.py",
-        "text": "The sweep checks one total number of goods at a time. Keeping those runs separate lets a failed case be traced to a particular size and pattern of multiplicities."
-      },
-      {
-        "at": "2026-12-16T14:14:07.982Z",
-        "file": "replay_atashbar.py",
-        "text": "Replay Atashbar’s case with multiplicities four, three and three. It gives a concrete test of how the decision tree handles several copies of each item."
-      },
-      {
-        "at": "2026-12-16T14:13:11.279Z",
-        "file": "ten_oracle_test.py",
-        "text": "For saved examples, compare the faster search against a direct enumeration of assignments. Disagreement would expose a shortcut that overlooked a possible division."
-      },
-      {
-        "at": "2026-12-16T14:12:33.222Z",
-        "file": "ten_search.py",
-        "text": "Ten individually valued goods no longer fit the three-type reduction. The separate search tracks which comparisons between top choices restrict the possible allocations."
-      }
-    ],
-    "field": "Fair division",
-    "formula": "EFX₀",
-    "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
-    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
-    "pdf": "papers/efx.pdf",
-    "resources": [
-      {
-        "file": "ten/Kernel.lean"
-      },
-      {
-        "file": "ten/Replay.lean"
       }
     ]
   },
@@ -260,6 +289,11 @@ const MATH = [
       "Lean": "formal"
     },
     "updates": [
+      {
+        "at": "2026-12-16T18:02:26.550Z",
+        "text": "A single outcome can now suffice in the draft’s argument. If one outcome of either qutrit measurement has probability at least 68%, the proposed estimate gives a nonnegative correlation gap even when neither distribution is uniform.",
+        "file": "manuscript/peak.tex"
+      },
       {
         "at": "2026-12-16T17:42:42.238Z",
         "headline": "One uniform qutrit measurement suffices in the new argument",
@@ -349,6 +383,11 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-16T17:59:25.974Z",
+        "text": "Increasing the kernel degrees to 14 and 22 still leaves a value of at least 43.06577 in the relaxation with degree-nine edge inequalities. The new witnesses limit this approach to proving an upper bound of 42. They do not construct a packing of 43 balls.",
+        "file": "level2/edge-bound.tex"
+      },
+      {
         "at": "2026-12-16T17:28:13.203Z",
         "text": "The search tests counting inequalities on a numerical distribution of quadruples. A negative value points to a constraint worth adding in the next run. An exact check would still be needed to certify an improved bound.",
         "file": "level2/counts.py"
@@ -426,176 +465,189 @@ const MATH = [
     ]
   },
   {
-    "slug": "erdos-617",
-    "title": "Erdős problem 617",
-    "folder": "Erdos 617",
-    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
-    "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
+    "slug": "efx",
+    "title": "Fair division among four agents",
+    "folder": "EFX",
+    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
+    "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
     "sources": {
-      "Proof notes": "finite-proof.md",
-      "Python": "verify24.py"
+      "LaTeX": "four_agents.tex",
+      "Lean": "Lifting.lean"
     },
     "updates": [
       {
-        "at": "2026-12-16T17:19:34.234Z",
-        "text": "An alternative approach to the middle range removes the vertices shared by two closed neighborhoods. Counting what remains gives necessary conditions for a smallest obstruction in a variant that allows added edges. Those conditions alone do not rule every obstruction out.",
-        "file": "neighbors.md"
+        "at": "2026-12-16T17:58:07.917Z",
+        "text": "A working draft targets all instances with at most ten goods, allowing each good to have its own values. The finite verification is still in progress. The result for three types of goods uses a separate argument.",
+        "file": "ten/ten_goods.tex"
       },
       {
-        "at": "2026-12-16T17:00:18.514Z",
-        "headline": "The finite argument reaches 25 colors",
-        "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review.",
-        "file": "twenty-five.md"
+        "at": "2026-12-16T17:42:51.984Z",
+        "text": "A Lean replay checks the integer comparisons and logical steps in the ten-good certificates. The argument connecting the initial clauses to fair allocations still needs a separate mathematical justification.",
+        "file": "ten/Replay.lean"
       },
       {
-        "at": "2026-12-16T13:52:59.411Z",
-        "file": "twenty-four.md",
-        "headline": "The finite checks reach 24 colors",
-        "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
+        "at": "2026-12-16T17:11:43.404Z",
+        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison.",
+        "file": "ten/terminal.md"
       },
       {
-        "at": "2026-12-15T23:42:00.012Z",
-        "file": "isolation.md",
-        "text": "A color with few edges has little room to connect a full clique to the outside. Counting the edges needed for those connections gives a separate test."
+        "at": "2026-12-16T14:33:24.715Z",
+        "file": "README.md",
+        "text": "Adding copies extends the argument under a lower bound on how much each agent values frequently repeated goods. Arbitrary valuations still pose a problem."
       },
       {
-        "at": "2026-12-15T21:40:41.075Z",
-        "file": "twenty-two.md",
-        "text": "For 22 colors, the calculation rules out 21 parameter sets across 2,834 traces."
+        "at": "2026-12-16T14:32:26.879Z",
+        "file": "four_agents.tex",
+        "headline": "Three types covered through 20 goods",
+        "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
       },
       {
-        "at": "2026-12-15T21:24:20.161Z",
-        "file": "linear.md",
-        "headline": "The large-color argument reaches 1,000",
-        "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
+        "at": "2026-12-16T14:25:37.399Z",
+        "file": "allocate_types.py",
+        "text": "When several goods are identical, the search can store how many each person receives. A small table of counts can describe an allocation with thousands of physical items."
       },
       {
-        "at": "2026-12-15T21:17:56.196Z",
-        "file": "sharper.md",
-        "text": "A missing pair inside a proposed part makes the partition more expensive. Counting how those pairs are distributed strengthens the earlier deletion estimate."
+        "at": "2026-12-16T14:24:31.341Z",
+        "file": "baseline.py",
+        "text": "Exact rational comparisons keep ties and zero valuations in the search."
       },
       {
-        "at": "2026-12-15T20:49:21.529Z",
-        "file": "replacement.md",
-        "text": "Replace one vertex at a time and compare the resulting degree requirements. A candidate that passes the total edge count can still fail a local comparison."
+        "at": "2026-12-16T14:21:58.214Z",
+        "file": "extension_dual.py",
+        "text": "The alternative check combines inequalities with nonnegative weights. This provides a second way to see why the proposed allocation works across a whole region of valuations."
       },
       {
-        "at": "2026-12-15T19:40:22.496Z",
-        "file": "twenty.md",
-        "text": "The calculation for 20 colors reuses the refinements for 19. Checking each edge budget separately shows which steps still depend on the precise value of r."
+        "at": "2026-12-16T14:21:21.950Z",
+        "file": "extension.py",
+        "text": "Try to strip off equal batches of identical goods until only a small instance remains. The residual cases need their own certificates before the batches can be restored."
       },
       {
-        "at": "2026-12-15T17:46:39.838Z",
-        "file": "finite-proof.md",
-        "text": "Assume every set of r + 1 vertices sees all colors. Each color graph then has a small independence number, forcing it to contain many edges."
+        "at": "2026-12-16T14:16:50.078Z",
+        "file": "sweep.py",
+        "text": "The sweep checks one total number of goods at a time. Keeping those runs separate lets a failed case be traced to a particular size and pattern of multiplicities."
       },
       {
-        "at": "2026-12-15T17:42:43.832Z",
-        "file": "nineteen.md",
-        "text": "At 19 colors, rounding becomes part of the argument. Quantities that look feasible over the reals may be impossible once every count has to be an integer."
+        "at": "2026-12-16T14:14:07.982Z",
+        "file": "replay_atashbar.py",
+        "text": "Replay Atashbar’s case with multiplicities four, three and three. It gives a concrete test of how the decision tree handles several copies of each item."
       },
       {
-        "at": "2026-12-15T15:51:24.103Z",
-        "file": "peeling.md",
-        "text": "Take an independent set of pivots and remove the rows that are already full. The remaining graph inherits a tighter restriction on the size of an independent set."
+        "at": "2026-12-16T14:13:11.279Z",
+        "file": "ten_oracle_test.py",
+        "text": "For saved examples, compare the faster search against a direct enumeration of assignments. Disagreement would expose a shortcut that overlooked a possible division."
       },
       {
-        "at": "2026-12-15T14:15:25.103Z",
-        "file": "full-lines.md",
-        "text": "Full cliques cannot all be packed independently. Their combined demand for edges puts a ceiling on the number of cases the finite argument has to examine."
+        "at": "2026-12-16T14:12:33.222Z",
+        "file": "ten_search.py",
+        "text": "Ten individually valued goods no longer fit the three-type reduction. The separate search tracks which comparisons between top choices restrict the possible allocations."
       }
     ],
-    "field": "Combinatorics",
-    "formula": "r² + 1",
-    "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
-    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters."
-  },
-  {
-    "slug": "ramsey",
-    "title": "Ramsey number R(5,5)",
-    "folder": "Ramsey Number R(5,5)",
-    "question": "How many people guarantee five mutual acquaintances or five mutual strangers? Equivalently, when must a red–blue complete graph contain a single-color clique of size five?",
-    "history": "A coloring on 42 vertices avoids both outcomes. Angeltveit and McKay give an upper bound of 46. The next test is whether a coloring on 43 vertices can also avoid them.",
-    "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Reduction.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T16:59:53.209Z",
-        "headline": "Two neighborhoods must share at least nine vertices",
-        "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction.",
-        "file": "glue45/README.md"
-      },
-      {
-        "at": "2026-12-16T14:33:05.364Z",
-        "file": "note.tex",
-        "headline": "Two defects are unavoidable under near-cyclic symmetry",
-        "text": "If at least 17 of the 21 distances each have a fixed color, every coloring has at least two defects. The other 172 pairs can vary independently. Less symmetric colorings remain possible."
-      },
-      {
-        "at": "2026-12-16T14:33:04.290Z",
-        "file": "upper/upper.tex",
-        "text": "Fix a pair of vertices and count their common neighbors in the color of their connecting edge. The published census limits which neighborhoods can occur together."
-      },
-      {
-        "at": "2026-12-16T14:32:42.041Z",
-        "file": "structure/structure.tex",
-        "text": "Put the vertices on a circle and group pairs by distance. Letting whole distance classes vary makes it possible to test departures from a symmetric coloring."
-      },
-      {
-        "at": "2026-12-16T14:31:47.760Z",
-        "file": "lower/tabu.tex",
-        "text": "Eight unrestricted searches each try 250,000 edge flips. Counting violated constraints after each flip lets the search move through nearly valid colorings."
-      },
-      {
-        "at": "2026-12-16T14:31:46.789Z",
-        "file": "lower/lower.tex",
-        "text": "Count every monochromatic five-set as a defect. A coloring with zero defects would raise the lower bound."
-      },
-      {
-        "at": "2026-12-16T14:30:53.649Z",
-        "file": "structure/README.md",
-        "text": "Begin with a published partial coloring and relax its fixed distance classes. This asks how much of the initial pattern can be discarded while retaining a tractable search."
-      },
-      {
-        "at": "2026-12-16T14:29:26.378Z",
-        "file": "upper/check-join.js",
-        "text": "Two neighborhood descriptions may describe the same graph with different labels. The independent check tries the symmetries of one side before comparing degree budgets."
-      },
-      {
-        "at": "2026-12-16T14:27:08.129Z",
-        "file": "audit.py",
-        "text": "A separate reader parses the logical clauses from the exported files. It checks the encoded problem independently of the program that generated the search."
-      },
-      {
-        "at": "2026-12-16T14:26:23.504Z",
-        "file": "lower/README.md",
-        "text": "Four cyclic distances can be left completely free. Within this restricted family, an example attaining two defects shows that the lower bound cannot be tightened."
-      },
-      {
-        "at": "2026-12-16T14:20:36.788Z",
-        "file": "structure/challenge.js",
-        "text": "Feed deliberately altered certificates to the verifier. A damaged branch should be rejected before the result of the finite search is trusted."
-      }
-    ],
-    "field": "Combinatorics",
-    "formula": "R(5,5)",
-    "goal": "To establish an exact value N, we need a coloring on N − 1 vertices with no monochromatic five-set and a proof that every coloring on N vertices contains one. The two sides of the argument meet at consecutive orders.",
-    "impact": "A clean coloring on 43 vertices would move the lower bound to 44 immediately. Proving that 43 is the answer requires covering all colorings on 43 vertices, including those with no cyclic symmetry.",
-    "pdf": "papers/ramsey.pdf",
+    "field": "Fair division",
+    "formula": "EFX₀",
+    "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
+    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
+    "pdf": "papers/efx.pdf",
     "resources": [
       {
-        "file": "glue45/Gluing.lean"
+        "file": "ten/Document.lean"
       },
       {
-        "file": "glue45/output/pdf/overlap.pdf",
-        "pdf": "papers/ramsey-9913a4d4054f.pdf"
+        "file": "ten/Interpretation.lean"
       },
       {
-        "file": "glue45/regular/Moments.lean"
+        "file": "ten/Kernel.lean"
+      },
+      {
+        "file": "ten/Replay.lean"
+      },
+      {
+        "file": "ten/Semantics.lean"
       }
     ]
+  },
+  {
+    "slug": "matrix",
+    "title": "3 × 3 matrix multiplication in 22 products",
+    "folder": "3×3 Matrix Multiplication with 22 Products",
+    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
+    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Laderman.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T17:55:10.851Z",
+        "text": "For the proposed binary collision, the draft limits any line containing an invertible matrix to three factors in the expanded list of 23 terms. The restriction applies separately in each of the three positions and leaves the unrestricted rank question open.",
+        "file": "binary/README.md"
+      },
+      {
+        "at": "2026-12-16T17:49:46.451Z",
+        "text": "The binary search now separates checking the archived coverage tables from rebuilding the search trees. The first check can catch missing cases in the records. Establishing that each search really has no solution requires the full replay.",
+        "file": "binary/replay.py"
+      },
+      {
+        "at": "2026-12-16T16:52:05.552Z",
+        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
+        "file": "binary/class484.md"
+      },
+      {
+        "at": "2026-12-16T14:39:17.226Z",
+        "file": "three_poles.md",
+        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
+      },
+      {
+        "at": "2026-12-16T14:38:13.383Z",
+        "file": "search/projection.tex",
+        "headline": "A shorter formula must leave Laderman’s span",
+        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
+      },
+      {
+        "at": "2026-12-16T14:31:13.341Z",
+        "file": "search/README.md",
+        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
+      },
+      {
+        "at": "2026-12-16T14:30:42.267Z",
+        "file": "support.py",
+        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
+      },
+      {
+        "at": "2026-12-16T14:23:37.774Z",
+        "file": "collision.py",
+        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
+      },
+      {
+        "at": "2026-12-16T14:18:45.405Z",
+        "file": "finite/README.md",
+        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
+      },
+      {
+        "at": "2026-12-16T14:15:58.684Z",
+        "file": "independent.py",
+        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
+      },
+      {
+        "at": "2026-12-16T14:14:22.536Z",
+        "file": "test_checker.py",
+        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
+      },
+      {
+        "at": "2026-12-16T14:14:03.155Z",
+        "file": "Laderman.lean",
+        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
+      },
+      {
+        "at": "2026-12-16T14:11:35.126Z",
+        "file": "checker.py",
+        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
+      }
+    ],
+    "field": "Algebra",
+    "formula": "3 × 3 → 22?",
+    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
+    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
+    "pdf": "papers/matrix.pdf"
   },
   {
     "slug": "packing",
