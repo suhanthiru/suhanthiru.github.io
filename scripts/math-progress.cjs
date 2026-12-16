@@ -74,7 +74,6 @@ function apply() {
   }
   problems.sort((a,b)=>newest(a.updates[0],b.updates[0]));
   fs.writeFileSync("math.js", "const MATH = " + JSON.stringify(problems,null,2) + ";\n");
-  require("./build-math.cjs");
 }
 
 function finish() {
