@@ -56,10 +56,29 @@ function scan() {
   if (!changes.length) console.log("No changes");
 }
 
+// A timeline note cannot upgrade a claim by itself. The scheduled reviewer
+// supplies the scope and evidence after reading the changed source.
+function recordResult(p, entry, at) {
+  if (!entry.result) return;
+  const {status,summary,verification,title,sourceType} = entry.result;
+  if (!["active","partial","proposed"].includes(status)) throw Error("Unsupported research status");
+  for (const str of [summary,verification,title]) {
+    if(typeof str!=="string" || !str.trim() || str.length>620 ||
+       /https?:|@|[\\\r\n]|github_pat_|ghp_/i.test(str)) throw Error("Review public result wording");
+  }
+  if (status==="proposed" && (!/\.(tex|md|pdf|lean)$/i.test(entry.source) ||
+      sourceType!=="full-argument" || !/proposed/i.test(title))) throw Error("A proposed solution needs a complete argument and a qualified title");
+  const record={status,title,summary,verification,at};
+  if(!p.result?.at || p.result.at<=at) p.result={...p.result,...record};
+  const update=p.updates.find(u=>u.at===at);
+  if(update) update.result=record;
+}
+
 function apply() {
   const {files,changes} = read(pending);
   const entries = JSON.parse(fs.readFileSync(0, "utf8"));
-  for (const {source,text,headline} of entries) {
+  for (const entry of entries) {
+    const {source,text,headline}=entry;
     if (!changes.includes(source)) throw Error("Unknown change " + source);
     const p = problems.find(p => source.startsWith(p.slug + "/"));
     const file = path.join("..","Math",p.folder,source.slice(p.slug.length+1));
@@ -70,10 +89,12 @@ function apply() {
     const at = files[source].at;
     if (!p.updates.some(u => u.text === text || (u.at === at && !u.file)))
       p.updates.push({at,headline,text});
+    recordResult(p,entry,at);
     p.updates.sort(newest);
   }
   problems.sort((a,b)=>newest(a.updates[0],b.updates[0]));
   fs.writeFileSync("math.js", "const MATH = " + JSON.stringify(problems,null,2) + ";\n");
+  require("./build-math.cjs");
 }
 
 function finish() {

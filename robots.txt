@@ -1,0 +1,9 @@
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /post/
+
+User-agent: *
+Allow: /
+Disallow: /post/
+
+Sitemap: https://suhanthiru.github.io/sitemap.xml

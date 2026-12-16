@@ -112,7 +112,16 @@ const MATH = [
       {
         "file": "extension/lean/Mixed.lean"
       }
-    ]
+    ],
+    "result": {
+      "status": "partial",
+      "title": "Turán’s tetrahedron conjecture",
+      "summary": "The draft reports an upper bound below 0.557302552175469. It also obtains the conjectured 5/9 within a restricted family of templates.",
+      "verification": "Lean formalizes a conditional reduction. The finite certificate requires separate verification.",
+      "paper": "Six-root curvature tests for the Turán density of the tetrahedron",
+      "at": "2026-12-16T14:34:22.022Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "matrix",
@@ -216,7 +225,16 @@ const MATH = [
     "formula": "3 × 3 → 22?",
     "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
     "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
-    "pdf": "papers/matrix.pdf"
+    "pdf": "papers/matrix.pdf",
+    "result": {
+      "status": "active",
+      "title": "Can 22 products multiply two 3 × 3 matrices?",
+      "summary": "The search rules out families of formulas near Laderman’s construction. It has yet to settle whether 22 products suffice.",
+      "verification": "Lean checks the known 23-product identity.",
+      "paper": "Testing length 22 for 3 × 3 matrix multiplication",
+      "at": "2026-12-16T14:38:13.383Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "efx",
@@ -359,7 +377,16 @@ const MATH = [
       {
         "file": "ten/Wider.lean"
       }
-    ]
+    ],
+    "result": {
+      "status": "partial",
+      "title": "Fair division among four additive agents",
+      "summary": "The draft covers up to 20 goods of at most three types. The general existence question remains open in this work.",
+      "verification": "Lean covers lifting lemmas and certificate checks. The interpretation of the search cases requires additional arguments.",
+      "paper": "Complete EFX for four additive agents with at most three types of goods",
+      "at": "2026-12-16T14:32:26.879Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "erdos-617",
@@ -369,7 +396,7 @@ const MATH = [
     "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
     "sources": {
       "Proof notes": "finite-proof.md",
-      "Python": "verify24.py"
+      "Python": "verify25.py"
     },
     "updates": [
       {
@@ -469,7 +496,15 @@ const MATH = [
     "field": "Combinatorics",
     "formula": "r² + 1",
     "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
-    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters."
+    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters.",
+    "result": {
+      "status": "partial",
+      "title": "Erdős problem 617 on balanced colorings",
+      "summary": "The finite argument reaches 25 colors. A separate line of work addresses large numbers of colors, leaving a range between the two.",
+      "verification": "Python checks the arithmetic. The graph reductions require mathematical review.",
+      "at": "2026-12-16T17:00:18.514Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "quantum",
@@ -597,7 +632,16 @@ const MATH = [
         "file": "output/pdf/sharp-qubit-bound.pdf",
         "pdf": "papers/quantum-f36e9deb7f5d.pdf"
       }
-    ]
+    ],
+    "result": {
+      "status": "partial",
+      "title": "Complementary quantum correlations for a qubit and a qutrit",
+      "summary": "The draft bounds any excess in the two measured correlations by less than 3.507% of the total quantum mutual information. The conjecture would reduce that excess to zero.",
+      "verification": "The Lean files cover selected inequalities and reductions.",
+      "paper": "Complementary quantum correlations for a qubit and a qutrit",
+      "at": "2026-12-16T19:14:02.379Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "kissing",
@@ -703,7 +747,16 @@ const MATH = [
         "file": "level2/edge-bound.pdf",
         "pdf": "papers/kissing-5862e8b19bea.pdf"
       }
-    ]
+    ],
+    "result": {
+      "status": "active",
+      "title": "The kissing number in dimension five",
+      "summary": "The search starts with four arrangements of 40 balls. It studies whether a larger arrangement exists and which upper-bound methods could exclude one.",
+      "verification": "Lean checks the seed arrangements and selected edge inequalities.",
+      "paper": "Kissing in five dimensions",
+      "at": "2026-12-16T14:25:01.406Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "ramsey",
@@ -829,7 +882,16 @@ const MATH = [
       {
         "file": "glue45/regular/Moments.lean"
       }
-    ]
+    ],
+    "result": {
+      "status": "active",
+      "title": "Ramsey number R(5,5)",
+      "summary": "The draft shows that any coloring on 45 vertices avoiding a monochromatic five must have an edge in at most 17 monochromatic four-cliques. The exact Ramsey number remains open in this work.",
+      "verification": "Lean checks selected reductions and counting identities. The searches cover restricted families.",
+      "paper": "Cyclic lengths, vertex replacement and minimum codegrees for R(5,5)",
+      "at": "2026-12-16T19:33:19.670Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "packing",
@@ -903,7 +965,16 @@ const MATH = [
     "formula": "d ≥ 4",
     "goal": "A solution has to produce a proper coloring in which any two fourth-color edges are at least four steps apart in the line graph. Each step moves between edges sharing a vertex. Distances are measured before any edges change color.",
     "impact": "The stronger target is to use exactly as many special edges as a minimum deletion set. For an exception, one has to show that every possible choice of fourth-color edges fails, even if more are allowed.",
-    "pdf": "papers/packing.pdf"
+    "pdf": "papers/packing.pdf",
+    "result": {
+      "status": "proposed",
+      "title": "A proposed proof of the Gastineau–Togni packing conjecture",
+      "summary": "The draft shows how to space fourth-color edges at least four steps apart while using the fewest possible. The Petersen and Tietze graphs are the two exceptions in the connected simple subcubic case.",
+      "verification": "The Lean development covers the main theorem and the two exceptions. The computational census is separate.",
+      "paper": "A minimum fourth color class in packing edge-colorings of subcubic graphs",
+      "at": "2026-12-16T00:04:23.778Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "entropy",
@@ -977,7 +1048,16 @@ const MATH = [
     "formula": "T₈",
     "goal": "A counterexample needs two independent ingredients. The inequality has to describe a genuine boundary face of the entropy cone, and every allowed integer map at the original scale has to fail. Establishing only one would leave the question open.",
     "impact": "The distinction matters for automated proofs. A search confined to the smallest integer coefficients could miss a valid inequality even when the same search succeeds after doubling them.",
-    "pdf": "papers/entropy.pdf"
+    "pdf": "papers/entropy.pdf",
+    "result": {
+      "status": "proposed",
+      "title": "Holographic entropy inequalities and a proposed counterexample to unscaled integer contraction",
+      "summary": "The draft presents an eight-party holographic entropy inequality with no integer contraction at its original scale. Doubling the coefficients permits a map on realizable inputs.",
+      "verification": "The project combines Lean checks for the facet with separate computational certificates for the contraction tests.",
+      "paper": "A holographic facet without an unscaled integer contraction",
+      "at": "2026-12-16T14:09:42.064Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "snark",
@@ -1051,7 +1131,16 @@ const MATH = [
     "formula": "g = 2",
     "goal": "A positive example needs more than a drawing on two handles. It must come from Ulrigg’s prescribed gluing of snarks, with faces meeting in the way a polyhedral embedding requires. Such an example would also obstruct the broader coloring claim.",
     "impact": "A negative answer would have to exclude every choice of starting snarks and every allowed gluing site. It would settle this construction while leaving open the possibility of a different genus-two obstruction.",
-    "pdf": "papers/snark.pdf"
+    "pdf": "papers/snark.pdf",
+    "result": {
+      "status": "partial",
+      "title": "Ulrigg’s genus-two snark construction",
+      "summary": "The draft reduces the search to a marked site on a torus. It leaves open whether such a site exists.",
+      "verification": "The Lean files support local reductions. Size bounds also depend on the catalogues examined.",
+      "paper": "The remaining torus problem",
+      "at": "2026-12-15T23:58:20.261Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "removable",
@@ -1120,7 +1209,16 @@ const MATH = [
     "formula": "G − e",
     "goal": "At every vertex, the flow coming in must match the flow going out, and every remaining edge has to carry a nonzero value. The task is to prove that at least one edge can always be removed while preserving the possibility of such a flow.",
     "impact": "A graph that loses this property after every single deletion would disprove the conjecture. The short-circuit results narrow the search by excluding graphs with a sufficiently short cycle.",
-    "pdf": "papers/removable.pdf"
+    "pdf": "papers/removable.pdf",
+    "result": {
+      "status": "partial",
+      "title": "Removable edges in cubic graphs",
+      "summary": "The draft finds at least two removable edges on every even circuit of length at most 13 and three on every odd circuit of that size.",
+      "verification": "Lean checks the finite inequalities used in the short-circuit argument.",
+      "paper": "Removable edges on short circuits in cubic graphs",
+      "at": "2026-12-15T23:57:01.815Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "tsp",
@@ -1194,7 +1292,16 @@ const MATH = [
     "formula": "4L / 3",
     "goal": "A proof would turn the fractional cost into a guarantee for every metric instance, regardless of the number of cities. If the relaxation costs $300, there must be a tour costing at most $400. The challenge is to explain why that last $100 always buys enough connectivity.",
     "impact": "One metric with a tour minimum above the threshold would settle the question the other way. A costly route produced by a particular algorithm would leave open the possibility of a cheaper tour.",
-    "pdf": "papers/tsp.pdf"
+    "pdf": "papers/tsp.pdf",
+    "result": {
+      "status": "partial",
+      "title": "The 4/3 conjecture for metric traveling salespeople",
+      "summary": "The bound holds in the draft for fractional solutions with up to nine extra support edges. Half-integral solutions reach 18 extra edges.",
+      "verification": "The Lean files address selected steps in the support arguments.",
+      "paper": "The four-thirds bound by support excess",
+      "at": "2026-12-15T23:13:59.470Z",
+      "issued": "2026"
+    }
   },
   {
     "slug": "gradient",
@@ -1263,6 +1370,15 @@ const MATH = [
     "formula": "‖∇f(xₙ)‖",
     "goal": "An exact worst-case formula gives a guarantee after a specified number of steps. Given the step size, smoothness, curvature and starting distance, it tells us how far the final gradient can still be from zero.",
     "impact": "A sharp result needs an example reaching the proposed limit and a proof that no allowed function in any dimension can exceed it. Together they tell us whether a better uniform guarantee would require changing the assumptions or the algorithm.",
-    "pdf": "papers/gradient.pdf"
+    "pdf": "papers/gradient.pdf",
+    "result": {
+      "status": "proposed",
+      "title": "A proposed proof of Taylor–Hendrickx–Glineur’s Conjecture 3",
+      "summary": "The draft gives the largest possible final gradient norm after any number of fixed steps and constructs examples that attain it.",
+      "verification": "The Lean statement covers the final bound for real gradients in arbitrary dimension.",
+      "paper": "The worst-case final gradient norm of fixed-step gradient descent",
+      "at": "2026-12-15T17:59:08.033Z",
+      "issued": "2026"
+    }
   }
 ];
