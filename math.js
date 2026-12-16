@@ -12,7 +12,8 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-16T17:17:03.392Z",
-        "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors."
+        "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors.",
+        "file": "extension/notes/balanced.tex"
       },
       {
         "at": "2026-12-16T14:36:33.038Z",
@@ -70,7 +71,12 @@ const MATH = [
     "formula": "π(K₄³) = 5/9?",
     "goal": "A proof would show that for any fixed margin above 5/9, every sufficiently large collection of triples denser than that threshold contains all four faces of a tetrahedron. Small finite examples can exceed the limiting density.",
     "impact": "To disprove the conjecture, a construction would have to stay above 5/9 by a fixed amount as the number of points grows. An exact result for a bounded family of templates still leaves room for a different construction.",
-    "pdf": "papers/turan.pdf"
+    "pdf": "papers/turan.pdf",
+    "resources": [
+      {
+        "file": "extension/lean/Mixed.lean"
+      }
+    ]
   },
   {
     "slug": "kissing",
@@ -85,7 +91,8 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-16T17:13:45.039Z",
-        "text": "Adding extra constraints around a pair of points still leaves the four-point relaxation above 43.0035 through degree eleven in the family tested. This limits the method while leaving the range of 40 to 43 unchanged."
+        "text": "Adding extra constraints around a pair of points still leaves the four-point relaxation above 43.0035 through degree eleven in the family tested. This limits the method while leaving the range of 40 to 43 unchanged.",
+        "file": "level2/edge-bound.tex"
       },
       {
         "at": "2026-12-16T14:31:36.769Z",
@@ -143,7 +150,16 @@ const MATH = [
     "formula": "40 ≤ K₅ ≤ 43",
     "goal": "Place the contact directions on a unit sphere in five dimensions. Two directions must meet at an angle of at least 60°. A solution needs a configuration of some size N and a proof that N + 1 directions cannot fit.",
     "impact": "A 41-point example would immediately raise the lower bound. To establish that 40 is exact, the argument would have to rule out every 41-point arrangement, including ones with no resemblance to the four known examples.",
-    "pdf": "papers/kissing.pdf"
+    "pdf": "papers/kissing.pdf",
+    "resources": [
+      {
+        "file": "level2/Edge.lean"
+      },
+      {
+        "file": "level2/edge-bound.pdf",
+        "pdf": "papers/kissing-5862e8b19bea.pdf"
+      }
+    ]
   },
   {
     "slug": "efx",
@@ -158,7 +174,8 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-16T17:11:43.404Z",
-        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison."
+        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison.",
+        "file": "ten/terminal.md"
       },
       {
         "at": "2026-12-16T14:33:24.715Z",
@@ -231,7 +248,8 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-16T17:07:21.489Z",
-        "text": "A new sufficient condition uses only the state of the three-level system. When its two measurement distributions reconstruct that state in the proposed way, the draft derives a nonnegative gap without further assumptions on the correlations."
+        "text": "A new sufficient condition uses only the state of the three-level system. When its two measurement distributions reconstruct that state in the proposed way, the draft derives a nonnegative gap without further assumptions on the correlations.",
+        "file": "manuscript/marginal.tex"
       },
       {
         "at": "2026-12-16T16:19:40.346Z",
@@ -289,7 +307,15 @@ const MATH = [
     "formula": "ℂ² ⊗ ℂ³",
     "goal": "The target is a nonnegative gap. Start with all the information the systems share and subtract what the two complementary measurement settings reveal. A proof would show that adding the two readouts never exceeds the original total.",
     "impact": "A single physical state with a rigorously negative gap would disprove the inequality. Near zero, the calculation has to distinguish a genuine violation from numerical noise or an exact equality case.",
-    "pdf": "papers/quantum.pdf"
+    "pdf": "papers/quantum.pdf",
+    "resources": [
+      {
+        "file": "formal/Marginal.lean"
+      },
+      {
+        "file": "formal/Table.lean"
+      }
+    ]
   },
   {
     "slug": "erdos-617",
@@ -305,7 +331,8 @@ const MATH = [
       {
         "at": "2026-12-16T17:00:18.514Z",
         "headline": "The finite argument reaches 25 colors",
-        "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review."
+        "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review.",
+        "file": "twenty-five.md"
       },
       {
         "at": "2026-12-16T13:52:59.411Z",
@@ -384,7 +411,8 @@ const MATH = [
       {
         "at": "2026-12-16T16:59:53.209Z",
         "headline": "Two neighborhoods must share at least nine vertices",
-        "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction."
+        "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction.",
+        "file": "glue45/README.md"
       },
       {
         "at": "2026-12-16T14:33:05.364Z",
@@ -442,7 +470,16 @@ const MATH = [
     "formula": "R(5,5)",
     "goal": "To establish an exact value N, we need a coloring on N − 1 vertices with no monochromatic five-set and a proof that every coloring on N vertices contains one. The two sides of the argument meet at consecutive orders.",
     "impact": "A clean coloring on 43 vertices would move the lower bound to 44 immediately. Proving that 43 is the answer requires covering all colorings on 43 vertices, including those with no cyclic symmetry.",
-    "pdf": "papers/ramsey.pdf"
+    "pdf": "papers/ramsey.pdf",
+    "resources": [
+      {
+        "file": "glue45/Gluing.lean"
+      },
+      {
+        "file": "glue45/output/pdf/overlap.pdf",
+        "pdf": "papers/ramsey-9913a4d4054f.pdf"
+      }
+    ]
   },
   {
     "slug": "matrix",
@@ -457,7 +494,8 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-16T16:52:05.552Z",
-        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle."
+        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
+        "file": "binary/class484.md"
       },
       {
         "at": "2026-12-16T14:39:17.226Z",

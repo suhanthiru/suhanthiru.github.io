@@ -542,6 +542,13 @@ function renderProblem(slug) {
     links.append(el("a", { href: mathSource(p, file), text }));
   }
   links.append(el("a", { href: mathSource(p), text: "Project files" }));
+  for (const resource of p.resources || []) {
+    const name = resource.file.split("/").pop();
+    const text = resource.pdf
+      ? name.replace(/\.pdf$/i, "").replace(/[-_]/g, " ").replace(/^./, c => c.toUpperCase()) + " (PDF)"
+      : "Lean · " + name.replace(/\.lean$/i, "");
+    links.append(el("a", { href: resource.pdf || mathSource(p, resource.file), text }));
+  }
   const log = el("section", { class: "research-log" },
     el("div", { class: "log-intro" }, el("h2", { text: "Research timeline" }),
       el("p", { class: "meta", text: "These entries summarize AI-assisted drafts and experiments. Times reflect research file updates. Linked dates open the published source." })));
