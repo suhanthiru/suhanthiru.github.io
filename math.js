@@ -1,143 +1,5 @@
 const MATH = [
   {
-    "slug": "quantum",
-    "title": "Qubit–qutrit quantum correlations",
-    "folder": "Qubit–Qutrit Quantum Correlations",
-    "question": "Measure a two-level and a three-level quantum system in two complementary ways. Can the sum of the two measured correlations exceed the total quantum mutual information?",
-    "history": "The complementary correlations conjecture compares what different measurements reveal about the same state. In dimensions two and three, the draft reduces the choice of bases to standard and Fourier measurements.",
-    "sources": {
-      "LaTeX": "manuscript/main.tex",
-      "Lean": "formal"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T16:19:40.346Z",
-        "file": "manuscript/main.tex",
-        "headline": "Two families satisfy the correlation bound",
-        "text": "The manuscript covers mixtures of two product states and states classical in any qutrit basis. A negative gap for a general state would still overturn the conjecture."
-      },
-      {
-        "at": "2026-12-15T21:08:17.159Z",
-        "file": "manuscript/commuting.tex",
-        "text": "The two measurement tables need not match. The extension studies when the observables still have enough shared structure for the earlier comparison to apply."
-      },
-      {
-        "at": "2026-12-15T19:06:37.793Z",
-        "file": "manuscript/qubit.tex",
-        "text": "The curvature calculation on the qubit side also works when the second system has more than three levels."
-      },
-      {
-        "at": "2026-12-15T19:04:40.694Z",
-        "file": "manuscript/minima.tex",
-        "text": "A putative negative minimum might lie on the boundary of the state space. Zero eigenvalues and empty cells in the measurement tables need separate treatment there."
-      },
-      {
-        "at": "2026-12-15T18:44:17.707Z",
-        "file": "manuscript/line.tex",
-        "text": "A mixture of two product states gives a single mixing parameter. Varying that parameter lets the proof compare entropy along a line."
-      },
-      {
-        "at": "2026-12-15T18:00:04.372Z",
-        "file": "manuscript/gibbs.tex",
-        "text": "Hold the observed measurement data fixed and maximize entropy. The resulting formulation leaves just four independent interaction parameters in the Hamiltonian."
-      },
-      {
-        "at": "2026-12-15T17:24:04.055Z",
-        "file": "manuscript/dual.tex",
-        "text": "Recast the inequality as a global optimization test. This separates the question about all physical states from the local curvature calculation along one family."
-      },
-      {
-        "at": "2026-12-15T16:20:25.966Z",
-        "file": "manuscript/equality.tex",
-        "text": "If one qubit measurement gives equally likely outcomes, an existing inequality applies. Examining when equality occurs helps identify states near which a numerical search could be misleading."
-      },
-      {
-        "at": "2026-12-15T15:18:52.531Z",
-        "file": "manuscript/anchors.tex",
-        "text": "At a product state the systems share no information. Perturbing such a state tests how the two measured correlations grow relative to the total correlation."
-      },
-      {
-        "at": "2026-12-15T15:17:36.246Z",
-        "file": "manuscript/covariance.tex",
-        "text": "Two qutrit observables diagonal in different bases need not vary independently. A sharp covariance inequality limits the simultaneous fluctuations available to both measurements."
-      }
-    ],
-    "field": "Quantum information",
-    "formula": "ℂ² ⊗ ℂ³",
-    "goal": "The target is a nonnegative gap. Start with all the information the systems share and subtract what the two complementary measurement settings reveal. A proof would show that adding the two readouts never exceeds the original total.",
-    "impact": "A single physical state with a rigorously negative gap would disprove the inequality. Near zero, the calculation has to distinguish a genuine violation from numerical noise or an exact equality case.",
-    "pdf": "papers/quantum.pdf"
-  },
-  {
-    "slug": "matrix",
-    "title": "3 × 3 matrix multiplication in 22 products",
-    "folder": "3×3 Matrix Multiplication with 22 Products",
-    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
-    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
-    "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Laderman.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T14:39:17.226Z",
-        "file": "three_poles.md",
-        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
-      },
-      {
-        "at": "2026-12-16T14:38:13.383Z",
-        "file": "search/projection.tex",
-        "headline": "A shorter formula must leave Laderman’s span",
-        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
-      },
-      {
-        "at": "2026-12-16T14:31:13.341Z",
-        "file": "search/README.md",
-        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
-      },
-      {
-        "at": "2026-12-16T14:30:42.267Z",
-        "file": "support.py",
-        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
-      },
-      {
-        "at": "2026-12-16T14:23:37.774Z",
-        "file": "collision.py",
-        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
-      },
-      {
-        "at": "2026-12-16T14:18:45.405Z",
-        "file": "finite/README.md",
-        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
-      },
-      {
-        "at": "2026-12-16T14:15:58.684Z",
-        "file": "independent.py",
-        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
-      },
-      {
-        "at": "2026-12-16T14:14:22.536Z",
-        "file": "test_checker.py",
-        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
-      },
-      {
-        "at": "2026-12-16T14:14:03.155Z",
-        "file": "Laderman.lean",
-        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
-      },
-      {
-        "at": "2026-12-16T14:11:35.126Z",
-        "file": "checker.py",
-        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
-      }
-    ],
-    "field": "Algebra",
-    "formula": "3 × 3 → 22?",
-    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
-    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
-    "pdf": "papers/matrix.pdf"
-  },
-  {
     "slug": "turan",
     "title": "Turán’s tetrahedron conjecture",
     "folder": "Turán’s Tetrahedron Conjecture",
@@ -148,6 +10,10 @@ const MATH = [
       "Lean": "lean"
     },
     "updates": [
+      {
+        "at": "2026-12-16T17:17:03.392Z",
+        "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors."
+      },
       {
         "at": "2026-12-16T14:36:33.038Z",
         "file": "README.md",
@@ -207,6 +73,79 @@ const MATH = [
     "pdf": "papers/turan.pdf"
   },
   {
+    "slug": "kissing",
+    "title": "The kissing number in dimension five",
+    "folder": "Kissing Number in Dimension Five",
+    "question": "How many identical balls can touch one central ball of the same size in five dimensions without overlapping?",
+    "history": "The project starts with four known arrangements of 40 balls and an upper bound of 43 reported by Tomar. The search for a 41st ball runs alongside an audit of the upper bound.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Seeds.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T17:13:45.039Z",
+        "text": "Adding extra constraints around a pair of points still leaves the four-point relaxation above 43.0035 through degree eleven in the family tested. This limits the method while leaving the range of 40 to 43 unchanged."
+      },
+      {
+        "at": "2026-12-16T14:31:36.769Z",
+        "file": "README.md",
+        "text": "The audit covers the kernel data and one full matrix block. The search found no 41-point configuration, which leaves its existence undecided."
+      },
+      {
+        "at": "2026-12-16T14:29:25.780Z",
+        "file": "paired/robust.tex",
+        "text": "What if the sixth pair is almost opposite? The robust version of the argument keeps an explicit margin so a small perturbation cannot escape the test."
+      },
+      {
+        "at": "2026-12-16T14:25:41.969Z",
+        "file": "universal/audit.tex",
+        "text": "Four-point weights carry information lost when looking at triples alone. The audit derives two constraints using the sum of all the direction vectors."
+      },
+      {
+        "at": "2026-12-16T14:25:01.406Z",
+        "file": "barrier/proof.tex",
+        "headline": "A limit to what three-point tests can prove",
+        "text": "The three-point relaxation studied in the note permits a value of 44.7 at every degree. Increasing the degree alone cannot give an upper bound of 43."
+      },
+      {
+        "at": "2026-12-16T14:24:13.797Z",
+        "file": "paired/expansion.tex",
+        "text": "Assume a configuration of 43 contains five opposite pairs. Connect two of the remaining 33 directions when their inner product is sufficiently negative, then study the neighbors each one needs."
+      },
+      {
+        "at": "2026-12-16T14:22:53.895Z",
+        "file": "audit_snap.py",
+        "text": "Widen the input intervals and rerun part of the archived checker. This tests how sensitive a verification step is to the original numerical boxes."
+      },
+      {
+        "at": "2026-12-16T14:21:31.483Z",
+        "file": "search/overlap.tex",
+        "text": "Start from a known arrangement of 40 and ask how many original points could survive in a larger code. This measures the limits of improving a seed through local edits."
+      },
+      {
+        "at": "2026-12-16T14:19:44.548Z",
+        "file": "Seeds.lean",
+        "text": "Integer and rational arithmetic and a Lean proof check the distances in all four 40-point arrangements."
+      },
+      {
+        "at": "2026-12-16T14:17:51.053Z",
+        "file": "paired/orthant.tex",
+        "text": "Each opposite pair defines a line through the center. The signs of the projections onto those five lines divide the remaining points into groups that can be compared."
+      },
+      {
+        "at": "2026-12-16T14:11:23.149Z",
+        "file": "seeds.py",
+        "text": "Generate the four reference arrangements from their coordinate descriptions. Exact coordinates make it possible to distinguish genuine contact from a rounded numerical near miss."
+      }
+    ],
+    "field": "Geometry",
+    "formula": "40 ≤ K₅ ≤ 43",
+    "goal": "Place the contact directions on a unit sphere in five dimensions. Two directions must meet at an angle of at least 60°. A solution needs a configuration of some size N and a proof that N + 1 directions cannot fit.",
+    "impact": "A 41-point example would immediately raise the lower bound. To establish that 40 is exact, the argument would have to rule out every 41-point arrangement, including ones with no resemblance to the four known examples.",
+    "pdf": "papers/kissing.pdf"
+  },
+  {
     "slug": "efx",
     "title": "Fair division among four agents",
     "folder": "EFX",
@@ -217,6 +156,10 @@ const MATH = [
       "Lean": "Lifting.lean"
     },
     "updates": [
+      {
+        "at": "2026-12-16T17:11:43.404Z",
+        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison."
+      },
       {
         "at": "2026-12-16T14:33:24.715Z",
         "file": "README.md",
@@ -276,6 +219,158 @@ const MATH = [
     "pdf": "papers/efx.pdf"
   },
   {
+    "slug": "quantum",
+    "title": "Qubit–qutrit quantum correlations",
+    "folder": "Qubit–Qutrit Quantum Correlations",
+    "question": "Measure a two-level and a three-level quantum system in two complementary ways. Can the sum of the two measured correlations exceed the total quantum mutual information?",
+    "history": "The complementary correlations conjecture compares what different measurements reveal about the same state. In dimensions two and three, the draft reduces the choice of bases to standard and Fourier measurements.",
+    "sources": {
+      "LaTeX": "manuscript/main.tex",
+      "Lean": "formal"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T17:07:21.489Z",
+        "text": "A new sufficient condition uses only the state of the three-level system. When its two measurement distributions reconstruct that state in the proposed way, the draft derives a nonnegative gap without further assumptions on the correlations."
+      },
+      {
+        "at": "2026-12-16T16:19:40.346Z",
+        "file": "manuscript/main.tex",
+        "headline": "Two families satisfy the correlation bound",
+        "text": "The manuscript covers mixtures of two product states and states classical in any qutrit basis. A negative gap for a general state would still overturn the conjecture."
+      },
+      {
+        "at": "2026-12-15T21:08:17.159Z",
+        "file": "manuscript/commuting.tex",
+        "text": "The two measurement tables need not match. The extension studies when the observables still have enough shared structure for the earlier comparison to apply."
+      },
+      {
+        "at": "2026-12-15T19:06:37.793Z",
+        "file": "manuscript/qubit.tex",
+        "text": "The curvature calculation on the qubit side also works when the second system has more than three levels."
+      },
+      {
+        "at": "2026-12-15T19:04:40.694Z",
+        "file": "manuscript/minima.tex",
+        "text": "A putative negative minimum might lie on the boundary of the state space. Zero eigenvalues and empty cells in the measurement tables need separate treatment there."
+      },
+      {
+        "at": "2026-12-15T18:44:17.707Z",
+        "file": "manuscript/line.tex",
+        "text": "A mixture of two product states gives a single mixing parameter. Varying that parameter lets the proof compare entropy along a line."
+      },
+      {
+        "at": "2026-12-15T18:00:04.372Z",
+        "file": "manuscript/gibbs.tex",
+        "text": "Hold the observed measurement data fixed and maximize entropy. The resulting formulation leaves just four independent interaction parameters in the Hamiltonian."
+      },
+      {
+        "at": "2026-12-15T17:24:04.055Z",
+        "file": "manuscript/dual.tex",
+        "text": "Recast the inequality as a global optimization test. This separates the question about all physical states from the local curvature calculation along one family."
+      },
+      {
+        "at": "2026-12-15T16:20:25.966Z",
+        "file": "manuscript/equality.tex",
+        "text": "If one qubit measurement gives equally likely outcomes, an existing inequality applies. Examining when equality occurs helps identify states near which a numerical search could be misleading."
+      },
+      {
+        "at": "2026-12-15T15:18:52.531Z",
+        "file": "manuscript/anchors.tex",
+        "text": "At a product state the systems share no information. Perturbing such a state tests how the two measured correlations grow relative to the total correlation."
+      },
+      {
+        "at": "2026-12-15T15:17:36.246Z",
+        "file": "manuscript/covariance.tex",
+        "text": "Two qutrit observables diagonal in different bases need not vary independently. A sharp covariance inequality limits the simultaneous fluctuations available to both measurements."
+      }
+    ],
+    "field": "Quantum information",
+    "formula": "ℂ² ⊗ ℂ³",
+    "goal": "The target is a nonnegative gap. Start with all the information the systems share and subtract what the two complementary measurement settings reveal. A proof would show that adding the two readouts never exceeds the original total.",
+    "impact": "A single physical state with a rigorously negative gap would disprove the inequality. Near zero, the calculation has to distinguish a genuine violation from numerical noise or an exact equality case.",
+    "pdf": "papers/quantum.pdf"
+  },
+  {
+    "slug": "erdos-617",
+    "title": "Erdős problem 617",
+    "folder": "Erdos 617",
+    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
+    "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
+    "sources": {
+      "Proof notes": "finite-proof.md",
+      "Python": "verify24.py"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T17:00:18.514Z",
+        "headline": "The finite argument reaches 25 colors",
+        "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review."
+      },
+      {
+        "at": "2026-12-16T13:52:59.411Z",
+        "file": "twenty-four.md",
+        "headline": "The finite checks reach 24 colors",
+        "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
+      },
+      {
+        "at": "2026-12-15T23:42:00.012Z",
+        "file": "isolation.md",
+        "text": "A color with few edges has little room to connect a full clique to the outside. Counting the edges needed for those connections gives a separate test."
+      },
+      {
+        "at": "2026-12-15T21:40:41.075Z",
+        "file": "twenty-two.md",
+        "text": "For 22 colors, the calculation rules out 21 parameter sets across 2,834 traces."
+      },
+      {
+        "at": "2026-12-15T21:24:20.161Z",
+        "file": "linear.md",
+        "headline": "The large-color argument reaches 1,000",
+        "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
+      },
+      {
+        "at": "2026-12-15T21:17:56.196Z",
+        "file": "sharper.md",
+        "text": "A missing pair inside a proposed part makes the partition more expensive. Counting how those pairs are distributed strengthens the earlier deletion estimate."
+      },
+      {
+        "at": "2026-12-15T20:49:21.529Z",
+        "file": "replacement.md",
+        "text": "Replace one vertex at a time and compare the resulting degree requirements. A candidate that passes the total edge count can still fail a local comparison."
+      },
+      {
+        "at": "2026-12-15T19:40:22.496Z",
+        "file": "twenty.md",
+        "text": "The calculation for 20 colors reuses the refinements for 19. Checking each edge budget separately shows which steps still depend on the precise value of r."
+      },
+      {
+        "at": "2026-12-15T17:46:39.838Z",
+        "file": "finite-proof.md",
+        "text": "Assume every set of r + 1 vertices sees all colors. Each color graph then has a small independence number, forcing it to contain many edges."
+      },
+      {
+        "at": "2026-12-15T17:42:43.832Z",
+        "file": "nineteen.md",
+        "text": "At 19 colors, rounding becomes part of the argument. Quantities that look feasible over the reals may be impossible once every count has to be an integer."
+      },
+      {
+        "at": "2026-12-15T15:51:24.103Z",
+        "file": "peeling.md",
+        "text": "Take an independent set of pivots and remove the rows that are already full. The remaining graph inherits a tighter restriction on the size of an independent set."
+      },
+      {
+        "at": "2026-12-15T14:15:25.103Z",
+        "file": "full-lines.md",
+        "text": "Full cliques cannot all be packed independently. Their combined demand for edges puts a ceiling on the number of cases the finite argument has to examine."
+      }
+    ],
+    "field": "Combinatorics",
+    "formula": "r² + 1",
+    "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
+    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters."
+  },
+  {
     "slug": "ramsey",
     "title": "Ramsey number R(5,5)",
     "folder": "Ramsey Number R(5,5)",
@@ -286,6 +381,11 @@ const MATH = [
       "Lean": "Reduction.lean"
     },
     "updates": [
+      {
+        "at": "2026-12-16T16:59:53.209Z",
+        "headline": "Two neighborhoods must share at least nine vertices",
+        "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction."
+      },
       {
         "at": "2026-12-16T14:33:05.364Z",
         "file": "note.tex",
@@ -345,73 +445,77 @@ const MATH = [
     "pdf": "papers/ramsey.pdf"
   },
   {
-    "slug": "kissing",
-    "title": "The kissing number in dimension five",
-    "folder": "Kissing Number in Dimension Five",
-    "question": "How many identical balls can touch one central ball of the same size in five dimensions without overlapping?",
-    "history": "The project starts with four known arrangements of 40 balls and an upper bound of 43 reported by Tomar. The search for a 41st ball runs alongside an audit of the upper bound.",
+    "slug": "matrix",
+    "title": "3 × 3 matrix multiplication in 22 products",
+    "folder": "3×3 Matrix Multiplication with 22 Products",
+    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
+    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
     "sources": {
       "LaTeX": "note.tex",
-      "Lean": "Seeds.lean"
+      "Lean": "Laderman.lean"
     },
     "updates": [
       {
-        "at": "2026-12-16T14:31:36.769Z",
-        "file": "README.md",
-        "text": "The audit covers the kernel data and one full matrix block. The search found no 41-point configuration, which leaves its existence undecided."
+        "at": "2026-12-16T16:52:05.552Z",
+        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle."
       },
       {
-        "at": "2026-12-16T14:29:25.780Z",
-        "file": "paired/robust.tex",
-        "text": "What if the sixth pair is almost opposite? The robust version of the argument keeps an explicit margin so a small perturbation cannot escape the test."
+        "at": "2026-12-16T14:39:17.226Z",
+        "file": "three_poles.md",
+        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
       },
       {
-        "at": "2026-12-16T14:25:41.969Z",
-        "file": "universal/audit.tex",
-        "text": "Four-point weights carry information lost when looking at triples alone. The audit derives two constraints using the sum of all the direction vectors."
+        "at": "2026-12-16T14:38:13.383Z",
+        "file": "search/projection.tex",
+        "headline": "A shorter formula must leave Laderman’s span",
+        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
       },
       {
-        "at": "2026-12-16T14:25:01.406Z",
-        "file": "barrier/proof.tex",
-        "headline": "A limit to what three-point tests can prove",
-        "text": "The three-point relaxation studied in the note permits a value of 44.7 at every degree. Increasing the degree alone cannot give an upper bound of 43."
+        "at": "2026-12-16T14:31:13.341Z",
+        "file": "search/README.md",
+        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
       },
       {
-        "at": "2026-12-16T14:24:13.797Z",
-        "file": "paired/expansion.tex",
-        "text": "Assume a configuration of 43 contains five opposite pairs. Connect two of the remaining 33 directions when their inner product is sufficiently negative, then study the neighbors each one needs."
+        "at": "2026-12-16T14:30:42.267Z",
+        "file": "support.py",
+        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
       },
       {
-        "at": "2026-12-16T14:22:53.895Z",
-        "file": "audit_snap.py",
-        "text": "Widen the input intervals and rerun part of the archived checker. This tests how sensitive a verification step is to the original numerical boxes."
+        "at": "2026-12-16T14:23:37.774Z",
+        "file": "collision.py",
+        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
       },
       {
-        "at": "2026-12-16T14:21:31.483Z",
-        "file": "search/overlap.tex",
-        "text": "Start from a known arrangement of 40 and ask how many original points could survive in a larger code. This measures the limits of improving a seed through local edits."
+        "at": "2026-12-16T14:18:45.405Z",
+        "file": "finite/README.md",
+        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
       },
       {
-        "at": "2026-12-16T14:19:44.548Z",
-        "file": "Seeds.lean",
-        "text": "Integer and rational arithmetic and a Lean proof check the distances in all four 40-point arrangements."
+        "at": "2026-12-16T14:15:58.684Z",
+        "file": "independent.py",
+        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
       },
       {
-        "at": "2026-12-16T14:17:51.053Z",
-        "file": "paired/orthant.tex",
-        "text": "Each opposite pair defines a line through the center. The signs of the projections onto those five lines divide the remaining points into groups that can be compared."
+        "at": "2026-12-16T14:14:22.536Z",
+        "file": "test_checker.py",
+        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
       },
       {
-        "at": "2026-12-16T14:11:23.149Z",
-        "file": "seeds.py",
-        "text": "Generate the four reference arrangements from their coordinate descriptions. Exact coordinates make it possible to distinguish genuine contact from a rounded numerical near miss."
+        "at": "2026-12-16T14:14:03.155Z",
+        "file": "Laderman.lean",
+        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
+      },
+      {
+        "at": "2026-12-16T14:11:35.126Z",
+        "file": "checker.py",
+        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
       }
     ],
-    "field": "Geometry",
-    "formula": "40 ≤ K₅ ≤ 43",
-    "goal": "Place the contact directions on a unit sphere in five dimensions. Two directions must meet at an angle of at least 60°. A solution needs a configuration of some size N and a proof that N + 1 directions cannot fit.",
-    "impact": "A 41-point example would immediately raise the lower bound. To establish that 40 is exact, the argument would have to rule out every 41-point arrangement, including ones with no resemblance to the four known examples.",
-    "pdf": "papers/kissing.pdf"
+    "field": "Algebra",
+    "formula": "3 × 3 → 22?",
+    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
+    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
+    "pdf": "papers/matrix.pdf"
   },
   {
     "slug": "packing",
@@ -777,80 +881,6 @@ const MATH = [
     "goal": "A proof would turn the fractional cost into a guarantee for every metric instance, regardless of the number of cities. If the relaxation costs $300, there must be a tour costing at most $400. The challenge is to explain why that last $100 always buys enough connectivity.",
     "impact": "One metric with a tour minimum above the threshold would settle the question the other way. A costly route produced by a particular algorithm would leave open the possibility of a cheaper tour.",
     "pdf": "papers/tsp.pdf"
-  },
-  {
-    "slug": "erdos-617",
-    "title": "Erdős problem 617",
-    "folder": "Erdos 617",
-    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
-    "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
-    "sources": {
-      "Proof notes": "finite-proof.md",
-      "Python": "verify24.py"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T13:52:59.411Z",
-        "file": "twenty-four.md",
-        "headline": "The finite checks reach 24 colors",
-        "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
-      },
-      {
-        "at": "2026-12-15T23:42:00.012Z",
-        "file": "isolation.md",
-        "text": "A color with few edges has little room to connect a full clique to the outside. Counting the edges needed for those connections gives a separate test."
-      },
-      {
-        "at": "2026-12-15T21:40:41.075Z",
-        "file": "twenty-two.md",
-        "text": "For 22 colors, the calculation rules out 21 parameter sets across 2,834 traces."
-      },
-      {
-        "at": "2026-12-15T21:24:20.161Z",
-        "file": "linear.md",
-        "headline": "The large-color argument reaches 1,000",
-        "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
-      },
-      {
-        "at": "2026-12-15T21:17:56.196Z",
-        "file": "sharper.md",
-        "text": "A missing pair inside a proposed part makes the partition more expensive. Counting how those pairs are distributed strengthens the earlier deletion estimate."
-      },
-      {
-        "at": "2026-12-15T20:49:21.529Z",
-        "file": "replacement.md",
-        "text": "Replace one vertex at a time and compare the resulting degree requirements. A candidate that passes the total edge count can still fail a local comparison."
-      },
-      {
-        "at": "2026-12-15T19:40:22.496Z",
-        "file": "twenty.md",
-        "text": "The calculation for 20 colors reuses the refinements for 19. Checking each edge budget separately shows which steps still depend on the precise value of r."
-      },
-      {
-        "at": "2026-12-15T17:46:39.838Z",
-        "file": "finite-proof.md",
-        "text": "Assume every set of r + 1 vertices sees all colors. Each color graph then has a small independence number, forcing it to contain many edges."
-      },
-      {
-        "at": "2026-12-15T17:42:43.832Z",
-        "file": "nineteen.md",
-        "text": "At 19 colors, rounding becomes part of the argument. Quantities that look feasible over the reals may be impossible once every count has to be an integer."
-      },
-      {
-        "at": "2026-12-15T15:51:24.103Z",
-        "file": "peeling.md",
-        "text": "Take an independent set of pivots and remove the rows that are already full. The remaining graph inherits a tighter restriction on the size of an independent set."
-      },
-      {
-        "at": "2026-12-15T14:15:25.103Z",
-        "file": "full-lines.md",
-        "text": "Full cliques cannot all be packed independently. Their combined demand for edges puts a ceiling on the number of cases the finite argument has to examine."
-      }
-    ],
-    "field": "Combinatorics",
-    "formula": "r² + 1",
-    "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
-    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters."
   },
   {
     "slug": "gradient",

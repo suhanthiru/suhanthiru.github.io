@@ -178,10 +178,10 @@ footer a { color: var(--muted); }
 .log-entries { --date-width: calc(var(--gutter) - var(--space)); position: relative; }
 .log-entries::before { content: ""; position: absolute; inset-block: 0; left: var(--date-width); width: 1px; background: var(--line); }
 .update { display: grid; grid-template-columns: var(--date-width) minmax(0, 1fr) var(--gutter); align-items: start; padding-block: 19px; }
-.update a { text-align: right; padding-right: var(--space); text-decoration: none; line-height: 1.5; margin-top: 3px; }
+.update a, .update .stamp { text-align: right; padding-right: var(--space); text-decoration: none; line-height: 1.5; margin-top: 3px; }
 .update a:hover { color: var(--link); text-decoration: underline; }
 .update time span { display: block; }
-.update > div { padding-left: var(--space); }
+.update > div:last-child { padding-left: var(--space); }
 .update h3 { margin: 0 0 9px; font-size: 28px; line-height: 1.17; letter-spacing: -.02em; text-wrap: balance; }
 .update p { margin: 0; }
 @keyframes timeline-fade {
@@ -544,12 +544,13 @@ function renderProblem(slug) {
   links.append(el("a", { href: mathSource(p), text: "Project files" }));
   const log = el("section", { class: "research-log" },
     el("div", { class: "log-intro" }, el("h2", { text: "Research timeline" }),
-      el("p", { class: "meta", text: "These entries summarize AI-assisted drafts and experiments. Each timestamp links to the file updated at that time." })));
+      el("p", { class: "meta", text: "These entries summarize AI-assisted drafts and experiments. Times reflect research file updates. Linked dates open the published source." })));
   const entries = el("div", { class: "log-entries" });
   log.append(entries);
   for (const u of p.updates) {
     entries.append(el("section", { class: "update" },
-      el("a", { href: mathSource(p, u.file), class: "meta", title: u.file }, mathTime(u.at)),
+      u.file ? el("a", { href: mathSource(p, u.file), class: "meta", title: u.file }, mathTime(u.at))
+        : el("div", { class: "stamp meta" }, mathTime(u.at)),
       el("div", {}, u.headline && el("h3", { text: u.headline }), el("p", { text: u.text }))));
   }
   return el("article", {}, el("a", { class: "back", href: "#math", text: "← Math" }),
