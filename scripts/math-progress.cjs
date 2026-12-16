@@ -16,17 +16,17 @@ const snapshot = Date.parse("2026-12-16T16:15:00Z");
 const previous = fs.existsSync(state) ? read(state) : {};
 const newest = (a,b) => b.at.localeCompare(a.at);
 
-function collect(dir, prefix, out) {
+function collect(dir, prefix, out, discovered) {
   for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
     const name = entry.name;
     if (entry.isSymbolicLink() || /^\.|unsent|outreach|email|private|secret|^to-|^prompt\b/i.test(name)) continue;
     const file = path.join(dir, name);
     if (entry.isDirectory()) {
       if (!/^(work|tmp|scratch|third_party|refs|sources|node_modules|__pycache__|vendor|jeong|lean-.*-windows)$/i.test(name))
-        collect(file, prefix + name + "/", out);
+        collect(file, prefix + name + "/", out, discovered);
     } else if (entry.isFile() && /\.(md|tex|lean|py|rs|js|cpp|c|log|txt|json|csv|pdf)$/i.test(name)) {
       const info = fs.statSync(file);
-      if (info.mtimeMs <= snapshot || info.size > 20000000 || !info.size) continue;
+      if ((!discovered && info.mtimeMs <= snapshot) || info.size > 20000000 || !info.size) continue;
       const key = prefix + name;
       const at = info.mtime.toISOString();
       const old = previous[key];
@@ -42,7 +42,7 @@ function scan() {
   for (const p of problems) {
     const dir = path.join("..", "Math", p.folder);
     if (!fs.lstatSync(dir).isDirectory()) throw Error("Missing research directory for " + p.slug);
-    collect(dir, p.slug + "/", files);
+    collect(dir, p.slug + "/", files, p.discovered);
   }
   const changes = Object.keys(files).filter(k => previous[k]?.digest !== files[k].digest);
   fs.writeFileSync(pending, JSON.stringify({files, changes}));

@@ -541,7 +541,7 @@ function renderProblem(slug) {
     const text = label === "LaTeX" ? "LaTeX source" : label;
     links.append(el("a", { href: mathSource(p, file), text }));
   }
-  links.append(el("a", { href: mathSource(p), text: "Project files" }));
+  if (!p.awaitingFiles) links.append(el("a", { href: mathSource(p), text: "Project files" }));
   for (const resource of p.resources || []) {
     const name = resource.file.split("/").pop();
     const text = resource.pdf
@@ -551,7 +551,7 @@ function renderProblem(slug) {
   }
   const log = el("section", { class: "research-log" },
     el("div", { class: "log-intro" }, el("h2", { text: "Research timeline" }),
-      el("p", { class: "meta", text: "These entries summarize AI-assisted drafts and experiments. Times reflect research file updates. Linked dates open the published source." })));
+      el("p", { class: "meta", text: "These entries summarize AI-assisted drafts and experiments. Dates reflect project creation and research file updates. Linked dates open the published source." })));
   const entries = el("div", { class: "log-entries" });
   log.append(entries);
   for (const u of p.updates) {
@@ -561,7 +561,7 @@ function renderProblem(slug) {
       el("div", {}, u.headline && el("h3", { text: u.headline }), el("p", { text: u.text }))));
   }
   return el("article", {}, el("a", { class: "back", href: "#math", text: "← Math" }),
-    el("h1", { text: p.title }), links,
+    el("h1", { text: p.title }), p.awaitingFiles ? null : links,
     el("div", { class: "problem-summary" }, el("p", { class: "question", text: p.question }), el("p", { text: p.history })),
     el("section", { class: "solution" }, el("h2", { text: "What would a solution mean?" }),
       el("div", {}, el("p", { text: p.goal }), el("p", { text: p.impact }))), log);
