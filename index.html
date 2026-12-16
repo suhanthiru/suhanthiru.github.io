@@ -160,6 +160,62 @@ footer a { color: var(--muted); }
   .essay .sub { font-size: 18px; }
   .essay .prose { font-size: 18px; }
 }
+.wrap.math-wide { width: min(75%, 1200px); max-width: none; padding-inline: 0; }
+.math-wide:has(.research-log) { --gutter: max(150px, 50% - 380px); --space: 22px; }
+.math-wide:has(.research-log) > :is(header, footer),
+.math-wide article > :not(.research-log), .log-intro { margin-inline: var(--gutter); }
+.math-wide article h1 { font-size: 36px; line-height: 1.16; }
+.math-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; }
+.math-doc { display: flex; flex-direction: column; height: 100%; padding: 16px 18px; border-radius: 5px; color: inherit; text-decoration: none; background: color-mix(in srgb, var(--fg) 3.5%, var(--bg)); transition: background .2s; }
+.math-doc:hover, .math-doc:focus-visible { background: color-mix(in srgb, var(--link) 9%, var(--bg)); }
+.doc-info { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.doc-formula { display: grid; place-items: center; min-height: 66px; font: italic 24px Georgia, serif; color: var(--muted); }
+.doc-title { font-size: 18px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.math-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-block: 14px 24px; font-size: 16px; }
+.problem-summary .question { font-size: 21px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.research-log { margin-top: 52px; }
+.log-intro p { margin-bottom: 26px; }
+.log-entries { --date-width: calc(var(--gutter) - var(--space)); position: relative; }
+.log-entries::before { content: ""; position: absolute; inset-block: 0; left: var(--date-width); width: 1px; background: var(--line); }
+.update { display: grid; grid-template-columns: var(--date-width) minmax(0, 1fr) var(--gutter); align-items: start; padding-block: 19px; }
+.update a { text-align: right; padding-right: var(--space); text-decoration: none; line-height: 1.5; margin-top: 3px; }
+.update a:hover { color: var(--link); text-decoration: underline; }
+.update time span { display: block; }
+.update > div { padding-left: var(--space); }
+.update h3 { margin: 0 0 9px; font-size: 28px; line-height: 1.17; letter-spacing: -.02em; text-wrap: balance; }
+.update p { margin: 0; }
+@keyframes timeline-fade {
+  0%, 100% { opacity: .18; }
+  16%, 84% { opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .update:not(:focus-within) { animation: timeline-fade linear both; animation-timeline: view(); }
+  }
+}
+
+@media (max-width: 960px) {
+  .wrap.math-wide { width: calc(100% - 40px); }
+}
+@media (max-width: 800px) {
+  .math-wide:has(.research-log) { --gutter: 0px; }
+  .log-entries { --date-width: 126px; --space: 16px; }
+}
+@media (max-width: 600px) {
+  .math-wide article h1 { font-size: 29px; }
+  .problem-summary .question { font-size: 18px; }
+  .log-entries { --date-width: 86px; --space: 12px; }
+  .update { padding-block: 15px; }
+  .update a, .update time { font-size: 13px; }
+  .update p { font-size: 16px; line-height: 1.5; }
+  .update h3 { font-size: 21px; overflow-wrap: anywhere; }
+  .math-doc { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .doc-info { grid-column: 1 / -1; }
+  .doc-formula { display: none; }
+  .doc-title { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) { nav { gap: 6px 13px; } }
+@media (max-width: 355px) { nav { font-size: 14px; column-gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -172,6 +228,7 @@ footer a { color: var(--muted); }
       <a href="#feed" data-nav="feed">Feed</a>
       <a href="#projects" data-nav="projects">Projects</a>
       <a href="#essays" data-nav="essays">Essays</a>
+      <a href="#math" data-nav="math">Math</a>
     </nav>
   </header>
   <main id="view"></main>
@@ -179,6 +236,7 @@ footer a { color: var(--muted); }
 </div>
 <dialog class="lightbox" id="lightbox"><img alt="" id="lb-img"><p id="lb-cap"></p></dialog>
 
+<script src="math.js"></script>
 <script>
 /* Content lives in content.json and posts.json, published from /post/. */
 let PROFILE = {}, LINKS = [], TIMELINE = [], POSTS = [], PROJECTS = [], ESSAYS = [], PHOTOS = {};
@@ -448,6 +506,58 @@ function renderEssay(slug) {
   }
   return root;
 }
+const mathRepo = "https://github.com/suhanthiru/Math";
+function mathSource(problem, file = "") {
+  const type = file.includes(".") ? "blob" : "tree";
+  const path = [problem.folder, ...file.split("/")].map(encodeURIComponent).join("/");
+  return mathRepo + "/" + type + "/main/" + path;
+}
+function mathTime(at, short = false) {
+  const format = { timeZone: "America/New_York", month: "short", day: "numeric" };
+  const date = new Date(at);
+  if (!short) format.year = "numeric";
+  const day = date.toLocaleDateString("en-US", format);
+  const clock = date.toLocaleTimeString("en-US", { timeZone: format.timeZone, hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  return el("time", { class: "meta", datetime: at }, day, !short && el("span", { text: clock }));
+}
+function renderMath() {
+  const list = el("ul", { class: "math-list" });
+  for (const p of MATH) {
+    list.append(el("li", {}, el("a", { class: "math-doc", href: "#math-" + p.slug },
+      el("span", { class: "doc-info meta" }, p.field, mathTime(p.updates[0].at, true)),
+      el("span", { class: "doc-formula", "aria-hidden": "true", text: p.formula }),
+      el("span", { class: "doc-title", text: p.title }))));
+  }
+  return el("section", {}, el("h1", { text: "Math" }),
+    el("p", { class: "meta" }, "Open problems and research notes, most recently updated first. ",
+      el("a", { href: mathRepo, text: "GitHub" })), list);
+}
+function renderProblem(slug) {
+  const p = MATH.find(item => item.slug === slug);
+  if (!p) return renderMissing();
+  const links = el("div", { class: "math-links" });
+  if (p.pdf) links.append(el("a", { href: p.pdf, text: "Read paper (PDF)" }));
+  for (const [label, file] of Object.entries(p.sources)) {
+    const text = label === "LaTeX" ? "LaTeX source" : label;
+    links.append(el("a", { href: mathSource(p, file), text }));
+  }
+  links.append(el("a", { href: mathSource(p), text: "Project files" }));
+  const log = el("section", { class: "research-log" },
+    el("div", { class: "log-intro" }, el("h2", { text: "Research timeline" }),
+      el("p", { class: "meta", text: "These entries summarize AI-assisted drafts and experiments. Each timestamp links to the file updated at that time." })));
+  const entries = el("div", { class: "log-entries" });
+  log.append(entries);
+  for (const u of p.updates) {
+    entries.append(el("section", { class: "update" },
+      el("a", { href: mathSource(p, u.file), class: "meta", title: u.file }, mathTime(u.at)),
+      el("div", {}, u.headline && el("h3", { text: u.headline }), el("p", { text: u.text }))));
+  }
+  return el("article", {}, el("a", { class: "back", href: "#math", text: "← Math" }),
+    el("h1", { text: p.title }), links,
+    el("div", { class: "problem-summary" }, el("p", { class: "question", text: p.question }), el("p", { text: p.history })),
+    el("section", { class: "solution" }, el("h2", { text: "What would a solution mean?" }),
+      el("div", {}, el("p", { text: p.goal }), el("p", { text: p.impact }))), log);
+}
 function renderMissing() {
   return el("div", {}, el("h1", { text: "Not found" }), el("p", {}, el("a", { href: "#home", text: "Back home" })));
 }
@@ -458,6 +568,8 @@ function route() {
   if (h.startsWith("essay-")) return { nav: "essays", node: renderEssay(h.slice(6)) };
   if (h === "projects") return { nav: "projects", node: renderProjects() };
   if (h === "essays") return { nav: "essays", node: renderEssays() };
+  if (h === "math") return { nav: "math", node: renderMath() };
+  if (h.startsWith("math-")) return { nav: "math", node: renderProblem(h.slice(5)) };
   if (h === "feed") return { nav: "feed", node: renderFeed() };
   return { nav: "home", node: renderHome() };
 }
@@ -465,6 +577,7 @@ function render() {
   if (!loaded) { view.replaceChildren(loadFailed ? el("p", { class: "empty", text: "This page couldn't load. Refresh to try again." }) : ""); return; }
   const r = route();
   $("#wrap").classList.toggle("wide", r.nav === "home");
+  $("#wrap").classList.toggle("math-wide", r.nav === "math");
   view.replaceChildren(r.node);
   document.querySelectorAll("nav a").forEach(a => {
     if (a.dataset.nav === r.nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");

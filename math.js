@@ -1,0 +1,924 @@
+const MATH = [
+  {
+    "slug": "quantum",
+    "title": "Qubit–qutrit quantum correlations",
+    "folder": "Qubit–Qutrit Quantum Correlations",
+    "question": "Measure a two-level and a three-level quantum system in two complementary ways. Can the sum of the two measured correlations exceed the total quantum mutual information?",
+    "history": "The complementary correlations conjecture compares what different measurements reveal about the same state. In dimensions two and three, the draft reduces the choice of bases to standard and Fourier measurements.",
+    "sources": {
+      "LaTeX": "manuscript/main.tex",
+      "Lean": "formal"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T16:19:40.346Z",
+        "file": "manuscript/main.tex",
+        "headline": "Two families satisfy the correlation bound",
+        "text": "The manuscript covers mixtures of two product states and states classical in any qutrit basis. A negative gap for a general state would still overturn the conjecture."
+      },
+      {
+        "at": "2026-12-15T21:08:17.159Z",
+        "file": "manuscript/commuting.tex",
+        "text": "The two measurement tables need not match. The extension studies when the observables still have enough shared structure for the earlier comparison to apply."
+      },
+      {
+        "at": "2026-12-15T19:06:37.793Z",
+        "file": "manuscript/qubit.tex",
+        "text": "The curvature calculation on the qubit side also works when the second system has more than three levels."
+      },
+      {
+        "at": "2026-12-15T19:04:40.694Z",
+        "file": "manuscript/minima.tex",
+        "text": "A putative negative minimum might lie on the boundary of the state space. Zero eigenvalues and empty cells in the measurement tables need separate treatment there."
+      },
+      {
+        "at": "2026-12-15T18:44:17.707Z",
+        "file": "manuscript/line.tex",
+        "text": "A mixture of two product states gives a single mixing parameter. Varying that parameter lets the proof compare entropy along a line."
+      },
+      {
+        "at": "2026-12-15T18:00:04.372Z",
+        "file": "manuscript/gibbs.tex",
+        "text": "Hold the observed measurement data fixed and maximize entropy. The resulting formulation leaves just four independent interaction parameters in the Hamiltonian."
+      },
+      {
+        "at": "2026-12-15T17:24:04.055Z",
+        "file": "manuscript/dual.tex",
+        "text": "Recast the inequality as a global optimization test. This separates the question about all physical states from the local curvature calculation along one family."
+      },
+      {
+        "at": "2026-12-15T16:20:25.966Z",
+        "file": "manuscript/equality.tex",
+        "text": "If one qubit measurement gives equally likely outcomes, an existing inequality applies. Examining when equality occurs helps identify states near which a numerical search could be misleading."
+      },
+      {
+        "at": "2026-12-15T15:18:52.531Z",
+        "file": "manuscript/anchors.tex",
+        "text": "At a product state the systems share no information. Perturbing such a state tests how the two measured correlations grow relative to the total correlation."
+      },
+      {
+        "at": "2026-12-15T15:17:36.246Z",
+        "file": "manuscript/covariance.tex",
+        "text": "Two qutrit observables diagonal in different bases need not vary independently. A sharp covariance inequality limits the simultaneous fluctuations available to both measurements."
+      }
+    ],
+    "field": "Quantum information",
+    "formula": "ℂ² ⊗ ℂ³",
+    "goal": "The target is a nonnegative gap. Start with all the information the systems share and subtract what the two complementary measurement settings reveal. A proof would show that adding the two readouts never exceeds the original total.",
+    "impact": "A single physical state with a rigorously negative gap would disprove the inequality. Near zero, the calculation has to distinguish a genuine violation from numerical noise or an exact equality case.",
+    "pdf": "papers/quantum.pdf"
+  },
+  {
+    "slug": "matrix",
+    "title": "3 × 3 matrix multiplication in 22 products",
+    "folder": "3×3 Matrix Multiplication with 22 Products",
+    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
+    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Laderman.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T14:39:17.226Z",
+        "file": "three_poles.md",
+        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
+      },
+      {
+        "at": "2026-12-16T14:38:13.383Z",
+        "file": "search/projection.tex",
+        "headline": "A shorter formula must leave Laderman’s span",
+        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
+      },
+      {
+        "at": "2026-12-16T14:31:13.341Z",
+        "file": "search/README.md",
+        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
+      },
+      {
+        "at": "2026-12-16T14:30:42.267Z",
+        "file": "support.py",
+        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
+      },
+      {
+        "at": "2026-12-16T14:23:37.774Z",
+        "file": "collision.py",
+        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
+      },
+      {
+        "at": "2026-12-16T14:18:45.405Z",
+        "file": "finite/README.md",
+        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
+      },
+      {
+        "at": "2026-12-16T14:15:58.684Z",
+        "file": "independent.py",
+        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
+      },
+      {
+        "at": "2026-12-16T14:14:22.536Z",
+        "file": "test_checker.py",
+        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
+      },
+      {
+        "at": "2026-12-16T14:14:03.155Z",
+        "file": "Laderman.lean",
+        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
+      },
+      {
+        "at": "2026-12-16T14:11:35.126Z",
+        "file": "checker.py",
+        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
+      }
+    ],
+    "field": "Algebra",
+    "formula": "3 × 3 → 22?",
+    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
+    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
+    "pdf": "papers/matrix.pdf"
+  },
+  {
+    "slug": "turan",
+    "title": "Turán’s tetrahedron conjecture",
+    "folder": "Turán’s Tetrahedron Conjecture",
+    "question": "How many triples can we choose from a large set without taking all four triples on any four points?",
+    "history": "Turán’s construction keeps a limiting fraction of 5/9. The conjecture says no construction can do better. The project compares small weighted constructions with bounds that apply to all triple systems.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T14:36:33.038Z",
+        "file": "README.md",
+        "text": "For weighted templates with at most six colors, the draft reaches exactly 5/9. The equality cases include a six-color family alongside cyclic refinements."
+      },
+      {
+        "at": "2026-12-16T14:34:22.427Z",
+        "file": "replay.tex",
+        "text": "The replay separates the short calculation needed for the main bound from the longer discovery process. This lets a reader test the certificate without retraining the search."
+      },
+      {
+        "at": "2026-12-16T14:34:22.237Z",
+        "file": "curvature.tex",
+        "text": "At a maximum, a small feasible change of weights cannot curve upward in a stationary direction. The draft converts that second-derivative observation into extra inequalities."
+      },
+      {
+        "at": "2026-12-16T14:34:22.022Z",
+        "file": "note.tex",
+        "headline": "A smaller upper bound for unrestricted systems",
+        "text": "The draft reports an upper bound below 0.557302552175469. That still leaves about 0.001747 between the bound and Turán’s construction."
+      },
+      {
+        "at": "2026-12-16T14:28:07.073Z",
+        "file": "lean/formalization.tex",
+        "text": "The Lean files prove a conditional certificate theorem. Its hypotheses identify the finite data that still need to be checked outside that theorem."
+      },
+      {
+        "at": "2026-12-16T14:25:33.629Z",
+        "file": "search.py",
+        "text": "Floating-point optimization suggests which inequalities might improve the bound. The promising coefficients then have to survive a separate exact check."
+      },
+      {
+        "at": "2026-12-16T14:25:33.629Z",
+        "file": "october.py",
+        "text": "Revisit the earlier bound before comparing it with the new fraction. Using exact arithmetic keeps a small improvement from disappearing in rounded decimal output."
+      },
+      {
+        "at": "2026-12-16T14:21:19.077Z",
+        "file": "refine.py",
+        "text": "Add candidate constraints a few at a time. This lets the search concentrate on the six-root curvature tests that actually affect the current solution."
+      },
+      {
+        "at": "2026-12-16T14:19:02.568Z",
+        "file": "lean/Reduction.lean",
+        "text": "The formal reduction isolates a finite calculation so that the analytic steps can be checked separately."
+      },
+      {
+        "at": "2026-12-16T14:13:45.750Z",
+        "file": "baseline.py",
+        "text": "Rebuild the classical construction first. An independent check tries all 5,040 orderings of seven positions, providing a reference calculation for the later search."
+      }
+    ],
+    "field": "Extremal combinatorics",
+    "formula": "π(K₄³) = 5/9?",
+    "goal": "A proof would show that for any fixed margin above 5/9, every sufficiently large collection of triples denser than that threshold contains all four faces of a tetrahedron. Small finite examples can exceed the limiting density.",
+    "impact": "To disprove the conjecture, a construction would have to stay above 5/9 by a fixed amount as the number of points grows. An exact result for a bounded family of templates still leaves room for a different construction.",
+    "pdf": "papers/turan.pdf"
+  },
+  {
+    "slug": "efx",
+    "title": "Fair division among four agents",
+    "folder": "EFX",
+    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
+    "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
+    "sources": {
+      "LaTeX": "four_agents.tex",
+      "Lean": "Lifting.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T14:33:24.715Z",
+        "file": "README.md",
+        "text": "Adding copies extends the argument under a lower bound on how much each agent values frequently repeated goods. Arbitrary valuations still pose a problem."
+      },
+      {
+        "at": "2026-12-16T14:32:26.879Z",
+        "file": "four_agents.tex",
+        "headline": "Three types covered through 20 goods",
+        "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
+      },
+      {
+        "at": "2026-12-16T14:25:37.399Z",
+        "file": "allocate_types.py",
+        "text": "When several goods are identical, the search can store how many each person receives. A small table of counts can describe an allocation with thousands of physical items."
+      },
+      {
+        "at": "2026-12-16T14:24:31.341Z",
+        "file": "baseline.py",
+        "text": "Exact rational comparisons keep ties and zero valuations in the search."
+      },
+      {
+        "at": "2026-12-16T14:21:58.214Z",
+        "file": "extension_dual.py",
+        "text": "The alternative check combines inequalities with nonnegative weights. This provides a second way to see why the proposed allocation works across a whole region of valuations."
+      },
+      {
+        "at": "2026-12-16T14:21:21.950Z",
+        "file": "extension.py",
+        "text": "Try to strip off equal batches of identical goods until only a small instance remains. The residual cases need their own certificates before the batches can be restored."
+      },
+      {
+        "at": "2026-12-16T14:16:50.078Z",
+        "file": "sweep.py",
+        "text": "The sweep checks one total number of goods at a time. Keeping those runs separate lets a failed case be traced to a particular size and pattern of multiplicities."
+      },
+      {
+        "at": "2026-12-16T14:14:07.982Z",
+        "file": "replay_atashbar.py",
+        "text": "Replay Atashbar’s case with multiplicities four, three and three. It gives a concrete test of how the decision tree handles several copies of each item."
+      },
+      {
+        "at": "2026-12-16T14:13:11.279Z",
+        "file": "ten_oracle_test.py",
+        "text": "For saved examples, compare the faster search against a direct enumeration of assignments. Disagreement would expose a shortcut that overlooked a possible division."
+      },
+      {
+        "at": "2026-12-16T14:12:33.222Z",
+        "file": "ten_search.py",
+        "text": "Ten individually valued goods no longer fit the three-type reduction. The separate search tracks which comparisons between top choices restrict the possible allocations."
+      }
+    ],
+    "field": "Fair division",
+    "formula": "EFX₀",
+    "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
+    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
+    "pdf": "papers/efx.pdf"
+  },
+  {
+    "slug": "ramsey",
+    "title": "Ramsey number R(5,5)",
+    "folder": "Ramsey Number R(5,5)",
+    "question": "How many people guarantee five mutual acquaintances or five mutual strangers? Equivalently, when must a red–blue complete graph contain a single-color clique of size five?",
+    "history": "A coloring on 42 vertices avoids both outcomes. Angeltveit and McKay give an upper bound of 46. The next test is whether a coloring on 43 vertices can also avoid them.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Reduction.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T14:33:05.364Z",
+        "file": "note.tex",
+        "headline": "Two defects are unavoidable under near-cyclic symmetry",
+        "text": "If at least 17 of the 21 distances each have a fixed color, every coloring has at least two defects. The other 172 pairs can vary independently. Less symmetric colorings remain possible."
+      },
+      {
+        "at": "2026-12-16T14:33:04.290Z",
+        "file": "upper/upper.tex",
+        "text": "Fix a pair of vertices and count their common neighbors in the color of their connecting edge. The published census limits which neighborhoods can occur together."
+      },
+      {
+        "at": "2026-12-16T14:32:42.041Z",
+        "file": "structure/structure.tex",
+        "text": "Put the vertices on a circle and group pairs by distance. Letting whole distance classes vary makes it possible to test departures from a symmetric coloring."
+      },
+      {
+        "at": "2026-12-16T14:31:47.760Z",
+        "file": "lower/tabu.tex",
+        "text": "Eight unrestricted searches each try 250,000 edge flips. Counting violated constraints after each flip lets the search move through nearly valid colorings."
+      },
+      {
+        "at": "2026-12-16T14:31:46.789Z",
+        "file": "lower/lower.tex",
+        "text": "Count every monochromatic five-set as a defect. A coloring with zero defects would raise the lower bound."
+      },
+      {
+        "at": "2026-12-16T14:30:53.649Z",
+        "file": "structure/README.md",
+        "text": "Begin with a published partial coloring and relax its fixed distance classes. This asks how much of the initial pattern can be discarded while retaining a tractable search."
+      },
+      {
+        "at": "2026-12-16T14:29:26.378Z",
+        "file": "upper/check-join.js",
+        "text": "Two neighborhood descriptions may describe the same graph with different labels. The independent check tries the symmetries of one side before comparing degree budgets."
+      },
+      {
+        "at": "2026-12-16T14:27:08.129Z",
+        "file": "audit.py",
+        "text": "A separate reader parses the logical clauses from the exported files. It checks the encoded problem independently of the program that generated the search."
+      },
+      {
+        "at": "2026-12-16T14:26:23.504Z",
+        "file": "lower/README.md",
+        "text": "Four cyclic distances can be left completely free. Within this restricted family, an example attaining two defects shows that the lower bound cannot be tightened."
+      },
+      {
+        "at": "2026-12-16T14:20:36.788Z",
+        "file": "structure/challenge.js",
+        "text": "Feed deliberately altered certificates to the verifier. A damaged branch should be rejected before the result of the finite search is trusted."
+      }
+    ],
+    "field": "Combinatorics",
+    "formula": "R(5,5)",
+    "goal": "To establish an exact value N, we need a coloring on N − 1 vertices with no monochromatic five-set and a proof that every coloring on N vertices contains one. The two sides of the argument meet at consecutive orders.",
+    "impact": "A clean coloring on 43 vertices would move the lower bound to 44 immediately. Proving that 43 is the answer requires covering all colorings on 43 vertices, including those with no cyclic symmetry.",
+    "pdf": "papers/ramsey.pdf"
+  },
+  {
+    "slug": "kissing",
+    "title": "The kissing number in dimension five",
+    "folder": "Kissing Number in Dimension Five",
+    "question": "How many identical balls can touch one central ball of the same size in five dimensions without overlapping?",
+    "history": "The project starts with four known arrangements of 40 balls and an upper bound of 43 reported by Tomar. The search for a 41st ball runs alongside an audit of the upper bound.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Seeds.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T14:31:36.769Z",
+        "file": "README.md",
+        "text": "The audit covers the kernel data and one full matrix block. The search found no 41-point configuration, which leaves its existence undecided."
+      },
+      {
+        "at": "2026-12-16T14:29:25.780Z",
+        "file": "paired/robust.tex",
+        "text": "What if the sixth pair is almost opposite? The robust version of the argument keeps an explicit margin so a small perturbation cannot escape the test."
+      },
+      {
+        "at": "2026-12-16T14:25:41.969Z",
+        "file": "universal/audit.tex",
+        "text": "Four-point weights carry information lost when looking at triples alone. The audit derives two constraints using the sum of all the direction vectors."
+      },
+      {
+        "at": "2026-12-16T14:25:01.406Z",
+        "file": "barrier/proof.tex",
+        "headline": "A limit to what three-point tests can prove",
+        "text": "The three-point relaxation studied in the note permits a value of 44.7 at every degree. Increasing the degree alone cannot give an upper bound of 43."
+      },
+      {
+        "at": "2026-12-16T14:24:13.797Z",
+        "file": "paired/expansion.tex",
+        "text": "Assume a configuration of 43 contains five opposite pairs. Connect two of the remaining 33 directions when their inner product is sufficiently negative, then study the neighbors each one needs."
+      },
+      {
+        "at": "2026-12-16T14:22:53.895Z",
+        "file": "audit_snap.py",
+        "text": "Widen the input intervals and rerun part of the archived checker. This tests how sensitive a verification step is to the original numerical boxes."
+      },
+      {
+        "at": "2026-12-16T14:21:31.483Z",
+        "file": "search/overlap.tex",
+        "text": "Start from a known arrangement of 40 and ask how many original points could survive in a larger code. This measures the limits of improving a seed through local edits."
+      },
+      {
+        "at": "2026-12-16T14:19:44.548Z",
+        "file": "Seeds.lean",
+        "text": "Integer and rational arithmetic and a Lean proof check the distances in all four 40-point arrangements."
+      },
+      {
+        "at": "2026-12-16T14:17:51.053Z",
+        "file": "paired/orthant.tex",
+        "text": "Each opposite pair defines a line through the center. The signs of the projections onto those five lines divide the remaining points into groups that can be compared."
+      },
+      {
+        "at": "2026-12-16T14:11:23.149Z",
+        "file": "seeds.py",
+        "text": "Generate the four reference arrangements from their coordinate descriptions. Exact coordinates make it possible to distinguish genuine contact from a rounded numerical near miss."
+      }
+    ],
+    "field": "Geometry",
+    "formula": "40 ≤ K₅ ≤ 43",
+    "goal": "Place the contact directions on a unit sphere in five dimensions. Two directions must meet at an angle of at least 60°. A solution needs a configuration of some size N and a proof that N + 1 directions cannot fit.",
+    "impact": "A 41-point example would immediately raise the lower bound. To establish that 40 is exact, the argument would have to rule out every 41-point arrangement, including ones with no resemblance to the four known examples.",
+    "pdf": "papers/kissing.pdf"
+  },
+  {
+    "slug": "packing",
+    "title": "Packing a fourth edge color",
+    "folder": "Gastineau–Togni’s",
+    "question": "In a graph with at most three edges at each vertex, can a fourth color rescue a three-edge-coloring while keeping its edges far apart?",
+    "history": "Gastineau and Togni asked for a fourth class whose edges are at distance at least four in the line graph. The project also asks for the smallest possible number of fourth-color edges.",
+    "sources": {
+      "LaTeX": "paper/main.tex",
+      "Lean": "formal/Network.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T14:12:53.798Z",
+        "file": "dist/PackingProof.lean",
+        "text": "The standalone Lean file collects the main argument and both exceptional cases. The computational census is separate."
+      },
+      {
+        "at": "2026-12-16T00:04:23.778Z",
+        "file": "paper/main.tex",
+        "headline": "Two exceptions to the minimum-size packing",
+        "text": "The draft reports that this minimum is attainable with the required spacing in connected simple subcubic graphs except for the Petersen and Tietze graphs."
+      },
+      {
+        "at": "2026-12-15T23:39:07.629Z",
+        "file": "paper/boundary.tex",
+        "text": "Prescribing colors on the boundary limits the switches available inside. The draft studies the case where deleting the boundary edges leaves the minimum deletion count unchanged."
+      },
+      {
+        "at": "2026-12-15T23:11:09.839Z",
+        "file": "log/research.md",
+        "text": "Minimizing the fourth class means comparing it with the fewest deletions that permit a proper three-edge-coloring."
+      },
+      {
+        "at": "2026-12-15T22:46:18.297Z",
+        "file": "paper/bridgecount.tex",
+        "text": "A graph with a bridge splits into two smaller sides. The order-24 census counts which graphs the side certificates cover after the pieces are joined."
+      },
+      {
+        "at": "2026-12-15T22:20:37.119Z",
+        "file": "paper/root.tex",
+        "text": "Pick one vertex with a missing incidence and try to protect an extra layer around it. This tests how much control the construction has over the location of special edges."
+      },
+      {
+        "at": "2026-12-15T22:09:53.724Z",
+        "file": "formal/Network.lean",
+        "text": "The formalization tracks the distance condition in the original graph, before any edges are removed."
+      },
+      {
+        "at": "2026-12-15T18:32:01.815Z",
+        "file": "paper/sharpness.tex",
+        "text": "Can the fourth color be spaced even farther apart? The sharpness argument looks for arbitrarily large graphs where a stronger distance requirement breaks down."
+      },
+      {
+        "at": "2026-12-15T18:17:35.509Z",
+        "file": "paper/algorithm.tex",
+        "text": "Given a minimum partial coloring, the construction describes how to turn it into a spaced packing. Finding that minimum starting point is a separate optimization problem."
+      },
+      {
+        "at": "2026-12-15T18:17:34.893Z",
+        "file": "paper/selection.tex",
+        "text": "Choose one edge on each troublesome cycle. A choice can block candidates on other cycles, so the proof tracks those conflicts before making the selections."
+      },
+      {
+        "at": "2026-12-15T18:17:34.343Z",
+        "file": "paper/switching.tex",
+        "text": "Attach leaves where degrees are missing. Switching colors along an alternating cycle in the enlarged graph gives a way to move conflicts without rebuilding the coloring."
+      }
+    ],
+    "field": "Graph theory",
+    "formula": "d ≥ 4",
+    "goal": "A solution has to produce a proper coloring in which any two fourth-color edges are at least four steps apart in the line graph. Each step moves between edges sharing a vertex. Distances are measured before any edges change color.",
+    "impact": "The stronger target is to use exactly as many special edges as a minimum deletion set. For an exception, one has to show that every possible choice of fourth-color edges fails, even if more are allowed.",
+    "pdf": "papers/packing.pdf"
+  },
+  {
+    "slug": "entropy",
+    "title": "Holographic entropy inequalities",
+    "folder": "Fundamental Holographic Entropy Inequality",
+    "question": "Can every fundamental entropy inequality in the static graph model be proved by an integer map that never increases distance, without first scaling the inequality?",
+    "history": "Grimaldi, Headrick, Hubeny and Shteyner posed the question for inequalities in their smallest integer form. Scaling preserves the inequality but changes the maps available to prove it.",
+    "sources": {
+      "LaTeX": "paper/main.tex",
+      "Lean": "lean/T8.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T14:09:42.064Z",
+        "file": "paper/main.tex",
+        "headline": "An eight-party example separates the two scales",
+        "text": "The draft reports that T₈ defines a facet with no integer contraction at scale one. Doubling the coefficients admits a map on realizable inputs."
+      },
+      {
+        "at": "2026-12-16T13:50:06.102Z",
+        "file": "lean/T8Facet.lean",
+        "text": "The facet check matters because a redundant inequality would leave the original question unanswered."
+      },
+      {
+        "at": "2026-12-16T00:05:46.790Z",
+        "file": "paper/road.tex",
+        "text": "Separate the effect of fixing the output of a particular word from the restrictions imposed by distances between other words. Either could be responsible for a failed search."
+      },
+      {
+        "at": "2026-12-15T23:14:13.494Z",
+        "file": "paper/obstruction.tex",
+        "text": "The obstruction argument tests whether even that more permissive map can exist for T₈."
+      },
+      {
+        "at": "2026-12-15T23:14:13.492Z",
+        "file": "paper/fourstars.tex",
+        "text": "Remove the prescribed information at H and rerun the obstruction argument. This probes how much of the contradiction depends on that one additional constraint."
+      },
+      {
+        "at": "2026-12-15T22:38:28.380Z",
+        "file": "paper/eight.tex",
+        "text": "The eight-party construction supplies the concrete inequality used throughout the checks. Keeping its coefficients explicit makes the validity and contraction calculations comparable."
+      },
+      {
+        "at": "2026-12-15T22:26:27.374Z",
+        "file": "paper/normal.tex",
+        "text": "The explicit coefficients matter. A repeated region may be treated as one weighted coordinate on one side and several unit coordinates on the other."
+      },
+      {
+        "at": "2026-12-15T22:25:09.246Z",
+        "file": "paper/maps.tex",
+        "text": "Translate a cut into a word of bits, one for each region. A contraction must send several prescribed words to fixed targets while keeping all pairwise distances from increasing."
+      },
+      {
+        "at": "2026-12-15T22:25:09.244Z",
+        "file": "paper/zero.tex",
+        "text": "The extension argument asks what happens when more parties are introduced. The draft carries the same obstruction from eight parties to larger systems."
+      },
+      {
+        "at": "2026-12-15T19:57:20.817Z",
+        "file": "paper/pattern.tex",
+        "text": "The interval test looks at the possible ways to split repeated terms. A split that cannot satisfy the distance bounds can be discarded before constructing an entire map."
+      },
+      {
+        "at": "2026-12-15T15:22:54.354Z",
+        "file": "records/question.md",
+        "text": "Restrict the input to words compatible with the regions and split repeated output terms into units. This gives a candidate map more freedom."
+      }
+    ],
+    "field": "Quantum information",
+    "formula": "T₈",
+    "goal": "A counterexample needs two independent ingredients. The inequality has to describe a genuine boundary face of the entropy cone, and every allowed integer map at the original scale has to fail. Establishing only one would leave the question open.",
+    "impact": "The distinction matters for automated proofs. A search confined to the smallest integer coefficients could miss a valid inequality even when the same search succeeds after doubling them.",
+    "pdf": "papers/entropy.pdf"
+  },
+  {
+    "slug": "snark",
+    "title": "Ulrigg’s genus-two snark",
+    "folder": "Ulrigg’s Genus-Two Snark",
+    "question": "Can Ulrigg’s construction glue snarks into a polyhedral graph on a surface with two handles? A snark is a cubic graph that resists a proper three-edge-coloring, subject to standard connectivity conditions.",
+    "history": "The sphere and torus admit the required colorings. Ulrigg found counterexamples on orientable surfaces with at least three handles and conjectured that his construction cannot work with two.",
+    "sources": {
+      "LaTeX": "manuscript/main.tex",
+      "Lean": "lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T13:58:42.404Z",
+        "file": "PARKED.md",
+        "text": "The catalogue bounds depend on which graphs were enumerated. There is no established upper limit on the size of a smallest failure, so the search is paused."
+      },
+      {
+        "at": "2026-12-15T23:58:20.261Z",
+        "file": "manuscript/main.tex",
+        "headline": "The search narrows to one site on a torus",
+        "text": "The manuscript reduces the construction to a marked site on a torus. A known piece can supply the other side of the gluing."
+      },
+      {
+        "at": "2026-12-15T23:58:15.530Z",
+        "file": "manuscript/covers.tex",
+        "text": "A short separating cycle cuts the surface into two sides. Tracking odd cycles across that separation gives a restriction that can also be studied on covering surfaces."
+      },
+      {
+        "at": "2026-12-15T23:38:26.464Z",
+        "file": "manuscript/opening.tex",
+        "text": "Instead of listing ever larger snarks, start from torus triangulations, open a site and test the resulting cubic graph."
+      },
+      {
+        "at": "2026-12-15T21:44:37.122Z",
+        "file": "manuscript/expand.tex",
+        "text": "A catalogue restricted to girth five omits graphs containing squares. Generating the square cases separately closes a gap in what a catalogue search can claim."
+      },
+      {
+        "at": "2026-12-15T21:40:14.287Z",
+        "file": "manuscript/intro.tex",
+        "text": "A successful gluing would disprove the genus-two coloring statement. Ruling out this construction would still leave other routes to a counterexample."
+      },
+      {
+        "at": "2026-12-15T21:40:07.725Z",
+        "file": "manuscript/collar.tex",
+        "text": "The square boundary severely constrains how triangles can surround it. The collar argument uses these local degree conditions to exclude a girth-six case independently of graph size."
+      },
+      {
+        "at": "2026-12-15T21:39:30.135Z",
+        "file": "manuscript/geometry.tex",
+        "text": "Inspect the geometry of the patch before rebuilding the cubic graph. The arrangement of the boundary vertices constrains which identifications are possible."
+      },
+      {
+        "at": "2026-12-15T20:08:26.838Z",
+        "file": "manuscript/parity.tex",
+        "text": "If every interior degree is even, the square patch satisfies extra parity conditions. The argument compares those conditions with the width of the patch."
+      },
+      {
+        "at": "2026-12-15T18:04:35.812Z",
+        "file": "manuscript/arms.tex",
+        "text": "Study the piece attached to the other side of a separating cycle. Once an acceptable arm is available, the search can concentrate on the harder marked piece."
+      },
+      {
+        "at": "2026-12-15T15:15:47.853Z",
+        "file": "manuscript/factors.tex",
+        "text": "Mark one edge and contract it. The central piece must then support a suitable torus map, which gives a smaller object to inspect before trying an entire gluing."
+      }
+    ],
+    "field": "Topology",
+    "formula": "g = 2",
+    "goal": "A positive example needs more than a drawing on two handles. It must come from Ulrigg’s prescribed gluing of snarks, with faces meeting in the way a polyhedral embedding requires. Such an example would also obstruct the broader coloring claim.",
+    "impact": "A negative answer would have to exclude every choice of starting snarks and every allowed gluing site. It would settle this construction while leaving open the possibility of a different genus-two obstruction.",
+    "pdf": "papers/snark.pdf"
+  },
+  {
+    "slug": "removable",
+    "title": "Removable edges in cubic graphs",
+    "folder": "Hoffmann–Ostenhof’s",
+    "question": "If a cubic graph has a nowhere-zero 4-flow, can we delete one edge and still find such a flow? The remaining edges may carry different values.",
+    "history": "Hoffmann-Ostenhof’s question asks for just one removable edge. Looking at short circuits turns it into a local counting problem about three-edge-colorings.",
+    "sources": {
+      "LaTeX": "paper/removable.tex",
+      "Lean": "lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T13:58:42.403Z",
+        "file": "PARKED.md",
+        "text": "At length 14 a balance certificate blocks the same inequality. The project is paused while the general question remains unresolved."
+      },
+      {
+        "at": "2026-12-15T23:57:01.815Z",
+        "file": "paper/removable.tex",
+        "headline": "Every short circuit supplies removable edges",
+        "text": "The manuscript finds at least two removable edges on each even circuit and three on each odd circuit of length at most 13."
+      },
+      {
+        "at": "2026-12-15T23:45:07.830Z",
+        "file": "paper/parallel.tex",
+        "text": "At length 14 the possible deletions can be studied together. The calculation records patterns of surviving choices instead of testing each pair in isolation."
+      },
+      {
+        "at": "2026-12-15T23:24:56.326Z",
+        "file": "paper/permutation.tex",
+        "text": "Consider two chordless circuits joined by a matching. The parity argument uses this structure to constrain the ways a coloring can pass between the two circuits."
+      },
+      {
+        "at": "2026-12-15T22:00:24.292Z",
+        "file": "paper/cuts.tex",
+        "text": "Split the graph along a cut with a circuit on each side. Marking the open ends records which local replacements could be joined back into the original graph."
+      },
+      {
+        "at": "2026-12-15T20:54:15.652Z",
+        "file": "paper/high_girth.tex",
+        "text": "If all circuits are long, a short-cycle test has little to work with. The manuscript investigates how much extra leverage comes from requiring five edges to separate two cycles."
+      },
+      {
+        "at": "2026-12-15T19:09:15.498Z",
+        "file": "paper/short.tex",
+        "text": "Switching two colors along a circuit can expose an edge that was hard to recognize in the original coloring."
+      },
+      {
+        "at": "2026-12-15T18:32:30.797Z",
+        "file": "paper/five_trees.tex",
+        "text": "A tree neighborhood has no circuit of its own. Replacing it through five open ends lets the argument use connectivity outside the tree to study edges inside."
+      },
+      {
+        "at": "2026-12-15T18:20:53.763Z",
+        "file": "paper/cayley.tex",
+        "text": "A change of matching can turn shared edges of two circuits into a useful configuration. This geometric argument gives a route that bypasses the numerical weight tables."
+      },
+      {
+        "at": "2026-12-15T15:55:22.530Z",
+        "file": "paper/facebound.tex",
+        "text": "Two faces may have common edges in inconvenient positions. The face-count argument asks how much can still be deduced without assuming the shared edges are opposite."
+      }
+    ],
+    "field": "Graph theory",
+    "formula": "G − e",
+    "goal": "At every vertex, the flow coming in must match the flow going out, and every remaining edge has to carry a nonzero value. The task is to prove that at least one edge can always be removed while preserving the possibility of such a flow.",
+    "impact": "A graph that loses this property after every single deletion would disprove the conjecture. The short-circuit results narrow the search by excluding graphs with a sufficiently short cycle.",
+    "pdf": "papers/removable.pdf"
+  },
+  {
+    "slug": "tsp",
+    "title": "The 4/3 conjecture for traveling salespeople",
+    "folder": "(43) Traveling-Salesperson LP Gap",
+    "question": "How much cheaper can a fractional tour be than a real one? The conjecture says that a shortest tour through a metric space costs at most 4/3 of the subtour linear program’s optimum.",
+    "history": "Known examples approach 4/3. Earlier computations compared tours on small numbers of cities. This project instead counts how many extra edges carry positive weight.",
+    "sources": {
+      "LaTeX": "manuscript",
+      "Lean": "lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T13:58:42.401Z",
+        "file": "PARKED.md",
+        "text": "The search is paused pending an argument that works without a cap on the number of edges."
+      },
+      {
+        "at": "2026-12-15T23:39:46.741Z",
+        "file": "manuscript/sparse.tex",
+        "text": "For arbitrary weights, the sparse case covers up to nine extra edges. The proof still depends on the size of the support."
+      },
+      {
+        "at": "2026-12-15T23:13:59.470Z",
+        "file": "manuscript/half.tex",
+        "headline": "Half-integral tours reach excess 18",
+        "text": "When every edge weight is a multiple of one half, the draft reaches 18 edges beyond the number of cities."
+      },
+      {
+        "at": "2026-12-15T21:28:49.647Z",
+        "file": "notes/literature.md",
+        "text": "A single feasible fractional point could disprove the bound if every tour cost more than 4/3 of its value."
+      },
+      {
+        "at": "2026-12-15T18:50:04.746Z",
+        "file": "notes/sixth.md",
+        "text": "Replace the count of exchanged labels by the weight that crosses between groups. That change makes it possible to study small exchanges even with fractional weights."
+      },
+      {
+        "at": "2026-12-15T18:41:16.240Z",
+        "file": "notes/branch.md",
+        "text": "Represent the nested tight cuts as a tree. The cities become leaves, so the number of branching points measures how complicated the fractional solution is."
+      },
+      {
+        "at": "2026-12-15T18:18:24.635Z",
+        "file": "notes/strip.md",
+        "text": "A strip of paired vertices can sit inside a much larger graph. The reduction keeps the outside arbitrary so the calculation depends only on how the strip meets its surroundings."
+      },
+      {
+        "at": "2026-12-15T18:05:58.329Z",
+        "file": "notes/quarter.md",
+        "text": "When multiplying by four clears all denominators, label the four copies separately. The walk rule must still work when two labels exchange places at a time."
+      },
+      {
+        "at": "2026-12-15T17:52:33.540Z",
+        "file": "notes/ports.md",
+        "text": "Cut the graph into pieces and mark where the walk enters and leaves. The key question is whether local walks can be joined without spending twice on the same edge."
+      },
+      {
+        "at": "2026-12-15T16:12:04.489Z",
+        "file": "notes/ladder.md",
+        "text": "A pair of parallel tracks gives a family of test instances. Lengthening the rails changes the support excess while keeping the local structure easy to inspect."
+      },
+      {
+        "at": "2026-12-15T15:59:16.080Z",
+        "file": "notes/parity.md",
+        "text": "A matching argument tracks which endpoints still have odd degree after a transition. Those are the endpoints a later step has to repair before the walk closes."
+      }
+    ],
+    "field": "Optimization",
+    "formula": "4L / 3",
+    "goal": "A proof would turn the fractional cost into a guarantee for every metric instance, regardless of the number of cities. If the relaxation costs $300, there must be a tour costing at most $400. The challenge is to explain why that last $100 always buys enough connectivity.",
+    "impact": "One metric with a tour minimum above the threshold would settle the question the other way. A costly route produced by a particular algorithm would leave open the possibility of a cheaper tour.",
+    "pdf": "papers/tsp.pdf"
+  },
+  {
+    "slug": "erdos-617",
+    "title": "Erdős problem 617",
+    "folder": "Erdos 617",
+    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
+    "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
+    "sources": {
+      "Proof notes": "finite-proof.md",
+      "Python": "verify24.py"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T13:52:59.411Z",
+        "file": "twenty-four.md",
+        "headline": "The finite checks reach 24 colors",
+        "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
+      },
+      {
+        "at": "2026-12-15T23:42:00.012Z",
+        "file": "isolation.md",
+        "text": "A color with few edges has little room to connect a full clique to the outside. Counting the edges needed for those connections gives a separate test."
+      },
+      {
+        "at": "2026-12-15T21:40:41.075Z",
+        "file": "twenty-two.md",
+        "text": "For 22 colors, the calculation rules out 21 parameter sets across 2,834 traces."
+      },
+      {
+        "at": "2026-12-15T21:24:20.161Z",
+        "file": "linear.md",
+        "headline": "The large-color argument reaches 1,000",
+        "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
+      },
+      {
+        "at": "2026-12-15T21:17:56.196Z",
+        "file": "sharper.md",
+        "text": "A missing pair inside a proposed part makes the partition more expensive. Counting how those pairs are distributed strengthens the earlier deletion estimate."
+      },
+      {
+        "at": "2026-12-15T20:49:21.529Z",
+        "file": "replacement.md",
+        "text": "Replace one vertex at a time and compare the resulting degree requirements. A candidate that passes the total edge count can still fail a local comparison."
+      },
+      {
+        "at": "2026-12-15T19:40:22.496Z",
+        "file": "twenty.md",
+        "text": "The calculation for 20 colors reuses the refinements for 19. Checking each edge budget separately shows which steps still depend on the precise value of r."
+      },
+      {
+        "at": "2026-12-15T17:46:39.838Z",
+        "file": "finite-proof.md",
+        "text": "Assume every set of r + 1 vertices sees all colors. Each color graph then has a small independence number, forcing it to contain many edges."
+      },
+      {
+        "at": "2026-12-15T17:42:43.832Z",
+        "file": "nineteen.md",
+        "text": "At 19 colors, rounding becomes part of the argument. Quantities that look feasible over the reals may be impossible once every count has to be an integer."
+      },
+      {
+        "at": "2026-12-15T15:51:24.103Z",
+        "file": "peeling.md",
+        "text": "Take an independent set of pivots and remove the rows that are already full. The remaining graph inherits a tighter restriction on the size of an independent set."
+      },
+      {
+        "at": "2026-12-15T14:15:25.103Z",
+        "file": "full-lines.md",
+        "text": "Full cliques cannot all be packed independently. Their combined demand for edges puts a ceiling on the number of cases the finite argument has to examine."
+      }
+    ],
+    "field": "Combinatorics",
+    "formula": "r² + 1",
+    "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
+    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters."
+  },
+  {
+    "slug": "gradient",
+    "title": "The worst case for gradient descent",
+    "folder": "Worst-case Gradient-Descent Curve",
+    "question": "After a fixed number of gradient steps, how large can the final gradient still be if the starting point is within a given distance of a minimizer?",
+    "history": "Taylor, Hendrickx and Glineur proposed an exact curve for smooth strongly convex objectives. Proving it requires both an upper bound and examples that reach it.",
+    "sources": {
+      "LaTeX": "manuscript/note.tex",
+      "Lean": "lean/THG/Textbook.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T00:04:22.850Z",
+        "file": "output/AUDIT.md",
+        "text": "The project’s internal audit recommends clarifying endpoint conventions and where the first branch applies. It reports no defect in the estimate or its attainment."
+      },
+      {
+        "at": "2026-12-15T23:58:32.700Z",
+        "file": "independent/README.md",
+        "text": "A second derivation tackles the final-gradient bound independently. Comparing its assumptions with the original statement helps expose missing endpoint cases."
+      },
+      {
+        "at": "2026-12-15T17:59:54.074Z",
+        "file": "notes/experiments.md",
+        "text": "The numerical experiments help locate difficult step sizes. The proof can then be checked without relying on the accuracy of a floating-point optimizer."
+      },
+      {
+        "at": "2026-12-15T17:59:08.033Z",
+        "file": "manuscript/note.tex",
+        "headline": "The upper bound meets the worst-case examples",
+        "text": "The manuscript reports a proof of Conjecture 3 across its full parameter range, including examples attaining the bound."
+      },
+      {
+        "at": "2026-12-15T17:59:02.773Z",
+        "file": "manuscript/verification.tex",
+        "text": "Normalize the smoothness and initial radius to one. This puts numerical performance estimates for different runs on a common scale before comparing them with the formula."
+      },
+      {
+        "at": "2026-12-15T17:59:02.727Z",
+        "file": "manuscript/extensions.tex",
+        "text": "Fix a trajectory attaining the bound and examine what it forces about the underlying function. The values seen along the run may determine only part of the objective."
+      },
+      {
+        "at": "2026-12-15T17:54:55.568Z",
+        "file": "manuscript/consequences.tex",
+        "text": "Up to the switching point, a one-dimensional comparison can reproduce two final quantities at once. That gives a simpler model for studying a higher-dimensional run."
+      },
+      {
+        "at": "2026-12-15T17:54:55.562Z",
+        "file": "manuscript/stability.tex",
+        "text": "If a run nearly reaches the worst case, how close must its path be to an exact maximizer? The stability argument studies that question on either side of the switch."
+      },
+      {
+        "at": "2026-12-15T17:43:32.297Z",
+        "file": "manuscript/primitive.tex",
+        "text": "Replace a constant step by a prescribed sequence of step sizes. The extension asks which comparison arguments survive when the same update is no longer repeated."
+      },
+      {
+        "at": "2026-12-15T17:41:54.807Z",
+        "file": "lean/THG/Textbook.lean",
+        "text": "The Lean statement uses gradients over the real numbers and allows the dimension and number of steps to vary."
+      }
+    ],
+    "field": "Optimization",
+    "formula": "‖∇f(xₙ)‖",
+    "goal": "An exact worst-case formula gives a guarantee after a specified number of steps. Given the step size, smoothness, curvature and starting distance, it tells us how far the final gradient can still be from zero.",
+    "impact": "A sharp result needs an example reaching the proposed limit and a proof that no allowed function in any dimension can exceed it. Together they tell us whether a better uniform guarantee would require changing the assumptions or the algorithm.",
+    "pdf": "papers/gradient.pdf"
+  }
+];
