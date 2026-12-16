@@ -1,5 +1,84 @@
 const MATH = [
   {
+    "slug": "matrix",
+    "title": "3 × 3 matrix multiplication in 22 products",
+    "folder": "3×3 Matrix Multiplication with 22 Products",
+    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
+    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Laderman.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T17:49:46.451Z",
+        "text": "The binary search now separates checking the archived coverage tables from rebuilding the search trees. The first check can catch missing cases in the records. Establishing that each search really has no solution requires the full replay.",
+        "file": "binary/replay.py"
+      },
+      {
+        "at": "2026-12-16T16:52:05.552Z",
+        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
+        "file": "binary/class484.md"
+      },
+      {
+        "at": "2026-12-16T14:39:17.226Z",
+        "file": "three_poles.md",
+        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
+      },
+      {
+        "at": "2026-12-16T14:38:13.383Z",
+        "file": "search/projection.tex",
+        "headline": "A shorter formula must leave Laderman’s span",
+        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
+      },
+      {
+        "at": "2026-12-16T14:31:13.341Z",
+        "file": "search/README.md",
+        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
+      },
+      {
+        "at": "2026-12-16T14:30:42.267Z",
+        "file": "support.py",
+        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
+      },
+      {
+        "at": "2026-12-16T14:23:37.774Z",
+        "file": "collision.py",
+        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
+      },
+      {
+        "at": "2026-12-16T14:18:45.405Z",
+        "file": "finite/README.md",
+        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
+      },
+      {
+        "at": "2026-12-16T14:15:58.684Z",
+        "file": "independent.py",
+        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
+      },
+      {
+        "at": "2026-12-16T14:14:22.536Z",
+        "file": "test_checker.py",
+        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
+      },
+      {
+        "at": "2026-12-16T14:14:03.155Z",
+        "file": "Laderman.lean",
+        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
+      },
+      {
+        "at": "2026-12-16T14:11:35.126Z",
+        "file": "checker.py",
+        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
+      }
+    ],
+    "field": "Algebra",
+    "formula": "3 × 3 → 22?",
+    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
+    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
+    "pdf": "papers/matrix.pdf"
+  },
+  {
     "slug": "turan",
     "title": "Turán’s tetrahedron conjecture",
     "folder": "Turán’s Tetrahedron Conjecture",
@@ -10,6 +89,11 @@ const MATH = [
       "Lean": "lean"
     },
     "updates": [
+      {
+        "at": "2026-12-16T17:46:50.819Z",
+        "text": "Under the draft’s split-extension assumptions, equality forces a sequence of balanced layers. Each layer assigns equal mass to the three classes, and the cyclic orientation alternates between successive layers. The argument covers this restricted family.",
+        "file": "extension/notes/rigidity.tex"
+      },
       {
         "at": "2026-12-16T17:17:03.392Z",
         "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors.",
@@ -79,6 +163,181 @@ const MATH = [
     ]
   },
   {
+    "slug": "efx",
+    "title": "Fair division among four agents",
+    "folder": "EFX",
+    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
+    "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
+    "sources": {
+      "LaTeX": "four_agents.tex",
+      "Lean": "Lifting.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T17:42:51.984Z",
+        "text": "A Lean replay checks the integer comparisons and logical steps in the ten-good certificates. The argument connecting the initial clauses to fair allocations still needs a separate mathematical justification.",
+        "file": "ten/Replay.lean"
+      },
+      {
+        "at": "2026-12-16T17:11:43.404Z",
+        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison.",
+        "file": "ten/terminal.md"
+      },
+      {
+        "at": "2026-12-16T14:33:24.715Z",
+        "file": "README.md",
+        "text": "Adding copies extends the argument under a lower bound on how much each agent values frequently repeated goods. Arbitrary valuations still pose a problem."
+      },
+      {
+        "at": "2026-12-16T14:32:26.879Z",
+        "file": "four_agents.tex",
+        "headline": "Three types covered through 20 goods",
+        "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
+      },
+      {
+        "at": "2026-12-16T14:25:37.399Z",
+        "file": "allocate_types.py",
+        "text": "When several goods are identical, the search can store how many each person receives. A small table of counts can describe an allocation with thousands of physical items."
+      },
+      {
+        "at": "2026-12-16T14:24:31.341Z",
+        "file": "baseline.py",
+        "text": "Exact rational comparisons keep ties and zero valuations in the search."
+      },
+      {
+        "at": "2026-12-16T14:21:58.214Z",
+        "file": "extension_dual.py",
+        "text": "The alternative check combines inequalities with nonnegative weights. This provides a second way to see why the proposed allocation works across a whole region of valuations."
+      },
+      {
+        "at": "2026-12-16T14:21:21.950Z",
+        "file": "extension.py",
+        "text": "Try to strip off equal batches of identical goods until only a small instance remains. The residual cases need their own certificates before the batches can be restored."
+      },
+      {
+        "at": "2026-12-16T14:16:50.078Z",
+        "file": "sweep.py",
+        "text": "The sweep checks one total number of goods at a time. Keeping those runs separate lets a failed case be traced to a particular size and pattern of multiplicities."
+      },
+      {
+        "at": "2026-12-16T14:14:07.982Z",
+        "file": "replay_atashbar.py",
+        "text": "Replay Atashbar’s case with multiplicities four, three and three. It gives a concrete test of how the decision tree handles several copies of each item."
+      },
+      {
+        "at": "2026-12-16T14:13:11.279Z",
+        "file": "ten_oracle_test.py",
+        "text": "For saved examples, compare the faster search against a direct enumeration of assignments. Disagreement would expose a shortcut that overlooked a possible division."
+      },
+      {
+        "at": "2026-12-16T14:12:33.222Z",
+        "file": "ten_search.py",
+        "text": "Ten individually valued goods no longer fit the three-type reduction. The separate search tracks which comparisons between top choices restrict the possible allocations."
+      }
+    ],
+    "field": "Fair division",
+    "formula": "EFX₀",
+    "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
+    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
+    "pdf": "papers/efx.pdf",
+    "resources": [
+      {
+        "file": "ten/Kernel.lean"
+      },
+      {
+        "file": "ten/Replay.lean"
+      }
+    ]
+  },
+  {
+    "slug": "quantum",
+    "title": "Qubit–qutrit quantum correlations",
+    "folder": "Qubit–Qutrit Quantum Correlations",
+    "question": "Measure a two-level and a three-level quantum system in two complementary ways. Can the sum of the two measured correlations exceed the total quantum mutual information?",
+    "history": "The complementary correlations conjecture compares what different measurements reveal about the same state. In dimensions two and three, the draft reduces the choice of bases to standard and Fourier measurements.",
+    "sources": {
+      "LaTeX": "manuscript/main.tex",
+      "Lean": "formal"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T17:42:42.238Z",
+        "headline": "One uniform qutrit measurement suffices in the new argument",
+        "text": "The draft derives a nonnegative correlation gap when either qutrit measurement gives all three outcomes equal probability. The other measurement can be biased. Its most likely outcome determines which of two estimates applies.",
+        "file": "manuscript/fairbob.tex"
+      },
+      {
+        "at": "2026-12-16T17:07:21.489Z",
+        "text": "A new sufficient condition uses only the state of the three-level system. When its two measurement distributions reconstruct that state in the proposed way, the draft derives a nonnegative gap without further assumptions on the correlations.",
+        "file": "manuscript/marginal.tex"
+      },
+      {
+        "at": "2026-12-16T16:19:40.346Z",
+        "file": "manuscript/main.tex",
+        "headline": "Two families satisfy the correlation bound",
+        "text": "The manuscript covers mixtures of two product states and states classical in any qutrit basis. A negative gap for a general state would still overturn the conjecture."
+      },
+      {
+        "at": "2026-12-15T21:08:17.159Z",
+        "file": "manuscript/commuting.tex",
+        "text": "The two measurement tables need not match. The extension studies when the observables still have enough shared structure for the earlier comparison to apply."
+      },
+      {
+        "at": "2026-12-15T19:06:37.793Z",
+        "file": "manuscript/qubit.tex",
+        "text": "The curvature calculation on the qubit side also works when the second system has more than three levels."
+      },
+      {
+        "at": "2026-12-15T19:04:40.694Z",
+        "file": "manuscript/minima.tex",
+        "text": "A putative negative minimum might lie on the boundary of the state space. Zero eigenvalues and empty cells in the measurement tables need separate treatment there."
+      },
+      {
+        "at": "2026-12-15T18:44:17.707Z",
+        "file": "manuscript/line.tex",
+        "text": "A mixture of two product states gives a single mixing parameter. Varying that parameter lets the proof compare entropy along a line."
+      },
+      {
+        "at": "2026-12-15T18:00:04.372Z",
+        "file": "manuscript/gibbs.tex",
+        "text": "Hold the observed measurement data fixed and maximize entropy. The resulting formulation leaves just four independent interaction parameters in the Hamiltonian."
+      },
+      {
+        "at": "2026-12-15T17:24:04.055Z",
+        "file": "manuscript/dual.tex",
+        "text": "Recast the inequality as a global optimization test. This separates the question about all physical states from the local curvature calculation along one family."
+      },
+      {
+        "at": "2026-12-15T16:20:25.966Z",
+        "file": "manuscript/equality.tex",
+        "text": "If one qubit measurement gives equally likely outcomes, an existing inequality applies. Examining when equality occurs helps identify states near which a numerical search could be misleading."
+      },
+      {
+        "at": "2026-12-15T15:18:52.531Z",
+        "file": "manuscript/anchors.tex",
+        "text": "At a product state the systems share no information. Perturbing such a state tests how the two measured correlations grow relative to the total correlation."
+      },
+      {
+        "at": "2026-12-15T15:17:36.246Z",
+        "file": "manuscript/covariance.tex",
+        "text": "Two qutrit observables diagonal in different bases need not vary independently. A sharp covariance inequality limits the simultaneous fluctuations available to both measurements."
+      }
+    ],
+    "field": "Quantum information",
+    "formula": "ℂ² ⊗ ℂ³",
+    "goal": "The target is a nonnegative gap. Start with all the information the systems share and subtract what the two complementary measurement settings reveal. A proof would show that adding the two readouts never exceeds the original total.",
+    "impact": "A single physical state with a rigorously negative gap would disprove the inequality. Near zero, the calculation has to distinguish a genuine violation from numerical noise or an exact equality case.",
+    "pdf": "papers/quantum.pdf",
+    "resources": [
+      {
+        "file": "formal/Marginal.lean"
+      },
+      {
+        "file": "formal/Table.lean"
+      }
+    ]
+  },
+  {
     "slug": "kissing",
     "title": "The kissing number in dimension five",
     "folder": "Kissing Number in Dimension Five",
@@ -89,6 +348,11 @@ const MATH = [
       "Lean": "Seeds.lean"
     },
     "updates": [
+      {
+        "at": "2026-12-16T17:28:13.203Z",
+        "text": "The search tests counting inequalities on a numerical distribution of quadruples. A negative value points to a constraint worth adding in the next run. An exact check would still be needed to certify an improved bound.",
+        "file": "level2/counts.py"
+      },
       {
         "at": "2026-12-16T17:13:45.039Z",
         "text": "Adding extra constraints around a pair of points still leaves the four-point relaxation above 43.0035 through degree eleven in the family tested. This limits the method while leaving the range of 40 to 43 unchanged.",
@@ -162,162 +426,6 @@ const MATH = [
     ]
   },
   {
-    "slug": "efx",
-    "title": "Fair division among four agents",
-    "folder": "EFX",
-    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
-    "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
-    "sources": {
-      "LaTeX": "four_agents.tex",
-      "Lean": "Lifting.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T17:11:43.404Z",
-        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison.",
-        "file": "ten/terminal.md"
-      },
-      {
-        "at": "2026-12-16T14:33:24.715Z",
-        "file": "README.md",
-        "text": "Adding copies extends the argument under a lower bound on how much each agent values frequently repeated goods. Arbitrary valuations still pose a problem."
-      },
-      {
-        "at": "2026-12-16T14:32:26.879Z",
-        "file": "four_agents.tex",
-        "headline": "Three types covered through 20 goods",
-        "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
-      },
-      {
-        "at": "2026-12-16T14:25:37.399Z",
-        "file": "allocate_types.py",
-        "text": "When several goods are identical, the search can store how many each person receives. A small table of counts can describe an allocation with thousands of physical items."
-      },
-      {
-        "at": "2026-12-16T14:24:31.341Z",
-        "file": "baseline.py",
-        "text": "Exact rational comparisons keep ties and zero valuations in the search."
-      },
-      {
-        "at": "2026-12-16T14:21:58.214Z",
-        "file": "extension_dual.py",
-        "text": "The alternative check combines inequalities with nonnegative weights. This provides a second way to see why the proposed allocation works across a whole region of valuations."
-      },
-      {
-        "at": "2026-12-16T14:21:21.950Z",
-        "file": "extension.py",
-        "text": "Try to strip off equal batches of identical goods until only a small instance remains. The residual cases need their own certificates before the batches can be restored."
-      },
-      {
-        "at": "2026-12-16T14:16:50.078Z",
-        "file": "sweep.py",
-        "text": "The sweep checks one total number of goods at a time. Keeping those runs separate lets a failed case be traced to a particular size and pattern of multiplicities."
-      },
-      {
-        "at": "2026-12-16T14:14:07.982Z",
-        "file": "replay_atashbar.py",
-        "text": "Replay Atashbar’s case with multiplicities four, three and three. It gives a concrete test of how the decision tree handles several copies of each item."
-      },
-      {
-        "at": "2026-12-16T14:13:11.279Z",
-        "file": "ten_oracle_test.py",
-        "text": "For saved examples, compare the faster search against a direct enumeration of assignments. Disagreement would expose a shortcut that overlooked a possible division."
-      },
-      {
-        "at": "2026-12-16T14:12:33.222Z",
-        "file": "ten_search.py",
-        "text": "Ten individually valued goods no longer fit the three-type reduction. The separate search tracks which comparisons between top choices restrict the possible allocations."
-      }
-    ],
-    "field": "Fair division",
-    "formula": "EFX₀",
-    "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
-    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
-    "pdf": "papers/efx.pdf"
-  },
-  {
-    "slug": "quantum",
-    "title": "Qubit–qutrit quantum correlations",
-    "folder": "Qubit–Qutrit Quantum Correlations",
-    "question": "Measure a two-level and a three-level quantum system in two complementary ways. Can the sum of the two measured correlations exceed the total quantum mutual information?",
-    "history": "The complementary correlations conjecture compares what different measurements reveal about the same state. In dimensions two and three, the draft reduces the choice of bases to standard and Fourier measurements.",
-    "sources": {
-      "LaTeX": "manuscript/main.tex",
-      "Lean": "formal"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T17:07:21.489Z",
-        "text": "A new sufficient condition uses only the state of the three-level system. When its two measurement distributions reconstruct that state in the proposed way, the draft derives a nonnegative gap without further assumptions on the correlations.",
-        "file": "manuscript/marginal.tex"
-      },
-      {
-        "at": "2026-12-16T16:19:40.346Z",
-        "file": "manuscript/main.tex",
-        "headline": "Two families satisfy the correlation bound",
-        "text": "The manuscript covers mixtures of two product states and states classical in any qutrit basis. A negative gap for a general state would still overturn the conjecture."
-      },
-      {
-        "at": "2026-12-15T21:08:17.159Z",
-        "file": "manuscript/commuting.tex",
-        "text": "The two measurement tables need not match. The extension studies when the observables still have enough shared structure for the earlier comparison to apply."
-      },
-      {
-        "at": "2026-12-15T19:06:37.793Z",
-        "file": "manuscript/qubit.tex",
-        "text": "The curvature calculation on the qubit side also works when the second system has more than three levels."
-      },
-      {
-        "at": "2026-12-15T19:04:40.694Z",
-        "file": "manuscript/minima.tex",
-        "text": "A putative negative minimum might lie on the boundary of the state space. Zero eigenvalues and empty cells in the measurement tables need separate treatment there."
-      },
-      {
-        "at": "2026-12-15T18:44:17.707Z",
-        "file": "manuscript/line.tex",
-        "text": "A mixture of two product states gives a single mixing parameter. Varying that parameter lets the proof compare entropy along a line."
-      },
-      {
-        "at": "2026-12-15T18:00:04.372Z",
-        "file": "manuscript/gibbs.tex",
-        "text": "Hold the observed measurement data fixed and maximize entropy. The resulting formulation leaves just four independent interaction parameters in the Hamiltonian."
-      },
-      {
-        "at": "2026-12-15T17:24:04.055Z",
-        "file": "manuscript/dual.tex",
-        "text": "Recast the inequality as a global optimization test. This separates the question about all physical states from the local curvature calculation along one family."
-      },
-      {
-        "at": "2026-12-15T16:20:25.966Z",
-        "file": "manuscript/equality.tex",
-        "text": "If one qubit measurement gives equally likely outcomes, an existing inequality applies. Examining when equality occurs helps identify states near which a numerical search could be misleading."
-      },
-      {
-        "at": "2026-12-15T15:18:52.531Z",
-        "file": "manuscript/anchors.tex",
-        "text": "At a product state the systems share no information. Perturbing such a state tests how the two measured correlations grow relative to the total correlation."
-      },
-      {
-        "at": "2026-12-15T15:17:36.246Z",
-        "file": "manuscript/covariance.tex",
-        "text": "Two qutrit observables diagonal in different bases need not vary independently. A sharp covariance inequality limits the simultaneous fluctuations available to both measurements."
-      }
-    ],
-    "field": "Quantum information",
-    "formula": "ℂ² ⊗ ℂ³",
-    "goal": "The target is a nonnegative gap. Start with all the information the systems share and subtract what the two complementary measurement settings reveal. A proof would show that adding the two readouts never exceeds the original total.",
-    "impact": "A single physical state with a rigorously negative gap would disprove the inequality. Near zero, the calculation has to distinguish a genuine violation from numerical noise or an exact equality case.",
-    "pdf": "papers/quantum.pdf",
-    "resources": [
-      {
-        "file": "formal/Marginal.lean"
-      },
-      {
-        "file": "formal/Table.lean"
-      }
-    ]
-  },
-  {
     "slug": "erdos-617",
     "title": "Erdős problem 617",
     "folder": "Erdos 617",
@@ -328,6 +436,11 @@ const MATH = [
       "Python": "verify24.py"
     },
     "updates": [
+      {
+        "at": "2026-12-16T17:19:34.234Z",
+        "text": "An alternative approach to the middle range removes the vertices shared by two closed neighborhoods. Counting what remains gives necessary conditions for a smallest obstruction in a variant that allows added edges. Those conditions alone do not rule every obstruction out.",
+        "file": "neighbors.md"
+      },
       {
         "at": "2026-12-16T17:00:18.514Z",
         "headline": "The finite argument reaches 25 colors",
@@ -478,82 +591,11 @@ const MATH = [
       {
         "file": "glue45/output/pdf/overlap.pdf",
         "pdf": "papers/ramsey-9913a4d4054f.pdf"
+      },
+      {
+        "file": "glue45/regular/Moments.lean"
       }
     ]
-  },
-  {
-    "slug": "matrix",
-    "title": "3 × 3 matrix multiplication in 22 products",
-    "folder": "3×3 Matrix Multiplication with 22 Products",
-    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
-    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
-    "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Laderman.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T16:52:05.552Z",
-        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
-        "file": "binary/class484.md"
-      },
-      {
-        "at": "2026-12-16T14:39:17.226Z",
-        "file": "three_poles.md",
-        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
-      },
-      {
-        "at": "2026-12-16T14:38:13.383Z",
-        "file": "search/projection.tex",
-        "headline": "A shorter formula must leave Laderman’s span",
-        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
-      },
-      {
-        "at": "2026-12-16T14:31:13.341Z",
-        "file": "search/README.md",
-        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
-      },
-      {
-        "at": "2026-12-16T14:30:42.267Z",
-        "file": "support.py",
-        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
-      },
-      {
-        "at": "2026-12-16T14:23:37.774Z",
-        "file": "collision.py",
-        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
-      },
-      {
-        "at": "2026-12-16T14:18:45.405Z",
-        "file": "finite/README.md",
-        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
-      },
-      {
-        "at": "2026-12-16T14:15:58.684Z",
-        "file": "independent.py",
-        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
-      },
-      {
-        "at": "2026-12-16T14:14:22.536Z",
-        "file": "test_checker.py",
-        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
-      },
-      {
-        "at": "2026-12-16T14:14:03.155Z",
-        "file": "Laderman.lean",
-        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
-      },
-      {
-        "at": "2026-12-16T14:11:35.126Z",
-        "file": "checker.py",
-        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
-      }
-    ],
-    "field": "Algebra",
-    "formula": "3 × 3 → 22?",
-    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
-    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
-    "pdf": "papers/matrix.pdf"
   },
   {
     "slug": "packing",
