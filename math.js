@@ -1,5 +1,650 @@
 const MATH = [
   {
+    "slug": "turan",
+    "title": "Turán’s tetrahedron conjecture",
+    "folder": "Turán’s Tetrahedron Conjecture",
+    "question": "How many triples can we choose from a large set without taking all four triples on any four points?",
+    "history": "Turán’s construction keeps a limiting fraction of 5/9. The conjecture says no construction can do better. The project compares small weighted constructions with bounds that apply to all triple systems.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T21:19:00.247Z",
+        "headline": "The block sizes can vary freely",
+        "text": "Within three balanced classes, the draft now allows any number of disjoint marked blocks of any size. The density still cannot exceed five ninths under the two rules governing how pairs connect to neighboring classes.",
+        "result": {
+          "status": "partial",
+          "title": "Turán’s tetrahedron conjecture",
+          "summary": "The draft reports an upper bound below 0.557302552175469. It reaches the conjectured five ninths for balanced templates with disjoint marked blocks of arbitrary sizes under two incidence rules.",
+          "verification": "The block argument retains both incidence assumptions. Lean covers selected algebraic steps and conditional bounds. The general upper bound depends on a separate finite certificate.",
+          "at": "2026-12-16T21:19:00.247Z"
+        },
+        "file": "extension/notes/unlimited.tex"
+      },
+      {
+        "at": "2026-12-16T20:36:03.995Z",
+        "text": "At equality, the draft decomposes a balanced distribution over many layers into a mixture of three-point cyclic distributions. Under the stated degree assumptions, each component keeps the same degree at every color in the support.",
+        "file": "extension/notes/localize.tex"
+      },
+      {
+        "at": "2026-12-16T20:17:44.594Z",
+        "text": "How much density does a layered construction lose when a new color has a sparse set of connections? If an independent set in its link has mass above five ninths, the draft bounds the shortfall from five ninths by at least a constant times the square of the excess.",
+        "file": "extension/notes/layerapex.tex"
+      },
+      {
+        "at": "2026-12-16T19:38:15.860Z",
+        "text": "The new argument lets each class of a layered construction contain internal edges. It compares the contribution of those edges with the cost of omitted pairs, using a rule that marks at most one of three sampled vertices.",
+        "file": "extension/notes/cover.tex"
+      },
+      {
+        "at": "2026-12-16T19:04:03.436Z",
+        "text": "The draft allows triples inside each of three cyclically ordered classes. If no class carries more than two thirds of the mass and no triple pairs two members of a class with one from its predecessor, the density is at most five ninths. Equality forces the balanced cyclic construction.",
+        "file": "extension/notes/palette.tex"
+      },
+      {
+        "at": "2026-12-16T18:35:25.100Z",
+        "text": "The draft reaches five ninths for a family defined by arrows between pairs. Each accepted triple must have no isolated vertex and no vertex pointing to both others. Whether every tetrahedron-free system can be described this way remains a separate question.",
+        "file": "extension/notes/oriented.tex"
+      },
+      {
+        "at": "2026-12-16T18:05:53.699Z",
+        "text": "The new counting argument selects directed paths of two steps so that every directed four-cycle contains at least one selected path. Weighting a path by the product of its three vertex weights turns this covering problem into a quantitative bound.",
+        "file": "extension/notes/cycles.tex"
+      },
+      {
+        "at": "2026-12-16T17:46:50.819Z",
+        "text": "Under the draft’s split-extension assumptions, equality forces a sequence of balanced layers. Each layer assigns equal mass to the three classes, and the cyclic orientation alternates between successive layers. The argument covers this restricted family.",
+        "file": "extension/notes/rigidity.tex"
+      },
+      {
+        "at": "2026-12-16T17:17:03.392Z",
+        "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors.",
+        "file": "extension/notes/balanced.tex"
+      },
+      {
+        "at": "2026-12-16T14:36:33.038Z",
+        "file": "README.md",
+        "text": "For weighted templates with at most six colors, the draft reaches exactly 5/9. The equality cases include a six-color family alongside cyclic refinements."
+      },
+      {
+        "at": "2026-12-16T14:34:22.427Z",
+        "file": "replay.tex",
+        "text": "The replay separates the short calculation needed for the main bound from the longer discovery process. This lets a reader test the certificate without retraining the search."
+      },
+      {
+        "at": "2026-12-16T14:34:22.237Z",
+        "file": "curvature.tex",
+        "text": "At a maximum, a small feasible change of weights cannot curve upward in a stationary direction. The draft converts that second-derivative observation into extra inequalities."
+      },
+      {
+        "at": "2026-12-16T14:34:22.022Z",
+        "file": "note.tex",
+        "headline": "A smaller upper bound for unrestricted systems",
+        "text": "The draft reports an upper bound below 0.557302552175469. That still leaves about 0.001747 between the bound and Turán’s construction."
+      },
+      {
+        "at": "2026-12-16T14:28:07.073Z",
+        "file": "lean/formalization.tex",
+        "text": "The Lean files prove a conditional certificate theorem. Its hypotheses identify the finite data that still need to be checked outside that theorem."
+      },
+      {
+        "at": "2026-12-16T14:25:33.629Z",
+        "file": "search.py",
+        "text": "Floating-point optimization suggests which inequalities might improve the bound. The promising coefficients then have to survive a separate exact check."
+      },
+      {
+        "at": "2026-12-16T14:25:33.629Z",
+        "file": "october.py",
+        "text": "Revisit the earlier bound before comparing it with the new fraction. Using exact arithmetic keeps a small improvement from disappearing in rounded decimal output."
+      },
+      {
+        "at": "2026-12-16T14:21:19.077Z",
+        "file": "refine.py",
+        "text": "Add candidate constraints a few at a time. This lets the search concentrate on the six-root curvature tests that actually affect the current solution."
+      },
+      {
+        "at": "2026-12-16T14:19:02.568Z",
+        "file": "lean/Reduction.lean",
+        "text": "The formal reduction isolates a finite calculation so that the analytic steps can be checked separately."
+      },
+      {
+        "at": "2026-12-16T14:13:45.750Z",
+        "file": "baseline.py",
+        "text": "Rebuild the classical construction first. An independent check tries all 5,040 orderings of seven positions, providing a reference calculation for the later search."
+      }
+    ],
+    "field": "Extremal combinatorics",
+    "formula": "π(K₄³) = 5/9?",
+    "goal": "A proof would show that for any fixed margin above 5/9, every sufficiently large collection of triples denser than that threshold contains all four faces of a tetrahedron. Small finite examples can exceed the limiting density.",
+    "impact": "To disprove the conjecture, a construction would have to stay above 5/9 by a fixed amount as the number of points grows. An exact result for a bounded family of templates still leaves room for a different construction.",
+    "pdf": "papers/turan.pdf",
+    "resources": [
+      {
+        "file": "extension/lean/Apex.lean"
+      },
+      {
+        "file": "extension/lean/Blocks.lean"
+      },
+      {
+        "file": "extension/lean/Cycles.lean"
+      },
+      {
+        "file": "extension/lean/Mixed.lean"
+      },
+      {
+        "file": "extension/lean/Shadow.lean"
+      }
+    ],
+    "result": {
+      "status": "partial",
+      "title": "Turán’s tetrahedron conjecture",
+      "summary": "The draft reports an upper bound below 0.557302552175469. It reaches the conjectured five ninths for balanced templates with disjoint marked blocks of arbitrary sizes under two incidence rules.",
+      "verification": "The block argument retains both incidence assumptions. Lean covers selected algebraic steps and conditional bounds. The general upper bound depends on a separate finite certificate.",
+      "paper": "Six-root curvature tests for the Turán density of the tetrahedron",
+      "at": "2026-12-16T21:19:00.247Z",
+      "issued": "2026"
+    }
+  },
+  {
+    "slug": "matrix",
+    "title": "3 × 3 matrix multiplication in 22 products",
+    "folder": "3×3 Matrix Multiplication with 22 Products",
+    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
+    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Laderman.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T21:12:59.644Z",
+        "text": "In the binary search, count both copies of the central factor. The draft rules out six occurrences in a plane through that center for five specific plane types, without restricting the other two factors.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "The binary search excludes five types of planes containing six occurrences through the center of a candidate collision. The general 22-product question remains open here.",
+          "verification": "The exclusion uses finite searches over the two-element field. The separate Lean check concerns a 23-product formula.",
+          "at": "2026-12-16T21:12:59.644Z"
+        },
+        "file": "binary/planes.md"
+      },
+      {
+        "at": "2026-12-16T20:40:51.024Z",
+        "text": "Across all 64,159 catalogue records, the binary search tested three cyclic orientations of each formula. In each test, a candidate collision would need at least three of its twenty ordinary paired factors outside the reference span.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "The new binary tests exclude collisions that keep at least 18 of 20 ordinary paired factors in a tested reference span. The general 22-product question over the rationals or complex numbers remains open here.",
+          "verification": "The draft reports 192,477 catalogue tests over the two-element field, including repeated spans. Lean checks the separate 23-product identity.",
+          "at": "2026-12-16T20:40:51.024Z"
+        },
+        "file": "binary/spans.md"
+      },
+      {
+        "at": "2026-12-16T20:05:43.565Z",
+        "text": "The binary search grouped candidate triples by symmetry and tested 1,469 representatives. The draft reports that 148 admit no valid labeling, and an extra restriction rules out another 77. Passing both tests still leaves the problem of completing a formula.",
+        "file": "binary/incidence.md"
+      },
+      {
+        "at": "2026-12-16T19:48:17.248Z",
+        "text": "A new equality test links all three factors of a product. In the projected problem, if every representative of the first factor is invertible and the rank bound is tight, the other two matrices must each have rank at least two in dimension three.",
+        "file": "binary/missing.md"
+      },
+      {
+        "at": "2026-12-16T19:13:50.556Z",
+        "text": "When a rank-one point repeats in a 23-term binary expansion, project away that point. The new rank inequality forces at least three of the remaining 21 factors to have no rank-one representative in the quotient.",
+        "file": "binary/missing.md"
+      },
+      {
+        "at": "2026-12-16T18:34:03.187Z",
+        "text": "Over the two-element field, fix a nonzero column vector and pair it with every possible row vector. The draft finds that at most six first factors in a 23-term decomposition can come from this family, counting repetitions. An example attains six.",
+        "file": "binary/rows.md"
+      },
+      {
+        "at": "2026-12-16T17:55:10.851Z",
+        "text": "For the proposed binary collision, the draft limits any line containing an invertible matrix to three factors in the expanded list of 23 terms. The restriction applies separately in each of the three positions and leaves the unrestricted rank question open.",
+        "file": "binary/README.md"
+      },
+      {
+        "at": "2026-12-16T17:49:46.451Z",
+        "text": "The binary search now separates checking the archived coverage tables from rebuilding the search trees. The first check can catch missing cases in the records. Establishing that each search really has no solution requires the full replay.",
+        "file": "binary/replay.py"
+      },
+      {
+        "at": "2026-12-16T16:52:05.552Z",
+        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
+        "file": "binary/class484.md"
+      },
+      {
+        "at": "2026-12-16T14:39:17.226Z",
+        "file": "three_poles.md",
+        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
+      },
+      {
+        "at": "2026-12-16T14:38:13.383Z",
+        "file": "search/projection.tex",
+        "headline": "A shorter formula must leave Laderman’s span",
+        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
+      },
+      {
+        "at": "2026-12-16T14:31:13.341Z",
+        "file": "search/README.md",
+        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
+      },
+      {
+        "at": "2026-12-16T14:30:42.267Z",
+        "file": "support.py",
+        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
+      },
+      {
+        "at": "2026-12-16T14:23:37.774Z",
+        "file": "collision.py",
+        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
+      },
+      {
+        "at": "2026-12-16T14:18:45.405Z",
+        "file": "finite/README.md",
+        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
+      },
+      {
+        "at": "2026-12-16T14:15:58.684Z",
+        "file": "independent.py",
+        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
+      },
+      {
+        "at": "2026-12-16T14:14:22.536Z",
+        "file": "test_checker.py",
+        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
+      },
+      {
+        "at": "2026-12-16T14:14:03.155Z",
+        "file": "Laderman.lean",
+        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
+      },
+      {
+        "at": "2026-12-16T14:11:35.126Z",
+        "file": "checker.py",
+        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
+      }
+    ],
+    "field": "Algebra",
+    "formula": "3 × 3 → 22?",
+    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
+    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
+    "pdf": "papers/matrix.pdf",
+    "result": {
+      "status": "active",
+      "title": "Can 22 products multiply two 3 × 3 matrices?",
+      "summary": "The binary search excludes five types of planes containing six occurrences through the center of a candidate collision. The general 22-product question remains open here.",
+      "verification": "The exclusion uses finite searches over the two-element field. The separate Lean check concerns a 23-product formula.",
+      "paper": "Testing length 22 for 3 × 3 matrix multiplication",
+      "at": "2026-12-16T21:12:59.644Z",
+      "issued": "2026"
+    }
+  },
+  {
+    "slug": "erdos-617",
+    "title": "Erdős problem 617",
+    "folder": "Erdos 617",
+    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
+    "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
+    "sources": {
+      "Proof notes": "finite-proof.md",
+      "Python": "verify25.py"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T21:04:51.920Z",
+        "headline": "The finite argument reaches 27 colors",
+        "text": "For 27 colors, the draft starts with 8,153,271 possible row choices. Five survived the earlier tests, and the last test excluded all five. The project also reran the checks for 25 and 26 colors.",
+        "result": {
+          "status": "partial",
+          "title": "Erdős problem 617 on balanced colorings",
+          "summary": "The draft covers up to 27 colors and separately proposes an argument for 500 colors and above. The range from 28 to 499 remains open in this work.",
+          "verification": "The project reports that all 34 parameter sets passed for 27 colors. The arithmetic checks rely on the combinatorial reduction from colorings.",
+          "at": "2026-12-16T21:04:51.920Z"
+        },
+        "file": "research_log.md"
+      },
+      {
+        "at": "2026-12-16T20:27:39.700Z",
+        "headline": "The finite argument reaches 26 colors",
+        "text": "The 26-color calculation groups vertices that share the same two pivots. The draft reports that all 30 parameter sets passed the arithmetic tests. The reduction from a hypothetical coloring to those parameters still needs mathematical review.",
+        "result": {
+          "status": "partial",
+          "title": "Erdős problem 617 on balanced colorings",
+          "summary": "The draft extends the finite argument through 26 colors and separately proposes a proof for 500 colors and above. The two arguments leave 27 through 499 uncovered.",
+          "verification": "The project reports that the Python and Rust checks passed all 30 parameter sets for 26 colors. These checks depend on the combinatorial reductions.",
+          "at": "2026-12-16T20:27:39.700Z"
+        },
+        "file": "research_log.md"
+      },
+      {
+        "at": "2026-12-16T20:03:29.133Z",
+        "text": "In the 25-color calculation, 34 of the 4,555,122 cases examined needed a special argument involving two partners. The draft reports that a second test based on choosing distinct representatives handles all 34 as well.",
+        "file": "research_log.md"
+      },
+      {
+        "at": "2026-12-16T19:39:08.190Z",
+        "text": "The draft reports that the arithmetic checks passed for every heavy-row count from two through eleven, covering 18,923 boxes including subdivisions. The graph argument that reduces the problem to these checks still needs separate review.",
+        "file": "pressure.md"
+      },
+      {
+        "at": "2026-12-16T19:16:12.429Z",
+        "text": "Several rows can make demands on the same large clique. The revised count tracks which pairs actually trigger a demand and lets the threshold vary with the target. This sharpens the test for a possible counterexample.",
+        "file": "credits.md"
+      },
+      {
+        "at": "2026-12-16T18:40:49.277Z",
+        "text": "The new argument targets 500 or more colors. It limits how many missing pairs the lighter rows must account for and restricts each heavy row to pairs outside itself. The arithmetic tests depend on separate graph arguments.",
+        "file": "pressure.md"
+      },
+      {
+        "at": "2026-12-16T18:18:38.586Z",
+        "text": "The revised neighborhood argument bounds the total degree even when extra vertices remain after deletion. It then chooses vertices from several cliques at once to derive additional conditions on a possible counterexample.",
+        "file": "common.md"
+      },
+      {
+        "at": "2026-12-16T17:19:34.234Z",
+        "text": "An alternative approach to the middle range removes the vertices shared by two closed neighborhoods. Counting what remains gives necessary conditions for a smallest obstruction in a variant that allows added edges. Those conditions alone do not rule every obstruction out.",
+        "file": "neighbors.md"
+      },
+      {
+        "at": "2026-12-16T17:00:18.514Z",
+        "headline": "The finite argument reaches 25 colors",
+        "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review.",
+        "file": "twenty-five.md"
+      },
+      {
+        "at": "2026-12-16T13:52:59.411Z",
+        "file": "twenty-four.md",
+        "headline": "The finite checks reach 24 colors",
+        "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
+      },
+      {
+        "at": "2026-12-15T23:42:00.012Z",
+        "file": "isolation.md",
+        "text": "A color with few edges has little room to connect a full clique to the outside. Counting the edges needed for those connections gives a separate test."
+      },
+      {
+        "at": "2026-12-15T21:40:41.075Z",
+        "file": "twenty-two.md",
+        "text": "For 22 colors, the calculation rules out 21 parameter sets across 2,834 traces."
+      },
+      {
+        "at": "2026-12-15T21:24:20.161Z",
+        "file": "linear.md",
+        "headline": "The large-color argument reaches 1,000",
+        "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
+      },
+      {
+        "at": "2026-12-15T21:17:56.196Z",
+        "file": "sharper.md",
+        "text": "A missing pair inside a proposed part makes the partition more expensive. Counting how those pairs are distributed strengthens the earlier deletion estimate."
+      },
+      {
+        "at": "2026-12-15T20:49:21.529Z",
+        "file": "replacement.md",
+        "text": "Replace one vertex at a time and compare the resulting degree requirements. A candidate that passes the total edge count can still fail a local comparison."
+      },
+      {
+        "at": "2026-12-15T19:40:22.496Z",
+        "file": "twenty.md",
+        "text": "The calculation for 20 colors reuses the refinements for 19. Checking each edge budget separately shows which steps still depend on the precise value of r."
+      },
+      {
+        "at": "2026-12-15T17:46:39.838Z",
+        "file": "finite-proof.md",
+        "text": "Assume every set of r + 1 vertices sees all colors. Each color graph then has a small independence number, forcing it to contain many edges."
+      },
+      {
+        "at": "2026-12-15T17:42:43.832Z",
+        "file": "nineteen.md",
+        "text": "At 19 colors, rounding becomes part of the argument. Quantities that look feasible over the reals may be impossible once every count has to be an integer."
+      },
+      {
+        "at": "2026-12-15T15:51:24.103Z",
+        "file": "peeling.md",
+        "text": "Take an independent set of pivots and remove the rows that are already full. The remaining graph inherits a tighter restriction on the size of an independent set."
+      },
+      {
+        "at": "2026-12-15T14:15:25.103Z",
+        "file": "full-lines.md",
+        "text": "Full cliques cannot all be packed independently. Their combined demand for edges puts a ceiling on the number of cases the finite argument has to examine."
+      }
+    ],
+    "field": "Combinatorics",
+    "formula": "r² + 1",
+    "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
+    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters.",
+    "result": {
+      "status": "partial",
+      "title": "Erdős problem 617 on balanced colorings",
+      "summary": "The draft covers up to 27 colors and separately proposes an argument for 500 colors and above. The range from 28 to 499 remains open in this work.",
+      "verification": "The project reports that all 34 parameter sets passed for 27 colors. The arithmetic checks rely on the combinatorial reduction from colorings.",
+      "at": "2026-12-16T21:04:51.920Z",
+      "issued": "2026"
+    }
+  },
+  {
+    "slug": "efx",
+    "title": "Fair division among four agents",
+    "folder": "EFX",
+    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
+    "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
+    "sources": {
+      "LaTeX": "four_agents.tex",
+      "Lean": "Lifting.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-16T20:59:54.061Z",
+        "text": "To handle fewer than ten goods, the formal argument fills unused slots with items worth zero to everyone. It then removes those slots and checks that the remaining allocation still satisfies the fairness inequalities.",
+        "file": "ten/Restrict.lean"
+      },
+      {
+        "at": "2026-12-16T20:45:36.297Z",
+        "text": "The formalization combines four separate orderings of goods with a matching of the leftover items. A single permutation now relates those local choices to the original allocation, so the same good cannot acquire two different identities.",
+        "file": "ten/Assemble.lean"
+      },
+      {
+        "at": "2026-12-16T20:03:50.831Z",
+        "text": "An exchange plan can refer to the same unallocated parcel more than once. The new Lean argument checks how unused goods can replace those repeated references so that the final assignment gives each physical good to at most one person.",
+        "file": "ten/Exchange.lean"
+      },
+      {
+        "at": "2026-12-16T19:45:02.147Z",
+        "text": "The Lean work now tracks the assignments themselves. A successful step must preserve fairness and either allocate all the goods or improve the assignment in the chosen priority order. This gives a way to study termination independently of how the search finds a step.",
+        "file": "ten/Progress.lean"
+      },
+      {
+        "at": "2026-12-16T19:21:17.686Z",
+        "text": "A separate Lean certificate groups the existing bundles into four tokens and keeps the four extra goods distinct. This lets the checker test the allocation step on eight objects under explicit ordering assumptions.",
+        "file": "ten/Bottom.lean"
+      },
+      {
+        "at": "2026-12-16T17:58:07.917Z",
+        "text": "A working draft targets all instances with at most ten goods, allowing each good to have its own values. The finite verification is still in progress. The result for three types of goods uses a separate argument.",
+        "file": "ten/ten_goods.tex"
+      },
+      {
+        "at": "2026-12-16T17:42:51.984Z",
+        "text": "A Lean replay checks the integer comparisons and logical steps in the ten-good certificates. The argument connecting the initial clauses to fair allocations still needs a separate mathematical justification.",
+        "file": "ten/Replay.lean"
+      },
+      {
+        "at": "2026-12-16T17:11:43.404Z",
+        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison.",
+        "file": "ten/terminal.md"
+      },
+      {
+        "at": "2026-12-16T14:33:24.715Z",
+        "file": "README.md",
+        "text": "Adding copies extends the argument under a lower bound on how much each agent values frequently repeated goods. Arbitrary valuations still pose a problem."
+      },
+      {
+        "at": "2026-12-16T14:32:26.879Z",
+        "file": "four_agents.tex",
+        "headline": "Three types covered through 20 goods",
+        "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
+      },
+      {
+        "at": "2026-12-16T14:25:37.399Z",
+        "file": "allocate_types.py",
+        "text": "When several goods are identical, the search can store how many each person receives. A small table of counts can describe an allocation with thousands of physical items."
+      },
+      {
+        "at": "2026-12-16T14:24:31.341Z",
+        "file": "baseline.py",
+        "text": "Exact rational comparisons keep ties and zero valuations in the search."
+      },
+      {
+        "at": "2026-12-16T14:21:58.214Z",
+        "file": "extension_dual.py",
+        "text": "The alternative check combines inequalities with nonnegative weights. This provides a second way to see why the proposed allocation works across a whole region of valuations."
+      },
+      {
+        "at": "2026-12-16T14:21:21.950Z",
+        "file": "extension.py",
+        "text": "Try to strip off equal batches of identical goods until only a small instance remains. The residual cases need their own certificates before the batches can be restored."
+      },
+      {
+        "at": "2026-12-16T14:16:50.078Z",
+        "file": "sweep.py",
+        "text": "The sweep checks one total number of goods at a time. Keeping those runs separate lets a failed case be traced to a particular size and pattern of multiplicities."
+      },
+      {
+        "at": "2026-12-16T14:14:07.982Z",
+        "file": "replay_atashbar.py",
+        "text": "Replay Atashbar’s case with multiplicities four, three and three. It gives a concrete test of how the decision tree handles several copies of each item."
+      },
+      {
+        "at": "2026-12-16T14:13:11.279Z",
+        "file": "ten_oracle_test.py",
+        "text": "For saved examples, compare the faster search against a direct enumeration of assignments. Disagreement would expose a shortcut that overlooked a possible division."
+      },
+      {
+        "at": "2026-12-16T14:12:33.222Z",
+        "file": "ten_search.py",
+        "text": "Ten individually valued goods no longer fit the three-type reduction. The separate search tracks which comparisons between top choices restrict the possible allocations."
+      }
+    ],
+    "field": "Fair division",
+    "formula": "EFX₀",
+    "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
+    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
+    "pdf": "papers/efx.pdf",
+    "resources": [
+      {
+        "file": "ten/Assemble.lean"
+      },
+      {
+        "file": "ten/Bijection.lean"
+      },
+      {
+        "file": "ten/Bits.lean"
+      },
+      {
+        "file": "ten/Bottom.lean"
+      },
+      {
+        "file": "ten/BottomReplay.lean"
+      },
+      {
+        "file": "ten/Census.lean"
+      },
+      {
+        "file": "ten/Document.lean"
+      },
+      {
+        "file": "ten/Dyadic.lean"
+      },
+      {
+        "file": "ten/Exchange.lean"
+      },
+      {
+        "file": "ten/First.lean"
+      },
+      {
+        "file": "ten/Geometry.lean"
+      },
+      {
+        "file": "ten/Interpretation.lean"
+      },
+      {
+        "file": "ten/Kernel.lean"
+      },
+      {
+        "file": "ten/Layout.lean"
+      },
+      {
+        "file": "ten/Masks.lean"
+      },
+      {
+        "file": "ten/Match.lean"
+      },
+      {
+        "file": "ten/Packing.lean"
+      },
+      {
+        "file": "ten/Pattern.lean"
+      },
+      {
+        "file": "ten/Perturb.lean"
+      },
+      {
+        "file": "ten/Progress.lean"
+      },
+      {
+        "file": "ten/Realize.lean"
+      },
+      {
+        "file": "ten/Replay.lean"
+      },
+      {
+        "file": "ten/Rescore.lean"
+      },
+      {
+        "file": "ten/Restrict.lean"
+      },
+      {
+        "file": "ten/Semantics.lean"
+      },
+      {
+        "file": "ten/Seven.lean"
+      },
+      {
+        "file": "ten/Solution.lean"
+      },
+      {
+        "file": "ten/Source.lean"
+      },
+      {
+        "file": "ten/Top.lean"
+      },
+      {
+        "file": "ten/Transport.lean"
+      },
+      {
+        "file": "ten/Vectors.lean"
+      },
+      {
+        "file": "ten/Wider.lean"
+      }
+    ],
+    "result": {
+      "status": "partial",
+      "title": "Fair division among four additive agents",
+      "summary": "The draft covers up to 20 goods of at most three types. The general existence question remains open in this work.",
+      "verification": "Lean covers lifting lemmas and certificate checks. The interpretation of the search cases requires additional arguments.",
+      "paper": "Complete EFX for four additive agents with at most three types of goods",
+      "at": "2026-12-16T14:32:26.879Z",
+      "issued": "2026"
+    }
+  },
+  {
     "slug": "kissing",
     "title": "The kissing number in dimension five",
     "folder": "Kissing Number in Dimension Five",
@@ -10,6 +655,11 @@ const MATH = [
       "Lean": "Seeds.lean"
     },
     "updates": [
+      {
+        "at": "2026-12-16T20:56:23.355Z",
+        "text": "The Lean argument now combines weighted inequalities for the four-point bound after clearing denominators. It assumes the required matrix inequalities, so checking the numerical matrices remains a separate step.",
+        "file": "level2/WeakDual.lean"
+      },
       {
         "at": "2026-12-16T20:48:07.871Z",
         "text": "The new Lean file checks integer inequalities that limit how many nearly touching neighbors two points can share. The geometric projection and the numerical optimization remain separate parts of the argument.",
@@ -277,211 +927,6 @@ const MATH = [
     }
   },
   {
-    "slug": "efx",
-    "title": "Fair division among four agents",
-    "folder": "EFX",
-    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
-    "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
-    "sources": {
-      "LaTeX": "four_agents.tex",
-      "Lean": "Lifting.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T20:45:36.297Z",
-        "text": "The formalization combines four separate orderings of goods with a matching of the leftover items. A single permutation now relates those local choices to the original allocation, so the same good cannot acquire two different identities.",
-        "file": "ten/Assemble.lean"
-      },
-      {
-        "at": "2026-12-16T20:03:50.831Z",
-        "text": "An exchange plan can refer to the same unallocated parcel more than once. The new Lean argument checks how unused goods can replace those repeated references so that the final assignment gives each physical good to at most one person.",
-        "file": "ten/Exchange.lean"
-      },
-      {
-        "at": "2026-12-16T19:45:02.147Z",
-        "text": "The Lean work now tracks the assignments themselves. A successful step must preserve fairness and either allocate all the goods or improve the assignment in the chosen priority order. This gives a way to study termination independently of how the search finds a step.",
-        "file": "ten/Progress.lean"
-      },
-      {
-        "at": "2026-12-16T19:21:17.686Z",
-        "text": "A separate Lean certificate groups the existing bundles into four tokens and keeps the four extra goods distinct. This lets the checker test the allocation step on eight objects under explicit ordering assumptions.",
-        "file": "ten/Bottom.lean"
-      },
-      {
-        "at": "2026-12-16T17:58:07.917Z",
-        "text": "A working draft targets all instances with at most ten goods, allowing each good to have its own values. The finite verification is still in progress. The result for three types of goods uses a separate argument.",
-        "file": "ten/ten_goods.tex"
-      },
-      {
-        "at": "2026-12-16T17:42:51.984Z",
-        "text": "A Lean replay checks the integer comparisons and logical steps in the ten-good certificates. The argument connecting the initial clauses to fair allocations still needs a separate mathematical justification.",
-        "file": "ten/Replay.lean"
-      },
-      {
-        "at": "2026-12-16T17:11:43.404Z",
-        "text": "For ten goods, the exchange argument starts from a partial allocation that favors the agents in a fixed order. It asks how the remaining goods could improve someone’s share while preserving every envy comparison.",
-        "file": "ten/terminal.md"
-      },
-      {
-        "at": "2026-12-16T14:33:24.715Z",
-        "file": "README.md",
-        "text": "Adding copies extends the argument under a lower bound on how much each agent values frequently repeated goods. Arbitrary valuations still pose a problem."
-      },
-      {
-        "at": "2026-12-16T14:32:26.879Z",
-        "file": "four_agents.tex",
-        "headline": "Three types covered through 20 goods",
-        "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
-      },
-      {
-        "at": "2026-12-16T14:25:37.399Z",
-        "file": "allocate_types.py",
-        "text": "When several goods are identical, the search can store how many each person receives. A small table of counts can describe an allocation with thousands of physical items."
-      },
-      {
-        "at": "2026-12-16T14:24:31.341Z",
-        "file": "baseline.py",
-        "text": "Exact rational comparisons keep ties and zero valuations in the search."
-      },
-      {
-        "at": "2026-12-16T14:21:58.214Z",
-        "file": "extension_dual.py",
-        "text": "The alternative check combines inequalities with nonnegative weights. This provides a second way to see why the proposed allocation works across a whole region of valuations."
-      },
-      {
-        "at": "2026-12-16T14:21:21.950Z",
-        "file": "extension.py",
-        "text": "Try to strip off equal batches of identical goods until only a small instance remains. The residual cases need their own certificates before the batches can be restored."
-      },
-      {
-        "at": "2026-12-16T14:16:50.078Z",
-        "file": "sweep.py",
-        "text": "The sweep checks one total number of goods at a time. Keeping those runs separate lets a failed case be traced to a particular size and pattern of multiplicities."
-      },
-      {
-        "at": "2026-12-16T14:14:07.982Z",
-        "file": "replay_atashbar.py",
-        "text": "Replay Atashbar’s case with multiplicities four, three and three. It gives a concrete test of how the decision tree handles several copies of each item."
-      },
-      {
-        "at": "2026-12-16T14:13:11.279Z",
-        "file": "ten_oracle_test.py",
-        "text": "For saved examples, compare the faster search against a direct enumeration of assignments. Disagreement would expose a shortcut that overlooked a possible division."
-      },
-      {
-        "at": "2026-12-16T14:12:33.222Z",
-        "file": "ten_search.py",
-        "text": "Ten individually valued goods no longer fit the three-type reduction. The separate search tracks which comparisons between top choices restrict the possible allocations."
-      }
-    ],
-    "field": "Fair division",
-    "formula": "EFX₀",
-    "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
-    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
-    "pdf": "papers/efx.pdf",
-    "resources": [
-      {
-        "file": "ten/Assemble.lean"
-      },
-      {
-        "file": "ten/Bijection.lean"
-      },
-      {
-        "file": "ten/Bits.lean"
-      },
-      {
-        "file": "ten/Bottom.lean"
-      },
-      {
-        "file": "ten/BottomReplay.lean"
-      },
-      {
-        "file": "ten/Census.lean"
-      },
-      {
-        "file": "ten/Document.lean"
-      },
-      {
-        "file": "ten/Exchange.lean"
-      },
-      {
-        "file": "ten/First.lean"
-      },
-      {
-        "file": "ten/Geometry.lean"
-      },
-      {
-        "file": "ten/Interpretation.lean"
-      },
-      {
-        "file": "ten/Kernel.lean"
-      },
-      {
-        "file": "ten/Layout.lean"
-      },
-      {
-        "file": "ten/Masks.lean"
-      },
-      {
-        "file": "ten/Match.lean"
-      },
-      {
-        "file": "ten/Packing.lean"
-      },
-      {
-        "file": "ten/Pattern.lean"
-      },
-      {
-        "file": "ten/Perturb.lean"
-      },
-      {
-        "file": "ten/Progress.lean"
-      },
-      {
-        "file": "ten/Realize.lean"
-      },
-      {
-        "file": "ten/Replay.lean"
-      },
-      {
-        "file": "ten/Rescore.lean"
-      },
-      {
-        "file": "ten/Semantics.lean"
-      },
-      {
-        "file": "ten/Seven.lean"
-      },
-      {
-        "file": "ten/Solution.lean"
-      },
-      {
-        "file": "ten/Source.lean"
-      },
-      {
-        "file": "ten/Top.lean"
-      },
-      {
-        "file": "ten/Transport.lean"
-      },
-      {
-        "file": "ten/Vectors.lean"
-      },
-      {
-        "file": "ten/Wider.lean"
-      }
-    ],
-    "result": {
-      "status": "partial",
-      "title": "Fair division among four additive agents",
-      "summary": "The draft covers up to 20 goods of at most three types. The general existence question remains open in this work.",
-      "verification": "Lean covers lifting lemmas and certificate checks. The interpretation of the search cases requires additional arguments.",
-      "paper": "Complete EFX for four additive agents with at most three types of goods",
-      "at": "2026-12-16T14:32:26.879Z",
-      "issued": "2026"
-    }
-  },
-  {
     "slug": "quantum",
     "title": "Qubit–qutrit quantum correlations",
     "folder": "Qubit–Qutrit Quantum Correlations",
@@ -612,6 +1057,10 @@ const MATH = [
         "file": "formal/Table.lean"
       },
       {
+        "file": "output/pdf/qutrit-information-region.pdf",
+        "pdf": "papers/quantum-dd79ef2be4e7.pdf"
+      },
+      {
         "file": "output/pdf/sharp-qubit-bound.pdf",
         "pdf": "papers/quantum-f36e9deb7f5d.pdf"
       }
@@ -623,391 +1072,6 @@ const MATH = [
       "verification": "The Lean files cover selected inequalities and reductions.",
       "paper": "Complementary quantum correlations for a qubit and a qutrit",
       "at": "2026-12-16T19:14:02.379Z",
-      "issued": "2026"
-    }
-  },
-  {
-    "slug": "matrix",
-    "title": "3 × 3 matrix multiplication in 22 products",
-    "folder": "3×3 Matrix Multiplication with 22 Products",
-    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
-    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
-    "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Laderman.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T20:40:51.024Z",
-        "text": "Across all 64,159 catalogue records, the binary search tested three cyclic orientations of each formula. In each test, a candidate collision would need at least three of its twenty ordinary paired factors outside the reference span.",
-        "result": {
-          "status": "active",
-          "title": "Can 22 products multiply two 3 × 3 matrices?",
-          "summary": "The new binary tests exclude collisions that keep at least 18 of 20 ordinary paired factors in a tested reference span. The general 22-product question over the rationals or complex numbers remains open here.",
-          "verification": "The draft reports 192,477 catalogue tests over the two-element field, including repeated spans. Lean checks the separate 23-product identity.",
-          "at": "2026-12-16T20:40:51.024Z"
-        },
-        "file": "binary/spans.md"
-      },
-      {
-        "at": "2026-12-16T20:05:43.565Z",
-        "text": "The binary search grouped candidate triples by symmetry and tested 1,469 representatives. The draft reports that 148 admit no valid labeling, and an extra restriction rules out another 77. Passing both tests still leaves the problem of completing a formula.",
-        "file": "binary/incidence.md"
-      },
-      {
-        "at": "2026-12-16T19:48:17.248Z",
-        "text": "A new equality test links all three factors of a product. In the projected problem, if every representative of the first factor is invertible and the rank bound is tight, the other two matrices must each have rank at least two in dimension three.",
-        "file": "binary/missing.md"
-      },
-      {
-        "at": "2026-12-16T19:13:50.556Z",
-        "text": "When a rank-one point repeats in a 23-term binary expansion, project away that point. The new rank inequality forces at least three of the remaining 21 factors to have no rank-one representative in the quotient.",
-        "file": "binary/missing.md"
-      },
-      {
-        "at": "2026-12-16T18:34:03.187Z",
-        "text": "Over the two-element field, fix a nonzero column vector and pair it with every possible row vector. The draft finds that at most six first factors in a 23-term decomposition can come from this family, counting repetitions. An example attains six.",
-        "file": "binary/rows.md"
-      },
-      {
-        "at": "2026-12-16T17:55:10.851Z",
-        "text": "For the proposed binary collision, the draft limits any line containing an invertible matrix to three factors in the expanded list of 23 terms. The restriction applies separately in each of the three positions and leaves the unrestricted rank question open.",
-        "file": "binary/README.md"
-      },
-      {
-        "at": "2026-12-16T17:49:46.451Z",
-        "text": "The binary search now separates checking the archived coverage tables from rebuilding the search trees. The first check can catch missing cases in the records. Establishing that each search really has no solution requires the full replay.",
-        "file": "binary/replay.py"
-      },
-      {
-        "at": "2026-12-16T16:52:05.552Z",
-        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
-        "file": "binary/class484.md"
-      },
-      {
-        "at": "2026-12-16T14:39:17.226Z",
-        "file": "three_poles.md",
-        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
-      },
-      {
-        "at": "2026-12-16T14:38:13.383Z",
-        "file": "search/projection.tex",
-        "headline": "A shorter formula must leave Laderman’s span",
-        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
-      },
-      {
-        "at": "2026-12-16T14:31:13.341Z",
-        "file": "search/README.md",
-        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
-      },
-      {
-        "at": "2026-12-16T14:30:42.267Z",
-        "file": "support.py",
-        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
-      },
-      {
-        "at": "2026-12-16T14:23:37.774Z",
-        "file": "collision.py",
-        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
-      },
-      {
-        "at": "2026-12-16T14:18:45.405Z",
-        "file": "finite/README.md",
-        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
-      },
-      {
-        "at": "2026-12-16T14:15:58.684Z",
-        "file": "independent.py",
-        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
-      },
-      {
-        "at": "2026-12-16T14:14:22.536Z",
-        "file": "test_checker.py",
-        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
-      },
-      {
-        "at": "2026-12-16T14:14:03.155Z",
-        "file": "Laderman.lean",
-        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
-      },
-      {
-        "at": "2026-12-16T14:11:35.126Z",
-        "file": "checker.py",
-        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
-      }
-    ],
-    "field": "Algebra",
-    "formula": "3 × 3 → 22?",
-    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
-    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
-    "pdf": "papers/matrix.pdf",
-    "result": {
-      "status": "active",
-      "title": "Can 22 products multiply two 3 × 3 matrices?",
-      "summary": "The new binary tests exclude collisions that keep at least 18 of 20 ordinary paired factors in a tested reference span. The general 22-product question over the rationals or complex numbers remains open here.",
-      "verification": "The draft reports 192,477 catalogue tests over the two-element field, including repeated spans. Lean checks the separate 23-product identity.",
-      "paper": "Testing length 22 for 3 × 3 matrix multiplication",
-      "at": "2026-12-16T20:40:51.024Z",
-      "issued": "2026"
-    }
-  },
-  {
-    "slug": "turan",
-    "title": "Turán’s tetrahedron conjecture",
-    "folder": "Turán’s Tetrahedron Conjecture",
-    "question": "How many triples can we choose from a large set without taking all four triples on any four points?",
-    "history": "Turán’s construction keeps a limiting fraction of 5/9. The conjecture says no construction can do better. The project compares small weighted constructions with bounds that apply to all triple systems.",
-    "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T20:36:03.995Z",
-        "text": "At equality, the draft decomposes a balanced distribution over many layers into a mixture of three-point cyclic distributions. Under the stated degree assumptions, each component keeps the same degree at every color in the support.",
-        "file": "extension/notes/localize.tex"
-      },
-      {
-        "at": "2026-12-16T20:17:44.594Z",
-        "text": "How much density does a layered construction lose when a new color has a sparse set of connections? If an independent set in its link has mass above five ninths, the draft bounds the shortfall from five ninths by at least a constant times the square of the excess.",
-        "file": "extension/notes/layerapex.tex"
-      },
-      {
-        "at": "2026-12-16T19:38:15.860Z",
-        "text": "The new argument lets each class of a layered construction contain internal edges. It compares the contribution of those edges with the cost of omitted pairs, using a rule that marks at most one of three sampled vertices.",
-        "file": "extension/notes/cover.tex"
-      },
-      {
-        "at": "2026-12-16T19:04:03.436Z",
-        "text": "The draft allows triples inside each of three cyclically ordered classes. If no class carries more than two thirds of the mass and no triple pairs two members of a class with one from its predecessor, the density is at most five ninths. Equality forces the balanced cyclic construction.",
-        "file": "extension/notes/palette.tex"
-      },
-      {
-        "at": "2026-12-16T18:35:25.100Z",
-        "text": "The draft reaches five ninths for a family defined by arrows between pairs. Each accepted triple must have no isolated vertex and no vertex pointing to both others. Whether every tetrahedron-free system can be described this way remains a separate question.",
-        "file": "extension/notes/oriented.tex"
-      },
-      {
-        "at": "2026-12-16T18:05:53.699Z",
-        "text": "The new counting argument selects directed paths of two steps so that every directed four-cycle contains at least one selected path. Weighting a path by the product of its three vertex weights turns this covering problem into a quantitative bound.",
-        "file": "extension/notes/cycles.tex"
-      },
-      {
-        "at": "2026-12-16T17:46:50.819Z",
-        "text": "Under the draft’s split-extension assumptions, equality forces a sequence of balanced layers. Each layer assigns equal mass to the three classes, and the cyclic orientation alternates between successive layers. The argument covers this restricted family.",
-        "file": "extension/notes/rigidity.tex"
-      },
-      {
-        "at": "2026-12-16T17:17:03.392Z",
-        "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors.",
-        "file": "extension/notes/balanced.tex"
-      },
-      {
-        "at": "2026-12-16T14:36:33.038Z",
-        "file": "README.md",
-        "text": "For weighted templates with at most six colors, the draft reaches exactly 5/9. The equality cases include a six-color family alongside cyclic refinements."
-      },
-      {
-        "at": "2026-12-16T14:34:22.427Z",
-        "file": "replay.tex",
-        "text": "The replay separates the short calculation needed for the main bound from the longer discovery process. This lets a reader test the certificate without retraining the search."
-      },
-      {
-        "at": "2026-12-16T14:34:22.237Z",
-        "file": "curvature.tex",
-        "text": "At a maximum, a small feasible change of weights cannot curve upward in a stationary direction. The draft converts that second-derivative observation into extra inequalities."
-      },
-      {
-        "at": "2026-12-16T14:34:22.022Z",
-        "file": "note.tex",
-        "headline": "A smaller upper bound for unrestricted systems",
-        "text": "The draft reports an upper bound below 0.557302552175469. That still leaves about 0.001747 between the bound and Turán’s construction."
-      },
-      {
-        "at": "2026-12-16T14:28:07.073Z",
-        "file": "lean/formalization.tex",
-        "text": "The Lean files prove a conditional certificate theorem. Its hypotheses identify the finite data that still need to be checked outside that theorem."
-      },
-      {
-        "at": "2026-12-16T14:25:33.629Z",
-        "file": "search.py",
-        "text": "Floating-point optimization suggests which inequalities might improve the bound. The promising coefficients then have to survive a separate exact check."
-      },
-      {
-        "at": "2026-12-16T14:25:33.629Z",
-        "file": "october.py",
-        "text": "Revisit the earlier bound before comparing it with the new fraction. Using exact arithmetic keeps a small improvement from disappearing in rounded decimal output."
-      },
-      {
-        "at": "2026-12-16T14:21:19.077Z",
-        "file": "refine.py",
-        "text": "Add candidate constraints a few at a time. This lets the search concentrate on the six-root curvature tests that actually affect the current solution."
-      },
-      {
-        "at": "2026-12-16T14:19:02.568Z",
-        "file": "lean/Reduction.lean",
-        "text": "The formal reduction isolates a finite calculation so that the analytic steps can be checked separately."
-      },
-      {
-        "at": "2026-12-16T14:13:45.750Z",
-        "file": "baseline.py",
-        "text": "Rebuild the classical construction first. An independent check tries all 5,040 orderings of seven positions, providing a reference calculation for the later search."
-      }
-    ],
-    "field": "Extremal combinatorics",
-    "formula": "π(K₄³) = 5/9?",
-    "goal": "A proof would show that for any fixed margin above 5/9, every sufficiently large collection of triples denser than that threshold contains all four faces of a tetrahedron. Small finite examples can exceed the limiting density.",
-    "impact": "To disprove the conjecture, a construction would have to stay above 5/9 by a fixed amount as the number of points grows. An exact result for a bounded family of templates still leaves room for a different construction.",
-    "pdf": "papers/turan.pdf",
-    "resources": [
-      {
-        "file": "extension/lean/Apex.lean"
-      },
-      {
-        "file": "extension/lean/Cycles.lean"
-      },
-      {
-        "file": "extension/lean/Mixed.lean"
-      }
-    ],
-    "result": {
-      "status": "partial",
-      "title": "Turán’s tetrahedron conjecture",
-      "summary": "The draft reports an upper bound below 0.557302552175469. It also obtains the conjectured 5/9 within a restricted family of templates.",
-      "verification": "Lean formalizes a conditional reduction. The finite certificate requires separate verification.",
-      "paper": "Six-root curvature tests for the Turán density of the tetrahedron",
-      "at": "2026-12-16T14:34:22.022Z",
-      "issued": "2026"
-    }
-  },
-  {
-    "slug": "erdos-617",
-    "title": "Erdős problem 617",
-    "folder": "Erdos 617",
-    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
-    "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
-    "sources": {
-      "Proof notes": "finite-proof.md",
-      "Python": "verify25.py"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T20:27:39.700Z",
-        "headline": "The finite argument reaches 26 colors",
-        "text": "The 26-color calculation groups vertices that share the same two pivots. The draft reports that all 30 parameter sets passed the arithmetic tests. The reduction from a hypothetical coloring to those parameters still needs mathematical review.",
-        "result": {
-          "status": "partial",
-          "title": "Erdős problem 617 on balanced colorings",
-          "summary": "The draft extends the finite argument through 26 colors and separately proposes a proof for 500 colors and above. The two arguments leave 27 through 499 uncovered.",
-          "verification": "The project reports that the Python and Rust checks passed all 30 parameter sets for 26 colors. These checks depend on the combinatorial reductions.",
-          "at": "2026-12-16T20:27:39.700Z"
-        },
-        "file": "research_log.md"
-      },
-      {
-        "at": "2026-12-16T20:03:29.133Z",
-        "text": "In the 25-color calculation, 34 of the 4,555,122 cases examined needed a special argument involving two partners. The draft reports that a second test based on choosing distinct representatives handles all 34 as well.",
-        "file": "research_log.md"
-      },
-      {
-        "at": "2026-12-16T19:39:08.190Z",
-        "text": "The draft reports that the arithmetic checks passed for every heavy-row count from two through eleven, covering 18,923 boxes including subdivisions. The graph argument that reduces the problem to these checks still needs separate review.",
-        "file": "pressure.md"
-      },
-      {
-        "at": "2026-12-16T19:16:12.429Z",
-        "text": "Several rows can make demands on the same large clique. The revised count tracks which pairs actually trigger a demand and lets the threshold vary with the target. This sharpens the test for a possible counterexample.",
-        "file": "credits.md"
-      },
-      {
-        "at": "2026-12-16T18:40:49.277Z",
-        "text": "The new argument targets 500 or more colors. It limits how many missing pairs the lighter rows must account for and restricts each heavy row to pairs outside itself. The arithmetic tests depend on separate graph arguments.",
-        "file": "pressure.md"
-      },
-      {
-        "at": "2026-12-16T18:18:38.586Z",
-        "text": "The revised neighborhood argument bounds the total degree even when extra vertices remain after deletion. It then chooses vertices from several cliques at once to derive additional conditions on a possible counterexample.",
-        "file": "common.md"
-      },
-      {
-        "at": "2026-12-16T17:19:34.234Z",
-        "text": "An alternative approach to the middle range removes the vertices shared by two closed neighborhoods. Counting what remains gives necessary conditions for a smallest obstruction in a variant that allows added edges. Those conditions alone do not rule every obstruction out.",
-        "file": "neighbors.md"
-      },
-      {
-        "at": "2026-12-16T17:00:18.514Z",
-        "headline": "The finite argument reaches 25 colors",
-        "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review.",
-        "file": "twenty-five.md"
-      },
-      {
-        "at": "2026-12-16T13:52:59.411Z",
-        "file": "twenty-four.md",
-        "headline": "The finite checks reach 24 colors",
-        "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
-      },
-      {
-        "at": "2026-12-15T23:42:00.012Z",
-        "file": "isolation.md",
-        "text": "A color with few edges has little room to connect a full clique to the outside. Counting the edges needed for those connections gives a separate test."
-      },
-      {
-        "at": "2026-12-15T21:40:41.075Z",
-        "file": "twenty-two.md",
-        "text": "For 22 colors, the calculation rules out 21 parameter sets across 2,834 traces."
-      },
-      {
-        "at": "2026-12-15T21:24:20.161Z",
-        "file": "linear.md",
-        "headline": "The large-color argument reaches 1,000",
-        "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
-      },
-      {
-        "at": "2026-12-15T21:17:56.196Z",
-        "file": "sharper.md",
-        "text": "A missing pair inside a proposed part makes the partition more expensive. Counting how those pairs are distributed strengthens the earlier deletion estimate."
-      },
-      {
-        "at": "2026-12-15T20:49:21.529Z",
-        "file": "replacement.md",
-        "text": "Replace one vertex at a time and compare the resulting degree requirements. A candidate that passes the total edge count can still fail a local comparison."
-      },
-      {
-        "at": "2026-12-15T19:40:22.496Z",
-        "file": "twenty.md",
-        "text": "The calculation for 20 colors reuses the refinements for 19. Checking each edge budget separately shows which steps still depend on the precise value of r."
-      },
-      {
-        "at": "2026-12-15T17:46:39.838Z",
-        "file": "finite-proof.md",
-        "text": "Assume every set of r + 1 vertices sees all colors. Each color graph then has a small independence number, forcing it to contain many edges."
-      },
-      {
-        "at": "2026-12-15T17:42:43.832Z",
-        "file": "nineteen.md",
-        "text": "At 19 colors, rounding becomes part of the argument. Quantities that look feasible over the reals may be impossible once every count has to be an integer."
-      },
-      {
-        "at": "2026-12-15T15:51:24.103Z",
-        "file": "peeling.md",
-        "text": "Take an independent set of pivots and remove the rows that are already full. The remaining graph inherits a tighter restriction on the size of an independent set."
-      },
-      {
-        "at": "2026-12-15T14:15:25.103Z",
-        "file": "full-lines.md",
-        "text": "Full cliques cannot all be packed independently. Their combined demand for edges puts a ceiling on the number of cases the finite argument has to examine."
-      }
-    ],
-    "field": "Combinatorics",
-    "formula": "r² + 1",
-    "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
-    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters.",
-    "result": {
-      "status": "partial",
-      "title": "Erdős problem 617 on balanced colorings",
-      "summary": "The draft extends the finite argument through 26 colors and separately proposes a proof for 500 colors and above. The two arguments leave 27 through 499 uncovered.",
-      "verification": "The project reports that the Python and Rust checks passed all 30 parameter sets for 26 colors. These checks depend on the combinatorial reductions.",
-      "at": "2026-12-16T20:27:39.700Z",
       "issued": "2026"
     }
   },
