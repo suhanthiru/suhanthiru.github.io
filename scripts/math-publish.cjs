@@ -166,6 +166,7 @@ function addProblems() {
 
 function save() {
   fs.writeFileSync("math.js","const MATH = "+JSON.stringify(problems,null,2)+";\n");
+  require("./build-math.cjs");
 }
 
 function connectFiles(p,files) {
