@@ -1,5 +1,747 @@
 const MATH = [
   {
+    "slug": "kissing",
+    "title": "The kissing number in dimension five",
+    "folder": "Kissing Number in Dimension Five",
+    "question": "How many identical balls can touch one central ball of the same size in five dimensions without overlapping?",
+    "history": "The project starts with four known arrangements of 40 balls and an upper bound of 43 reported by Tomar. The search for a 41st ball runs alongside an audit of the upper bound.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Seeds.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-17T01:23:04.877Z",
+        "text": "The Lean file checks the integer arithmetic in an eight-row separation argument. The input to the calculation still needs a separate check.",
+        "file": "level2/SignedNine.lean"
+      },
+      {
+        "at": "2026-12-16T22:29:55.126Z",
+        "text": "The Lean file separates positive and negative contributions to the error in a polynomial estimate. It checks the final sign comparison assuming the coefficient bounds and matrix conditions supplied by other parts of the argument.",
+        "file": "level2/Residual.lean"
+      },
+      {
+        "at": "2026-12-16T20:56:23.355Z",
+        "text": "The Lean argument now combines weighted inequalities for the four-point bound after clearing denominators. It assumes the required matrix inequalities, so checking the numerical matrices remains a separate step.",
+        "file": "level2/WeakDual.lean"
+      },
+      {
+        "at": "2026-12-16T20:48:07.871Z",
+        "text": "The new Lean file checks integer inequalities that limit how many nearly touching neighbors two points can share. The geometric projection and the numerical optimization remain separate parts of the argument.",
+        "file": "level2/NearContacts.lean"
+      },
+      {
+        "at": "2026-12-16T19:43:04.157Z",
+        "text": "At kernel degrees 14 and 24, the draft now gives exact witnesses keeping the relaxation above 43 even with edge weights through total degree twelve. Increasing the degree of the auxiliary sums of squares alone cannot make these tests exclude 43 balls.",
+        "file": "level2/edge-bound.tex"
+      },
+      {
+        "at": "2026-12-16T18:39:25.718Z",
+        "text": "A sampled calculation gave a tempting value near 42.764. Exact tests then found inputs where the required inequality fails. The candidate cannot rule out 43 touching balls.",
+        "file": "level2/edge-bound.tex"
+      },
+      {
+        "at": "2026-12-16T17:59:25.974Z",
+        "text": "Increasing the kernel degrees to 14 and 22 still leaves a value of at least 43.06577 in the relaxation with degree-nine edge inequalities. The new witnesses limit this approach to proving an upper bound of 42. They do not construct a packing of 43 balls.",
+        "file": "level2/edge-bound.tex"
+      },
+      {
+        "at": "2026-12-16T17:28:13.203Z",
+        "text": "The search tests counting inequalities on a numerical distribution of quadruples. A negative value points to a constraint worth adding in the next run. An exact check would still be needed to certify an improved bound.",
+        "file": "level2/counts.py"
+      },
+      {
+        "at": "2026-12-16T17:13:45.039Z",
+        "text": "Adding extra constraints around a pair of points still leaves the four-point relaxation above 43.0035 through degree eleven in the family tested. This limits the method while leaving the range of 40 to 43 unchanged.",
+        "file": "level2/edge-bound.tex"
+      },
+      {
+        "at": "2026-12-16T14:31:36.769Z",
+        "file": "README.md",
+        "text": "The audit covers the kernel data and one full matrix block. The search found no 41-point configuration, which leaves its existence undecided."
+      },
+      {
+        "at": "2026-12-16T14:29:25.780Z",
+        "file": "paired/robust.tex",
+        "text": "What if the sixth pair is almost opposite? The robust version of the argument keeps an explicit margin so a small perturbation cannot escape the test."
+      },
+      {
+        "at": "2026-12-16T14:25:41.969Z",
+        "file": "universal/audit.tex",
+        "text": "Four-point weights carry information lost when looking at triples alone. The audit derives two constraints using the sum of all the direction vectors."
+      },
+      {
+        "at": "2026-12-16T14:25:01.406Z",
+        "file": "barrier/proof.tex",
+        "headline": "A limit to what three-point tests can prove",
+        "text": "The three-point relaxation studied in the note permits a value of 44.7 at every degree. Increasing the degree alone cannot give an upper bound of 43."
+      },
+      {
+        "at": "2026-12-16T14:24:13.797Z",
+        "file": "paired/expansion.tex",
+        "text": "Assume a configuration of 43 contains five opposite pairs. Connect two of the remaining 33 directions when their inner product is sufficiently negative, then study the neighbors each one needs."
+      },
+      {
+        "at": "2026-12-16T14:22:53.895Z",
+        "file": "audit_snap.py",
+        "text": "Widen the input intervals and rerun part of the archived checker. This tests how sensitive a verification step is to the original numerical boxes."
+      },
+      {
+        "at": "2026-12-16T14:21:31.483Z",
+        "file": "search/overlap.tex",
+        "text": "Start from a known arrangement of 40 and ask how many original points could survive in a larger code. This measures the limits of improving a seed through local edits."
+      },
+      {
+        "at": "2026-12-16T14:19:44.548Z",
+        "file": "Seeds.lean",
+        "text": "Integer and rational arithmetic and a Lean proof check the distances in all four 40-point arrangements."
+      },
+      {
+        "at": "2026-12-16T14:17:51.053Z",
+        "file": "paired/orthant.tex",
+        "text": "Each opposite pair defines a line through the center. The signs of the projections onto those five lines divide the remaining points into groups that can be compared."
+      },
+      {
+        "at": "2026-12-16T14:11:23.149Z",
+        "file": "seeds.py",
+        "text": "Generate the four reference arrangements from their coordinate descriptions. Exact coordinates make it possible to distinguish genuine contact from a rounded numerical near miss."
+      }
+    ],
+    "field": "Geometry",
+    "formula": "40 ≤ K₅ ≤ 43",
+    "goal": "Place the contact directions on a unit sphere in five dimensions. Two directions must meet at an angle of at least 60°. A solution needs a configuration of some size N and a proof that N + 1 directions cannot fit.",
+    "impact": "A 41-point example would immediately raise the lower bound. To establish that 40 is exact, the argument would have to rule out every 41-point arrangement, including ones with no resemblance to the four known examples.",
+    "pdf": "papers/kissing.pdf",
+    "resources": [
+      {
+        "file": "level2/Edge.lean"
+      },
+      {
+        "file": "level2/NearContacts.lean"
+      },
+      {
+        "file": "level2/Residual.lean"
+      },
+      {
+        "file": "level2/SignedNine.lean"
+      },
+      {
+        "file": "level2/WeakDual.lean"
+      },
+      {
+        "file": "level2/edge-bound.pdf",
+        "pdf": "papers/kissing-5862e8b19bea.pdf"
+      }
+    ],
+    "result": {
+      "status": "active",
+      "title": "The kissing number in dimension five",
+      "summary": "The search starts with four arrangements of 40 balls. It studies whether a larger arrangement exists and which upper-bound methods could exclude one.",
+      "verification": "Lean checks the seed arrangements and selected edge inequalities.",
+      "paper": "Kissing in five dimensions",
+      "at": "2026-12-16T14:25:01.406Z",
+      "issued": "2026"
+    }
+  },
+  {
+    "slug": "turan",
+    "title": "Turán’s tetrahedron conjecture",
+    "folder": "Turán’s Tetrahedron Conjecture",
+    "question": "How many triples can we choose from a large set without taking all four triples on any four points?",
+    "history": "Turán’s construction keeps a limiting fraction of 5/9. The conjecture says no construction can do better. The project compares small weighted constructions with bounds that apply to all triple systems.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-17T01:22:54.663Z",
+        "text": "The draft allows internal triples in all three classes while excluding two types of mixed triples. Under the stated mass restrictions, any of three further conditions on links or internal edges recovers the bound of five ninths.",
+        "result": {
+          "status": "partial",
+          "title": "Turán’s tetrahedron conjecture",
+          "summary": "The general upper bound in the draft is 0.557196563282232. The draft reaches five ninths for additional three-class families allowing internal triples in every class.",
+          "verification": "The restricted argument assumes two forbidden triple types, ordered class masses and one of three extra conditions. The general bound uses a separate certificate.",
+          "at": "2026-12-17T01:22:54.663Z"
+        },
+        "file": "extension/notes/allmono.tex"
+      },
+      {
+        "at": "2026-12-17T00:30:15.998Z",
+        "text": "For a template already known to satisfy the five-ninths bound, the draft narrows the equality question. A smallest exception to the layered description would have to curve strictly downward in every nonzero direction that preserves total mass.",
+        "file": "extension/notes/strict.tex"
+      },
+      {
+        "at": "2026-12-16T22:41:48.183Z",
+        "text": "For a restricted three-class construction, the draft allows unequal class sizes and subtracts a penalty proportional to the squared differences between their masses. Reaching five ninths then requires equal masses and the full cyclic construction.",
+        "result": {
+          "status": "partial",
+          "title": "Turán’s tetrahedron conjecture",
+          "summary": "The draft reports a general upper bound of 0.557196563282232. In a restricted three-class family it quantifies how unequal class sizes lower the density below five ninths.",
+          "verification": "The new estimate assumes three forbidden triple types and restrictions on the class masses. The general bound relies on a separate computer-assisted certificate.",
+          "at": "2026-12-16T22:41:48.183Z"
+        },
+        "file": "extension/notes/oneback.tex"
+      },
+      {
+        "at": "2026-12-16T22:11:24.676Z",
+        "headline": "A tighter upper bound for tetrahedron density",
+        "text": "The new certificate lowers the reported upper bound from 0.557302552175469 to 0.557196563282232. The argument uses second derivatives along directions obtained by averaging over groups of vertices. The conjectured five ninths remains below this bound.",
+        "result": {
+          "status": "partial",
+          "title": "Turán’s tetrahedron conjecture",
+          "summary": "The draft gives a computer-assisted upper bound of 0.557196563282232 and obtains five ninths for templates on at most seven colors. The unrestricted conjecture remains open here.",
+          "verification": "The general bound relies on rational certificate data and the second variation argument. The seven-color result has a separate restriction on the size of the template.",
+          "at": "2026-12-16T22:11:24.676Z"
+        },
+        "file": "continuation.tex"
+      },
+      {
+        "at": "2026-12-16T21:34:55.329Z",
+        "text": "Marked cliques may now overlap. The draft still obtains the five-ninths bound when the largest clique has the same relative mass in each of the three classes and marked pairs obey the stated rules for completing triples.",
+        "result": {
+          "status": "partial",
+          "title": "Turán’s tetrahedron conjecture",
+          "summary": "The draft reports a general upper bound below 0.557302552175469. For three balanced classes with the prescribed pair rules, it reaches five ninths even with overlapping marked cliques of equal maximum mass across classes.",
+          "verification": "The restricted proof requires a common maximum clique mass. Lean covers selected inequalities. The general upper bound depends on a separate finite certificate.",
+          "at": "2026-12-16T21:34:55.329Z"
+        },
+        "file": "extension/notes/reserve.tex"
+      },
+      {
+        "at": "2026-12-16T21:19:00.247Z",
+        "headline": "The block sizes can vary freely",
+        "text": "Within three balanced classes, the draft now allows any number of disjoint marked blocks of any size. The density still cannot exceed five ninths under the two rules governing how pairs connect to neighboring classes.",
+        "result": {
+          "status": "partial",
+          "title": "Turán’s tetrahedron conjecture",
+          "summary": "The draft reports an upper bound below 0.557302552175469. It reaches the conjectured five ninths for balanced templates with disjoint marked blocks of arbitrary sizes under two incidence rules.",
+          "verification": "The block argument retains both incidence assumptions. Lean covers selected algebraic steps and conditional bounds. The general upper bound depends on a separate finite certificate.",
+          "at": "2026-12-16T21:19:00.247Z"
+        },
+        "file": "extension/notes/unlimited.tex"
+      },
+      {
+        "at": "2026-12-16T20:36:03.995Z",
+        "text": "At equality, the draft decomposes a balanced distribution over many layers into a mixture of three-point cyclic distributions. Under the stated degree assumptions, each component keeps the same degree at every color in the support.",
+        "file": "extension/notes/localize.tex"
+      },
+      {
+        "at": "2026-12-16T20:17:44.594Z",
+        "text": "How much density does a layered construction lose when a new color has a sparse set of connections? If an independent set in its link has mass above five ninths, the draft bounds the shortfall from five ninths by at least a constant times the square of the excess.",
+        "file": "extension/notes/layerapex.tex"
+      },
+      {
+        "at": "2026-12-16T19:38:15.860Z",
+        "text": "The new argument lets each class of a layered construction contain internal edges. It compares the contribution of those edges with the cost of omitted pairs, using a rule that marks at most one of three sampled vertices.",
+        "file": "extension/notes/cover.tex"
+      },
+      {
+        "at": "2026-12-16T19:04:03.436Z",
+        "text": "The draft allows triples inside each of three cyclically ordered classes. If no class carries more than two thirds of the mass and no triple pairs two members of a class with one from its predecessor, the density is at most five ninths. Equality forces the balanced cyclic construction.",
+        "file": "extension/notes/palette.tex"
+      },
+      {
+        "at": "2026-12-16T18:35:25.100Z",
+        "text": "The draft reaches five ninths for a family defined by arrows between pairs. Each accepted triple must have no isolated vertex and no vertex pointing to both others. Whether every tetrahedron-free system can be described this way remains a separate question.",
+        "file": "extension/notes/oriented.tex"
+      },
+      {
+        "at": "2026-12-16T18:05:53.699Z",
+        "text": "The new counting argument selects directed paths of two steps so that every directed four-cycle contains at least one selected path. Weighting a path by the product of its three vertex weights turns this covering problem into a quantitative bound.",
+        "file": "extension/notes/cycles.tex"
+      },
+      {
+        "at": "2026-12-16T17:46:50.819Z",
+        "text": "Under the draft’s split-extension assumptions, equality forces a sequence of balanced layers. Each layer assigns equal mass to the three classes, and the cyclic orientation alternates between successive layers. The argument covers this restricted family.",
+        "file": "extension/notes/rigidity.tex"
+      },
+      {
+        "at": "2026-12-16T17:17:03.392Z",
+        "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors.",
+        "file": "extension/notes/balanced.tex"
+      },
+      {
+        "at": "2026-12-16T14:36:33.038Z",
+        "file": "README.md",
+        "text": "For weighted templates with at most six colors, the draft reaches exactly 5/9. The equality cases include a six-color family alongside cyclic refinements."
+      },
+      {
+        "at": "2026-12-16T14:34:22.427Z",
+        "file": "replay.tex",
+        "text": "The replay separates the short calculation needed for the main bound from the longer discovery process. This lets a reader test the certificate without retraining the search."
+      },
+      {
+        "at": "2026-12-16T14:34:22.237Z",
+        "file": "curvature.tex",
+        "text": "At a maximum, a small feasible change of weights cannot curve upward in a stationary direction. The draft converts that second-derivative observation into extra inequalities."
+      },
+      {
+        "at": "2026-12-16T14:34:22.022Z",
+        "file": "note.tex",
+        "headline": "A smaller upper bound for unrestricted systems",
+        "text": "The draft reports an upper bound below 0.557302552175469. That still leaves about 0.001747 between the bound and Turán’s construction."
+      },
+      {
+        "at": "2026-12-16T14:28:07.073Z",
+        "file": "lean/formalization.tex",
+        "text": "The Lean files prove a conditional certificate theorem. Its hypotheses identify the finite data that still need to be checked outside that theorem."
+      },
+      {
+        "at": "2026-12-16T14:25:33.629Z",
+        "file": "search.py",
+        "text": "Floating-point optimization suggests which inequalities might improve the bound. The promising coefficients then have to survive a separate exact check."
+      },
+      {
+        "at": "2026-12-16T14:25:33.629Z",
+        "file": "october.py",
+        "text": "Revisit the earlier bound before comparing it with the new fraction. Using exact arithmetic keeps a small improvement from disappearing in rounded decimal output."
+      },
+      {
+        "at": "2026-12-16T14:21:19.077Z",
+        "file": "refine.py",
+        "text": "Add candidate constraints a few at a time. This lets the search concentrate on the six-root curvature tests that actually affect the current solution."
+      },
+      {
+        "at": "2026-12-16T14:19:02.568Z",
+        "file": "lean/Reduction.lean",
+        "text": "The formal reduction isolates a finite calculation so that the analytic steps can be checked separately."
+      },
+      {
+        "at": "2026-12-16T14:13:45.750Z",
+        "file": "baseline.py",
+        "text": "Rebuild the classical construction first. An independent check tries all 5,040 orderings of seven positions, providing a reference calculation for the later search."
+      }
+    ],
+    "field": "Extremal combinatorics",
+    "formula": "π(K₄³) = 5/9?",
+    "goal": "A proof would show that for any fixed margin above 5/9, every sufficiently large collection of triples denser than that threshold contains all four faces of a tetrahedron. Small finite examples can exceed the limiting density.",
+    "impact": "To disprove the conjecture, a construction would have to stay above 5/9 by a fixed amount as the number of points grows. An exact result for a bounded family of templates still leaves room for a different construction.",
+    "pdf": "papers/turan.pdf",
+    "resources": [
+      {
+        "file": "extension/lean/Apex.lean"
+      },
+      {
+        "file": "extension/lean/Blocks.lean"
+      },
+      {
+        "file": "extension/lean/Cycles.lean"
+      },
+      {
+        "file": "extension/lean/Finite.lean"
+      },
+      {
+        "file": "extension/lean/Mixed.lean"
+      },
+      {
+        "file": "extension/lean/Receiver.lean"
+      },
+      {
+        "file": "extension/lean/Reserve.lean"
+      },
+      {
+        "file": "extension/lean/Shadow.lean"
+      },
+      {
+        "file": "output/pdf/continuation.pdf",
+        "pdf": "papers/turan-cc6d2f74588a.pdf"
+      }
+    ],
+    "result": {
+      "status": "partial",
+      "title": "Turán’s tetrahedron conjecture",
+      "summary": "The general upper bound in the draft is 0.557196563282232. The draft reaches five ninths for additional three-class families allowing internal triples in every class.",
+      "verification": "The restricted argument assumes two forbidden triple types, ordered class masses and one of three extra conditions. The general bound uses a separate certificate.",
+      "paper": "Six-root curvature tests for the Turán density of the tetrahedron",
+      "at": "2026-12-17T01:22:54.663Z",
+      "issued": "2026"
+    }
+  },
+  {
+    "slug": "ramsey",
+    "title": "Ramsey number R(5,5)",
+    "folder": "Ramsey Number R(5,5)",
+    "question": "How many people guarantee five mutual acquaintances or five mutual strangers? Equivalently, when must a red–blue complete graph contain a single-color clique of size five?",
+    "history": "A coloring on 42 vertices avoids both outcomes. Angeltveit and McKay give an upper bound of 46. The next test is whether a coloring on 43 vertices can also avoid them.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Reduction.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-17T01:22:41.861Z",
+        "text": "In a regular coloring on 45 vertices, count how far each edge falls short of ten triangles of its own color. The draft is testing whether the total must be zero or at least 18 when neither color contains a five-clique.",
+        "file": "glue45/deficit.tex"
+      },
+      {
+        "at": "2026-12-17T00:37:12.460Z",
+        "text": "In the conference case, the search starts with the ten common neighbors that match the color of an edge. The graph they form records how triangles extend to four-cliques. The draft describes a finite test, with the final table still awaiting verification.",
+        "file": "glue45/states.tex"
+      },
+      {
+        "at": "2026-12-17T00:18:11.007Z",
+        "text": "For a red edge in exactly three red triangles, the draft examines the common blue neighbors of its endpoints. It reports that the case with red degrees 20 and 21 has been checked. The case with both degrees equal to 21 remains under verification.",
+        "file": "glue45/cross3.tex"
+      },
+      {
+        "at": "2026-12-16T22:15:37.782Z",
+        "text": "The Lean file isolates the arithmetic behind a test for excluding candidate rows in the minimum-codegree-ten case. It checks when an integer inequality separates a candidate from the allowed rows. The classification on 21 vertices is still in progress.",
+        "file": "glue45/ten/Demand.lean"
+      },
+      {
+        "at": "2026-12-16T20:47:05.742Z",
+        "text": "Consider two disjoint 17-vertex blocks, each avoiding a four-clique of either color. If adjoining the same outside vertices to either block creates no blue four, two red triangles among those outside vertices cannot share an edge in a coloring with no monochromatic five.",
+        "result": {
+          "status": "active",
+          "title": "Ramsey number R(5,5)",
+          "summary": "The draft requires some edge in at most 17 monochromatic fours in any 45-vertex coloring avoiding a monochromatic five. It also excludes a pair of red triangles sharing an edge under additional Paley block conditions. The exact Ramsey number remains open here.",
+          "verification": "The Paley argument assumes two disjoint blocks and restrictions on their extensions. Lean checks the search tree logic separately from the enumeration.",
+          "at": "2026-12-16T20:47:05.742Z"
+        },
+        "file": "glue45/paleycase.tex"
+      },
+      {
+        "at": "2026-12-16T19:33:19.670Z",
+        "headline": "The 17-clique bound extends beyond regular colorings",
+        "text": "The draft strengthens the earlier threshold of 18. In any coloring on 45 vertices that avoids a monochromatic five, some edge belongs to at most 17 monochromatic four-cliques. The argument no longer requires every vertex to have 22 red neighbors.",
+        "file": "glue45/seventeen.tex"
+      },
+      {
+        "at": "2026-12-16T18:51:08.310Z",
+        "text": "The new draft drops the conference assumption. It finds that any coloring on 45 vertices avoiding a monochromatic five must have an edge in at most 18 monochromatic fours. If every vertex has 22 red neighbors, the threshold falls to 17.",
+        "file": "glue45/ceiling.tex"
+      },
+      {
+        "at": "2026-12-16T18:11:26.649Z",
+        "headline": "Triangle extensions narrow the 45-vertex conference case",
+        "text": "In the conference case, every edge belongs to ten triangles of its own color. The draft finds that each such triangle must extend to a four-vertex clique of that color in two, three or four ways. This leaves the existence of a qualifying coloring undecided.",
+        "file": "glue45/regular/README.md"
+      },
+      {
+        "at": "2026-12-16T16:59:53.209Z",
+        "headline": "Two neighborhoods must share at least nine vertices",
+        "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction.",
+        "file": "glue45/README.md"
+      },
+      {
+        "at": "2026-12-16T14:33:05.364Z",
+        "file": "note.tex",
+        "headline": "Two defects are unavoidable under near-cyclic symmetry",
+        "text": "If at least 17 of the 21 distances each have a fixed color, every coloring has at least two defects. The other 172 pairs can vary independently. Less symmetric colorings remain possible."
+      },
+      {
+        "at": "2026-12-16T14:33:04.290Z",
+        "file": "upper/upper.tex",
+        "text": "Fix a pair of vertices and count their common neighbors in the color of their connecting edge. The published census limits which neighborhoods can occur together."
+      },
+      {
+        "at": "2026-12-16T14:32:42.041Z",
+        "file": "structure/structure.tex",
+        "text": "Put the vertices on a circle and group pairs by distance. Letting whole distance classes vary makes it possible to test departures from a symmetric coloring."
+      },
+      {
+        "at": "2026-12-16T14:31:47.760Z",
+        "file": "lower/tabu.tex",
+        "text": "Eight unrestricted searches each try 250,000 edge flips. Counting violated constraints after each flip lets the search move through nearly valid colorings."
+      },
+      {
+        "at": "2026-12-16T14:31:46.789Z",
+        "file": "lower/lower.tex",
+        "text": "Count every monochromatic five-set as a defect. A coloring with zero defects would raise the lower bound."
+      },
+      {
+        "at": "2026-12-16T14:30:53.649Z",
+        "file": "structure/README.md",
+        "text": "Begin with a published partial coloring and relax its fixed distance classes. This asks how much of the initial pattern can be discarded while retaining a tractable search."
+      },
+      {
+        "at": "2026-12-16T14:29:26.378Z",
+        "file": "upper/check-join.js",
+        "text": "Two neighborhood descriptions may describe the same graph with different labels. The independent check tries the symmetries of one side before comparing degree budgets."
+      },
+      {
+        "at": "2026-12-16T14:27:08.129Z",
+        "file": "audit.py",
+        "text": "A separate reader parses the logical clauses from the exported files. It checks the encoded problem independently of the program that generated the search."
+      },
+      {
+        "at": "2026-12-16T14:26:23.504Z",
+        "file": "lower/README.md",
+        "text": "Four cyclic distances can be left completely free. Within this restricted family, an example attaining two defects shows that the lower bound cannot be tightened."
+      },
+      {
+        "at": "2026-12-16T14:20:36.788Z",
+        "file": "structure/challenge.js",
+        "text": "Feed deliberately altered certificates to the verifier. A damaged branch should be rejected before the result of the finite search is trusted."
+      }
+    ],
+    "field": "Combinatorics",
+    "formula": "R(5,5)",
+    "goal": "To establish an exact value N, we need a coloring on N − 1 vertices with no monochromatic five-set and a proof that every coloring on N vertices contains one. The two sides of the argument meet at consecutive orders.",
+    "impact": "A clean coloring on 43 vertices would move the lower bound to 44 immediately. Proving that 43 is the answer requires covering all colorings on 43 vertices, including those with no cyclic symmetry.",
+    "pdf": "papers/ramsey.pdf",
+    "resources": [
+      {
+        "file": "glue45/Gluing.lean"
+      },
+      {
+        "file": "glue45/high/Prices.lean"
+      },
+      {
+        "file": "glue45/high/Triangle.lean"
+      },
+      {
+        "file": "glue45/output/pdf/ceiling.pdf",
+        "pdf": "papers/ramsey-f75eef9f7a6a.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/conference.pdf",
+        "pdf": "papers/ramsey-6c20cd342507.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/cross3.pdf",
+        "pdf": "papers/ramsey-a621f138e461.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/incidence.pdf",
+        "pdf": "papers/ramsey-9d0a56b949dc.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/overlap.pdf",
+        "pdf": "papers/ramsey-9913a4d4054f.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/paleycase.pdf",
+        "pdf": "papers/ramsey-091ee734da41.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/seventeen.pdf",
+        "pdf": "papers/ramsey-a0d9c458413e.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/states.pdf",
+        "pdf": "papers/ramsey-ed948c48ba15.pdf"
+      },
+      {
+        "file": "glue45/output/pdf/ten.pdf",
+        "pdf": "papers/ramsey-da2862dbfd94.pdf"
+      },
+      {
+        "file": "glue45/paley/Rectangle.lean"
+      },
+      {
+        "file": "glue45/regular/Moments.lean"
+      },
+      {
+        "file": "glue45/ten/Demand.lean"
+      },
+      {
+        "file": "glue45/ten/Pivot.lean"
+      }
+    ],
+    "result": {
+      "status": "active",
+      "title": "Ramsey number R(5,5)",
+      "summary": "The draft requires some edge in at most 17 monochromatic fours in any 45-vertex coloring avoiding a monochromatic five. It also excludes a pair of red triangles sharing an edge under additional Paley block conditions. The exact Ramsey number remains open here.",
+      "verification": "The Paley argument assumes two disjoint blocks and restrictions on their extensions. Lean checks the search tree logic separately from the enumeration.",
+      "paper": "Cyclic lengths, vertex replacement and minimum codegrees for R(5,5)",
+      "at": "2026-12-16T20:47:05.742Z",
+      "issued": "2026"
+    }
+  },
+  {
+    "slug": "matrix",
+    "title": "3 × 3 matrix multiplication in 22 products",
+    "folder": "3×3 Matrix Multiplication with 22 Products",
+    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
+    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Lean": "Laderman.lean"
+    },
+    "updates": [
+      {
+        "at": "2026-12-17T01:21:20.801Z",
+        "text": "A plane containing six first factors would have to miss the center. The draft narrows that case to seven plane types and shows that all six positions must be distinct.",
+        "file": "binary/missplane.md"
+      },
+      {
+        "at": "2026-12-17T00:29:29.406Z",
+        "text": "Suppose four first factors lie on a line through the center inside a row space. After that row is deleted, at least three of the remaining matrices must have rank two, according to the new binary test.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "The draft imposes a rank condition after deleting a row when four factors lie on a line through the center. The general 22-product question remains open here.",
+          "verification": "The test assumes a binary collision and a specific line in a row space. Its conclusions concern the two-element field.",
+          "at": "2026-12-17T00:29:29.406Z"
+        },
+        "file": "binary/split16.md"
+      },
+      {
+        "at": "2026-12-16T22:39:42.001Z",
+        "headline": "The plane bound now covers every type",
+        "text": "Two additional calculations handle plane types 411 and 413. In a binary W expansion, every plane through the center now has a reported limit of five occurrences, counting both copies of the center.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "The draft limits every plane through the center of a binary W expansion to five occurrences. The general 22-product question remains open here.",
+          "verification": "The argument combines quotient searches with rank, row and line bounds over the two-element field. It does not require restricting the search to known algorithms.",
+          "at": "2026-12-16T22:39:42.001Z"
+        },
+        "file": "binary/planes.md"
+      },
+      {
+        "at": "2026-12-16T22:11:16.209Z",
+        "text": "Count repeated factors each time they occur in a binary W expansion with 23 products. In each of the three positions, the draft bounds the count by eight in any four-dimensional subspace and eleven in any five-dimensional subspace.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "New subspace bounds constrain binary W expansions independently of how close they are to known formulas. The general 22-product question remains open here.",
+          "verification": "The argument uses quotient ranks and row and column bounds over the two-element field. It does not exclude formulas over the rationals or complex numbers.",
+          "at": "2026-12-16T22:11:16.209Z"
+        },
+        "file": "binary/blockcross.md"
+      },
+      {
+        "at": "2026-12-16T21:43:03.478Z",
+        "text": "Suppose exactly four of the 23 first factors lie on a line over the two-element field. The draft shows that the other 19 products give linearly independent pairs in all three pairings, after projecting the first factors modulo the line.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "The draft derives three independence tests for the 19 products outside a line containing four first factors in a binary 23-product decomposition. The general 22-product question remains open here.",
+          "verification": "The argument uses ranks and finite tests over the two-element field. It does not rule out a 22-product formula over the rationals or complex numbers.",
+          "at": "2026-12-16T21:43:03.478Z"
+        },
+        "file": "binary/fourpairs.md"
+      },
+      {
+        "at": "2026-12-16T21:12:59.644Z",
+        "text": "In the binary search, count both copies of the central factor. The draft rules out six occurrences in a plane through that center for five specific plane types, without restricting the other two factors.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "The binary search excludes five types of planes containing six occurrences through the center of a candidate collision. The general 22-product question remains open here.",
+          "verification": "The exclusion uses finite searches over the two-element field. The separate Lean check concerns a 23-product formula.",
+          "at": "2026-12-16T21:12:59.644Z"
+        },
+        "file": "binary/planes.md"
+      },
+      {
+        "at": "2026-12-16T20:40:51.024Z",
+        "text": "Across all 64,159 catalogue records, the binary search tested three cyclic orientations of each formula. In each test, a candidate collision would need at least three of its twenty ordinary paired factors outside the reference span.",
+        "result": {
+          "status": "active",
+          "title": "Can 22 products multiply two 3 × 3 matrices?",
+          "summary": "The new binary tests exclude collisions that keep at least 18 of 20 ordinary paired factors in a tested reference span. The general 22-product question over the rationals or complex numbers remains open here.",
+          "verification": "The draft reports 192,477 catalogue tests over the two-element field, including repeated spans. Lean checks the separate 23-product identity.",
+          "at": "2026-12-16T20:40:51.024Z"
+        },
+        "file": "binary/spans.md"
+      },
+      {
+        "at": "2026-12-16T20:05:43.565Z",
+        "text": "The binary search grouped candidate triples by symmetry and tested 1,469 representatives. The draft reports that 148 admit no valid labeling, and an extra restriction rules out another 77. Passing both tests still leaves the problem of completing a formula.",
+        "file": "binary/incidence.md"
+      },
+      {
+        "at": "2026-12-16T19:48:17.248Z",
+        "text": "A new equality test links all three factors of a product. In the projected problem, if every representative of the first factor is invertible and the rank bound is tight, the other two matrices must each have rank at least two in dimension three.",
+        "file": "binary/missing.md"
+      },
+      {
+        "at": "2026-12-16T19:13:50.556Z",
+        "text": "When a rank-one point repeats in a 23-term binary expansion, project away that point. The new rank inequality forces at least three of the remaining 21 factors to have no rank-one representative in the quotient.",
+        "file": "binary/missing.md"
+      },
+      {
+        "at": "2026-12-16T18:34:03.187Z",
+        "text": "Over the two-element field, fix a nonzero column vector and pair it with every possible row vector. The draft finds that at most six first factors in a 23-term decomposition can come from this family, counting repetitions. An example attains six.",
+        "file": "binary/rows.md"
+      },
+      {
+        "at": "2026-12-16T17:55:10.851Z",
+        "text": "For the proposed binary collision, the draft limits any line containing an invertible matrix to three factors in the expanded list of 23 terms. The restriction applies separately in each of the three positions and leaves the unrestricted rank question open.",
+        "file": "binary/README.md"
+      },
+      {
+        "at": "2026-12-16T17:49:46.451Z",
+        "text": "The binary search now separates checking the archived coverage tables from rebuilding the search trees. The first check can catch missing cases in the records. Establishing that each search really has no solution requires the full replay.",
+        "file": "binary/replay.py"
+      },
+      {
+        "at": "2026-12-16T16:52:05.552Z",
+        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
+        "file": "binary/class484.md"
+      },
+      {
+        "at": "2026-12-16T14:39:17.226Z",
+        "file": "three_poles.md",
+        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
+      },
+      {
+        "at": "2026-12-16T14:38:13.383Z",
+        "file": "search/projection.tex",
+        "headline": "A shorter formula must leave Laderman’s span",
+        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
+      },
+      {
+        "at": "2026-12-16T14:31:13.341Z",
+        "file": "search/README.md",
+        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
+      },
+      {
+        "at": "2026-12-16T14:30:42.267Z",
+        "file": "support.py",
+        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
+      },
+      {
+        "at": "2026-12-16T14:23:37.774Z",
+        "file": "collision.py",
+        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
+      },
+      {
+        "at": "2026-12-16T14:18:45.405Z",
+        "file": "finite/README.md",
+        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
+      },
+      {
+        "at": "2026-12-16T14:15:58.684Z",
+        "file": "independent.py",
+        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
+      },
+      {
+        "at": "2026-12-16T14:14:22.536Z",
+        "file": "test_checker.py",
+        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
+      },
+      {
+        "at": "2026-12-16T14:14:03.155Z",
+        "file": "Laderman.lean",
+        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
+      },
+      {
+        "at": "2026-12-16T14:11:35.126Z",
+        "file": "checker.py",
+        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
+      }
+    ],
+    "field": "Algebra",
+    "formula": "3 × 3 → 22?",
+    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
+    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
+    "pdf": "papers/matrix.pdf",
+    "result": {
+      "status": "active",
+      "title": "Can 22 products multiply two 3 × 3 matrices?",
+      "summary": "The draft imposes a rank condition after deleting a row when four factors lie on a line through the center. The general 22-product question remains open here.",
+      "verification": "The test assumes a binary collision and a specific line in a row space. Its conclusions concern the two-element field.",
+      "paper": "Testing length 22 for 3 × 3 matrix multiplication",
+      "at": "2026-12-17T00:29:29.406Z",
+      "issued": "2026"
+    }
+  },
+  {
     "slug": "quantum",
     "title": "Qubit–qutrit quantum correlations",
     "folder": "Qubit–Qutrit Quantum Correlations",
@@ -10,6 +752,11 @@ const MATH = [
       "Lean": "formal"
     },
     "updates": [
+      {
+        "at": "2026-12-17T01:10:41.395Z",
+        "text": "For one entangled state, a channel that weakens one component gives a positive information gap where every real rotation in the tested family fails the comparison. The example shows why the channel choice matters.",
+        "file": "manuscript/attenuation.tex"
+      },
       {
         "at": "2026-12-17T00:48:46.465Z",
         "text": "The new comparison sends the second system through a channel chosen for the state. It tests whether the loss of information allows a three-outcome measurement to be handled by the existing binary argument.",
@@ -197,191 +944,104 @@ const MATH = [
     }
   },
   {
-    "slug": "packing",
-    "title": "Packing a fourth edge color",
-    "folder": "Gastineau–Togni’s",
-    "question": "In a graph with at most three edges at each vertex, can a fourth color rescue a three-edge-coloring while keeping its edges far apart?",
-    "history": "Gastineau and Togni asked for a fourth class whose edges are at distance at least four in the line graph. The project also asks for the smallest possible number of fourth-color edges.",
+    "slug": "snark",
+    "title": "Ulrigg’s genus-two snark",
+    "folder": "Ulrigg’s Genus-Two Snark",
+    "question": "Can Ulrigg’s construction glue snarks into a polyhedral graph on a surface with two handles? A snark is a cubic graph that resists a proper three-edge-coloring, subject to standard connectivity conditions.",
+    "history": "The sphere and torus admit the required colorings. Ulrigg found counterexamples on orientable surfaces with at least three handles and conjectured that his construction cannot work with two.",
     "sources": {
-      "LaTeX": "paper/main.tex",
-      "Lean": "formal/Network.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-17T00:48:33.117Z",
-        "text": "For connected graphs of maximum degree three that have a bridge or a vertex of smaller degree, the revised argument counts certain five-vertex pieces separately. That gives a tighter estimate on how many edges need a fourth color.",
-        "file": "paper/fourrank.tex"
-      },
-      {
-        "at": "2026-12-16T14:12:53.798Z",
-        "file": "dist/PackingProof.lean",
-        "text": "The standalone Lean file collects the main argument and both exceptional cases. The computational census is separate."
-      },
-      {
-        "at": "2026-12-16T00:04:23.778Z",
-        "file": "paper/main.tex",
-        "headline": "Two exceptions to the minimum-size packing",
-        "text": "The draft reports that this minimum is attainable with the required spacing in connected simple subcubic graphs except for the Petersen and Tietze graphs."
-      },
-      {
-        "at": "2026-12-15T23:39:07.629Z",
-        "file": "paper/boundary.tex",
-        "text": "Prescribing colors on the boundary limits the switches available inside. The draft studies the case where deleting the boundary edges leaves the minimum deletion count unchanged."
-      },
-      {
-        "at": "2026-12-15T23:11:09.839Z",
-        "file": "log/research.md",
-        "text": "Minimizing the fourth class means comparing it with the fewest deletions that permit a proper three-edge-coloring."
-      },
-      {
-        "at": "2026-12-15T22:46:18.297Z",
-        "file": "paper/bridgecount.tex",
-        "text": "A graph with a bridge splits into two smaller sides. The order-24 census counts which graphs the side certificates cover after the pieces are joined."
-      },
-      {
-        "at": "2026-12-15T22:20:37.119Z",
-        "file": "paper/root.tex",
-        "text": "Pick one vertex with a missing incidence and try to protect an extra layer around it. This tests how much control the construction has over the location of special edges."
-      },
-      {
-        "at": "2026-12-15T22:09:53.724Z",
-        "file": "formal/Network.lean",
-        "text": "The formalization tracks the distance condition in the original graph, before any edges are removed."
-      },
-      {
-        "at": "2026-12-15T18:32:01.815Z",
-        "file": "paper/sharpness.tex",
-        "text": "Can the fourth color be spaced even farther apart? The sharpness argument looks for arbitrarily large graphs where a stronger distance requirement breaks down."
-      },
-      {
-        "at": "2026-12-15T18:17:35.509Z",
-        "file": "paper/algorithm.tex",
-        "text": "Given a minimum partial coloring, the construction describes how to turn it into a spaced packing. Finding that minimum starting point is a separate optimization problem."
-      },
-      {
-        "at": "2026-12-15T18:17:34.893Z",
-        "file": "paper/selection.tex",
-        "text": "Choose one edge on each troublesome cycle. A choice can block candidates on other cycles, so the proof tracks those conflicts before making the selections."
-      },
-      {
-        "at": "2026-12-15T18:17:34.343Z",
-        "file": "paper/switching.tex",
-        "text": "Attach leaves where degrees are missing. Switching colors along an alternating cycle in the enlarged graph gives a way to move conflicts without rebuilding the coloring."
-      }
-    ],
-    "field": "Graph theory",
-    "formula": "d ≥ 4",
-    "goal": "A solution has to produce a proper coloring in which any two fourth-color edges are at least four steps apart in the line graph. Each step moves between edges sharing a vertex. Distances are measured before any edges change color.",
-    "impact": "The stronger target is to use exactly as many special edges as a minimum deletion set. For an exception, one has to show that every possible choice of fourth-color edges fails, even if more are allowed.",
-    "pdf": "papers/packing.pdf",
-    "result": {
-      "status": "proposed",
-      "title": "A proposed proof of the Gastineau–Togni packing conjecture",
-      "summary": "The draft shows how to space fourth-color edges at least four steps apart while using the fewest possible. The Petersen and Tietze graphs are the two exceptions in the connected simple subcubic case.",
-      "verification": "The Lean development covers the main theorem and the two exceptions. The computational census is separate.",
-      "paper": "A minimum fourth color class in packing edge-colorings of subcubic graphs",
-      "at": "2026-12-16T00:04:23.778Z",
-      "issued": "2026"
-    }
-  },
-  {
-    "slug": "tsp",
-    "title": "The 4/3 conjecture for traveling salespeople",
-    "folder": "(43) Traveling-Salesperson LP Gap",
-    "question": "How much cheaper can a fractional tour be than a real one? The conjecture says that a shortest tour through a metric space costs at most 4/3 of the subtour linear program’s optimum.",
-    "history": "Known examples approach 4/3. Earlier computations compared tours on small numbers of cities. This project instead counts how many extra edges carry positive weight.",
-    "sources": {
-      "LaTeX": "manuscript",
+      "LaTeX": "manuscript/main.tex",
       "Lean": "lean"
     },
     "updates": [
       {
-        "at": "2026-12-17T00:47:42.558Z",
-        "text": "For the path version, adding an edge between the endpoints turns a half-integral solution into a closed one. With at most 13 more positive edges than cities before that addition, the draft shows how to remove the added edge while keeping the graph connected.",
+        "at": "2026-12-17T01:03:54.971Z",
+        "headline": "The reverse search raises the size threshold",
+        "text": "The two catalogue checks put a lower bound of 40 vertices on the central snark. Adding the reverse search through torus triangulations raises that bound to 42, or 60 vertices after gluing.",
         "result": {
           "status": "partial",
-          "title": "The 4/3 conjecture for metric traveling salespeople",
-          "summary": "The draft gives the four-thirds tour bound with up to nine extra support edges, or 18 for half-integral points. A separate path comparison applies to half-integral points with up to 13 extra edges.",
-          "verification": "The path argument uses Wang’s marked construction and a connectivity condition after deletion. The larger closed-tour limit alone does not establish that condition.",
-          "at": "2026-12-17T00:47:42.558Z"
+          "title": "Ulrigg’s genus-two snark construction",
+          "summary": "The draft rules out central examples below 42 vertices under its enumeration assumptions. Whether a marked edge can yield the required torus embedding remains open.",
+          "verification": "The 40-vertex bound depends on the completeness of the graph lists. The stronger bound also uses 21 irreducible torus triangulations and one reverse enumeration.",
+          "at": "2026-12-17T01:03:54.971Z"
         },
-        "file": "manuscript/half-path.tex"
+        "file": "README.md"
       },
       {
-        "at": "2026-12-16T13:58:42.401Z",
+        "at": "2026-12-16T13:58:42.404Z",
         "file": "PARKED.md",
-        "text": "The search is paused pending an argument that works without a cap on the number of edges."
+        "text": "The catalogue bounds depend on which graphs were enumerated. There is no established upper limit on the size of a smallest failure, so the search is paused."
       },
       {
-        "at": "2026-12-15T23:39:46.741Z",
-        "file": "manuscript/sparse.tex",
-        "text": "For arbitrary weights, the sparse case covers up to nine extra edges. The proof still depends on the size of the support."
+        "at": "2026-12-15T23:58:20.261Z",
+        "file": "manuscript/main.tex",
+        "headline": "The search narrows to one site on a torus",
+        "text": "The manuscript reduces the construction to a marked site on a torus. A known piece can supply the other side of the gluing."
       },
       {
-        "at": "2026-12-15T23:13:59.470Z",
-        "file": "manuscript/half.tex",
-        "headline": "Half-integral tours reach excess 18",
-        "text": "When every edge weight is a multiple of one half, the draft reaches 18 edges beyond the number of cities."
+        "at": "2026-12-15T23:58:15.530Z",
+        "file": "manuscript/covers.tex",
+        "text": "A short separating cycle cuts the surface into two sides. Tracking odd cycles across that separation gives a restriction that can also be studied on covering surfaces."
       },
       {
-        "at": "2026-12-15T21:28:49.647Z",
-        "file": "notes/literature.md",
-        "text": "A single feasible fractional point could disprove the bound if every tour cost more than 4/3 of its value."
+        "at": "2026-12-15T23:38:26.464Z",
+        "file": "manuscript/opening.tex",
+        "text": "Instead of listing ever larger snarks, start from torus triangulations, open a site and test the resulting cubic graph."
       },
       {
-        "at": "2026-12-15T18:50:04.746Z",
-        "file": "notes/sixth.md",
-        "text": "Replace the count of exchanged labels by the weight that crosses between groups. That change makes it possible to study small exchanges even with fractional weights."
+        "at": "2026-12-15T21:44:37.122Z",
+        "file": "manuscript/expand.tex",
+        "text": "A catalogue restricted to girth five omits graphs containing squares. Generating the square cases separately closes a gap in what a catalogue search can claim."
       },
       {
-        "at": "2026-12-15T18:41:16.240Z",
-        "file": "notes/branch.md",
-        "text": "Represent the nested tight cuts as a tree. The cities become leaves, so the number of branching points measures how complicated the fractional solution is."
+        "at": "2026-12-15T21:40:14.287Z",
+        "file": "manuscript/intro.tex",
+        "text": "A successful gluing would disprove the genus-two coloring statement. Ruling out this construction would still leave other routes to a counterexample."
       },
       {
-        "at": "2026-12-15T18:18:24.635Z",
-        "file": "notes/strip.md",
-        "text": "A strip of paired vertices can sit inside a much larger graph. The reduction keeps the outside arbitrary so the calculation depends only on how the strip meets its surroundings."
+        "at": "2026-12-15T21:40:07.725Z",
+        "file": "manuscript/collar.tex",
+        "text": "The square boundary severely constrains how triangles can surround it. The collar argument uses these local degree conditions to exclude a girth-six case independently of graph size."
       },
       {
-        "at": "2026-12-15T18:05:58.329Z",
-        "file": "notes/quarter.md",
-        "text": "When multiplying by four clears all denominators, label the four copies separately. The walk rule must still work when two labels exchange places at a time."
+        "at": "2026-12-15T21:39:30.135Z",
+        "file": "manuscript/geometry.tex",
+        "text": "Inspect the geometry of the patch before rebuilding the cubic graph. The arrangement of the boundary vertices constrains which identifications are possible."
       },
       {
-        "at": "2026-12-15T17:52:33.540Z",
-        "file": "notes/ports.md",
-        "text": "Cut the graph into pieces and mark where the walk enters and leaves. The key question is whether local walks can be joined without spending twice on the same edge."
+        "at": "2026-12-15T20:08:26.838Z",
+        "file": "manuscript/parity.tex",
+        "text": "If every interior degree is even, the square patch satisfies extra parity conditions. The argument compares those conditions with the width of the patch."
       },
       {
-        "at": "2026-12-15T16:12:04.489Z",
-        "file": "notes/ladder.md",
-        "text": "A pair of parallel tracks gives a family of test instances. Lengthening the rails changes the support excess while keeping the local structure easy to inspect."
+        "at": "2026-12-15T18:04:35.812Z",
+        "file": "manuscript/arms.tex",
+        "text": "Study the piece attached to the other side of a separating cycle. Once an acceptable arm is available, the search can concentrate on the harder marked piece."
       },
       {
-        "at": "2026-12-15T15:59:16.080Z",
-        "file": "notes/parity.md",
-        "text": "A matching argument tracks which endpoints still have odd degree after a transition. Those are the endpoints a later step has to repair before the walk closes."
+        "at": "2026-12-15T15:15:47.853Z",
+        "file": "manuscript/factors.tex",
+        "text": "Mark one edge and contract it. The central piece must then support a suitable torus map, which gives a smaller object to inspect before trying an entire gluing."
       }
     ],
-    "field": "Optimization",
-    "formula": "4L / 3",
-    "goal": "A proof would turn the fractional cost into a guarantee for every metric instance, regardless of the number of cities. If the relaxation costs $300, there must be a tour costing at most $400. The challenge is to explain why that last $100 always buys enough connectivity.",
-    "impact": "One metric with a tour minimum above the threshold would settle the question the other way. A costly route produced by a particular algorithm would leave open the possibility of a cheaper tour.",
-    "pdf": "papers/tsp.pdf",
+    "field": "Topology",
+    "formula": "g = 2",
+    "goal": "A positive example needs more than a drawing on two handles. It must come from Ulrigg’s prescribed gluing of snarks, with faces meeting in the way a polyhedral embedding requires. Such an example would also obstruct the broader coloring claim.",
+    "impact": "A negative answer would have to exclude every choice of starting snarks and every allowed gluing site. It would settle this construction while leaving open the possibility of a different genus-two obstruction.",
+    "pdf": "papers/snark.pdf",
     "result": {
       "status": "partial",
-      "title": "The 4/3 conjecture for metric traveling salespeople",
-      "summary": "The draft gives the four-thirds tour bound with up to nine extra support edges, or 18 for half-integral points. A separate path comparison applies to half-integral points with up to 13 extra edges.",
-      "verification": "The path argument uses Wang’s marked construction and a connectivity condition after deletion. The larger closed-tour limit alone does not establish that condition.",
-      "paper": "The four-thirds bound by support excess",
-      "at": "2026-12-17T00:47:42.558Z",
+      "title": "Ulrigg’s genus-two snark construction",
+      "summary": "The draft rules out central examples below 42 vertices under its enumeration assumptions. Whether a marked edge can yield the required torus embedding remains open.",
+      "verification": "The 40-vertex bound depends on the completeness of the graph lists. The stronger bound also uses 21 irreducible torus triangulations and one reverse enumeration.",
+      "paper": "The remaining torus problem",
+      "at": "2026-12-17T01:03:54.971Z",
       "issued": "2026"
     },
     "resources": [
       {
-        "file": "output/pdf/half.pdf",
-        "pdf": "papers/tsp-eda3a86262cc.pdf"
+        "file": "output/pdf/Ulrigg-genus-two.pdf",
+        "pdf": "papers/snark-5aee226c1815.pdf"
       }
     ]
   },
@@ -396,6 +1056,11 @@ const MATH = [
       "Lean": "Lifting.lean"
     },
     "updates": [
+      {
+        "at": "2026-12-17T01:00:46.565Z",
+        "text": "The Lean file formalizes three exchanges around an alternating cycle of four agents. These local steps work without a cap on the number of goods, although they do not settle the full allocation problem.",
+        "file": "ten/lex/Alternating.lean"
+      },
       {
         "at": "2026-12-17T00:45:45.289Z",
         "text": "A concrete example shows why a priority rule alone can stall. The Lean file checks a valuation profile where a fair allocation maximizes the ordered list of utilities while leaving a good unassigned. Complete fair allocations also exist for that profile.",
@@ -625,6 +1290,9 @@ const MATH = [
         "file": "ten/Wider.lean"
       },
       {
+        "file": "ten/lex/Alternating.lean"
+      },
+      {
         "file": "ten/lex/Maximum.lean"
       }
     ],
@@ -639,580 +1307,193 @@ const MATH = [
     }
   },
   {
-    "slug": "ramsey",
-    "title": "Ramsey number R(5,5)",
-    "folder": "Ramsey Number R(5,5)",
-    "question": "How many people guarantee five mutual acquaintances or five mutual strangers? Equivalently, when must a red–blue complete graph contain a single-color clique of size five?",
-    "history": "A coloring on 42 vertices avoids both outcomes. Angeltveit and McKay give an upper bound of 46. The next test is whether a coloring on 43 vertices can also avoid them.",
+    "slug": "packing",
+    "title": "Packing a fourth edge color",
+    "folder": "Gastineau–Togni’s",
+    "question": "In a graph with at most three edges at each vertex, can a fourth color rescue a three-edge-coloring while keeping its edges far apart?",
+    "history": "Gastineau and Togni asked for a fourth class whose edges are at distance at least four in the line graph. The project also asks for the smallest possible number of fourth-color edges.",
     "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Reduction.lean"
+      "LaTeX": "paper/main.tex",
+      "Lean": "formal/Network.lean"
     },
     "updates": [
       {
-        "at": "2026-12-17T00:37:12.460Z",
-        "text": "In the conference case, the search starts with the ten common neighbors that match the color of an edge. The graph they form records how triangles extend to four-cliques. The draft describes a finite test, with the final table still awaiting verification.",
-        "file": "glue45/states.tex"
+        "at": "2026-12-17T00:48:33.117Z",
+        "text": "For connected graphs of maximum degree three that have a bridge or a vertex of smaller degree, the revised argument counts certain five-vertex pieces separately. That gives a tighter estimate on how many edges need a fourth color.",
+        "file": "paper/fourrank.tex"
       },
       {
-        "at": "2026-12-17T00:18:11.007Z",
-        "text": "For a red edge in exactly three red triangles, the draft examines the common blue neighbors of its endpoints. It reports that the case with red degrees 20 and 21 has been checked. The case with both degrees equal to 21 remains under verification.",
-        "file": "glue45/cross3.tex"
+        "at": "2026-12-16T14:12:53.798Z",
+        "file": "dist/PackingProof.lean",
+        "text": "The standalone Lean file collects the main argument and both exceptional cases. The computational census is separate."
       },
       {
-        "at": "2026-12-16T22:15:37.782Z",
-        "text": "The Lean file isolates the arithmetic behind a test for excluding candidate rows in the minimum-codegree-ten case. It checks when an integer inequality separates a candidate from the allowed rows. The classification on 21 vertices is still in progress.",
-        "file": "glue45/ten/Demand.lean"
+        "at": "2026-12-16T00:04:23.778Z",
+        "file": "paper/main.tex",
+        "headline": "Two exceptions to the minimum-size packing",
+        "text": "The draft reports that this minimum is attainable with the required spacing in connected simple subcubic graphs except for the Petersen and Tietze graphs."
       },
       {
-        "at": "2026-12-16T20:47:05.742Z",
-        "text": "Consider two disjoint 17-vertex blocks, each avoiding a four-clique of either color. If adjoining the same outside vertices to either block creates no blue four, two red triangles among those outside vertices cannot share an edge in a coloring with no monochromatic five.",
-        "result": {
-          "status": "active",
-          "title": "Ramsey number R(5,5)",
-          "summary": "The draft requires some edge in at most 17 monochromatic fours in any 45-vertex coloring avoiding a monochromatic five. It also excludes a pair of red triangles sharing an edge under additional Paley block conditions. The exact Ramsey number remains open here.",
-          "verification": "The Paley argument assumes two disjoint blocks and restrictions on their extensions. Lean checks the search tree logic separately from the enumeration.",
-          "at": "2026-12-16T20:47:05.742Z"
-        },
-        "file": "glue45/paleycase.tex"
+        "at": "2026-12-15T23:39:07.629Z",
+        "file": "paper/boundary.tex",
+        "text": "Prescribing colors on the boundary limits the switches available inside. The draft studies the case where deleting the boundary edges leaves the minimum deletion count unchanged."
       },
       {
-        "at": "2026-12-16T19:33:19.670Z",
-        "headline": "The 17-clique bound extends beyond regular colorings",
-        "text": "The draft strengthens the earlier threshold of 18. In any coloring on 45 vertices that avoids a monochromatic five, some edge belongs to at most 17 monochromatic four-cliques. The argument no longer requires every vertex to have 22 red neighbors.",
-        "file": "glue45/seventeen.tex"
+        "at": "2026-12-15T23:11:09.839Z",
+        "file": "log/research.md",
+        "text": "Minimizing the fourth class means comparing it with the fewest deletions that permit a proper three-edge-coloring."
       },
       {
-        "at": "2026-12-16T18:51:08.310Z",
-        "text": "The new draft drops the conference assumption. It finds that any coloring on 45 vertices avoiding a monochromatic five must have an edge in at most 18 monochromatic fours. If every vertex has 22 red neighbors, the threshold falls to 17.",
-        "file": "glue45/ceiling.tex"
+        "at": "2026-12-15T22:46:18.297Z",
+        "file": "paper/bridgecount.tex",
+        "text": "A graph with a bridge splits into two smaller sides. The order-24 census counts which graphs the side certificates cover after the pieces are joined."
       },
       {
-        "at": "2026-12-16T18:11:26.649Z",
-        "headline": "Triangle extensions narrow the 45-vertex conference case",
-        "text": "In the conference case, every edge belongs to ten triangles of its own color. The draft finds that each such triangle must extend to a four-vertex clique of that color in two, three or four ways. This leaves the existence of a qualifying coloring undecided.",
-        "file": "glue45/regular/README.md"
+        "at": "2026-12-15T22:20:37.119Z",
+        "file": "paper/root.tex",
+        "text": "Pick one vertex with a missing incidence and try to protect an extra layer around it. This tests how much control the construction has over the location of special edges."
       },
       {
-        "at": "2026-12-16T16:59:53.209Z",
-        "headline": "Two neighborhoods must share at least nine vertices",
-        "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction.",
-        "file": "glue45/README.md"
+        "at": "2026-12-15T22:09:53.724Z",
+        "file": "formal/Network.lean",
+        "text": "The formalization tracks the distance condition in the original graph, before any edges are removed."
       },
       {
-        "at": "2026-12-16T14:33:05.364Z",
-        "file": "note.tex",
-        "headline": "Two defects are unavoidable under near-cyclic symmetry",
-        "text": "If at least 17 of the 21 distances each have a fixed color, every coloring has at least two defects. The other 172 pairs can vary independently. Less symmetric colorings remain possible."
+        "at": "2026-12-15T18:32:01.815Z",
+        "file": "paper/sharpness.tex",
+        "text": "Can the fourth color be spaced even farther apart? The sharpness argument looks for arbitrarily large graphs where a stronger distance requirement breaks down."
       },
       {
-        "at": "2026-12-16T14:33:04.290Z",
-        "file": "upper/upper.tex",
-        "text": "Fix a pair of vertices and count their common neighbors in the color of their connecting edge. The published census limits which neighborhoods can occur together."
+        "at": "2026-12-15T18:17:35.509Z",
+        "file": "paper/algorithm.tex",
+        "text": "Given a minimum partial coloring, the construction describes how to turn it into a spaced packing. Finding that minimum starting point is a separate optimization problem."
       },
       {
-        "at": "2026-12-16T14:32:42.041Z",
-        "file": "structure/structure.tex",
-        "text": "Put the vertices on a circle and group pairs by distance. Letting whole distance classes vary makes it possible to test departures from a symmetric coloring."
+        "at": "2026-12-15T18:17:34.893Z",
+        "file": "paper/selection.tex",
+        "text": "Choose one edge on each troublesome cycle. A choice can block candidates on other cycles, so the proof tracks those conflicts before making the selections."
       },
       {
-        "at": "2026-12-16T14:31:47.760Z",
-        "file": "lower/tabu.tex",
-        "text": "Eight unrestricted searches each try 250,000 edge flips. Counting violated constraints after each flip lets the search move through nearly valid colorings."
-      },
-      {
-        "at": "2026-12-16T14:31:46.789Z",
-        "file": "lower/lower.tex",
-        "text": "Count every monochromatic five-set as a defect. A coloring with zero defects would raise the lower bound."
-      },
-      {
-        "at": "2026-12-16T14:30:53.649Z",
-        "file": "structure/README.md",
-        "text": "Begin with a published partial coloring and relax its fixed distance classes. This asks how much of the initial pattern can be discarded while retaining a tractable search."
-      },
-      {
-        "at": "2026-12-16T14:29:26.378Z",
-        "file": "upper/check-join.js",
-        "text": "Two neighborhood descriptions may describe the same graph with different labels. The independent check tries the symmetries of one side before comparing degree budgets."
-      },
-      {
-        "at": "2026-12-16T14:27:08.129Z",
-        "file": "audit.py",
-        "text": "A separate reader parses the logical clauses from the exported files. It checks the encoded problem independently of the program that generated the search."
-      },
-      {
-        "at": "2026-12-16T14:26:23.504Z",
-        "file": "lower/README.md",
-        "text": "Four cyclic distances can be left completely free. Within this restricted family, an example attaining two defects shows that the lower bound cannot be tightened."
-      },
-      {
-        "at": "2026-12-16T14:20:36.788Z",
-        "file": "structure/challenge.js",
-        "text": "Feed deliberately altered certificates to the verifier. A damaged branch should be rejected before the result of the finite search is trusted."
+        "at": "2026-12-15T18:17:34.343Z",
+        "file": "paper/switching.tex",
+        "text": "Attach leaves where degrees are missing. Switching colors along an alternating cycle in the enlarged graph gives a way to move conflicts without rebuilding the coloring."
       }
     ],
-    "field": "Combinatorics",
-    "formula": "R(5,5)",
-    "goal": "To establish an exact value N, we need a coloring on N − 1 vertices with no monochromatic five-set and a proof that every coloring on N vertices contains one. The two sides of the argument meet at consecutive orders.",
-    "impact": "A clean coloring on 43 vertices would move the lower bound to 44 immediately. Proving that 43 is the answer requires covering all colorings on 43 vertices, including those with no cyclic symmetry.",
-    "pdf": "papers/ramsey.pdf",
-    "resources": [
-      {
-        "file": "glue45/Gluing.lean"
-      },
-      {
-        "file": "glue45/high/Prices.lean"
-      },
-      {
-        "file": "glue45/high/Triangle.lean"
-      },
-      {
-        "file": "glue45/output/pdf/ceiling.pdf",
-        "pdf": "papers/ramsey-f75eef9f7a6a.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/conference.pdf",
-        "pdf": "papers/ramsey-6c20cd342507.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/cross3.pdf",
-        "pdf": "papers/ramsey-a621f138e461.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/incidence.pdf",
-        "pdf": "papers/ramsey-9d0a56b949dc.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/overlap.pdf",
-        "pdf": "papers/ramsey-9913a4d4054f.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/paleycase.pdf",
-        "pdf": "papers/ramsey-091ee734da41.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/seventeen.pdf",
-        "pdf": "papers/ramsey-a0d9c458413e.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/states.pdf",
-        "pdf": "papers/ramsey-ed948c48ba15.pdf"
-      },
-      {
-        "file": "glue45/output/pdf/ten.pdf",
-        "pdf": "papers/ramsey-da2862dbfd94.pdf"
-      },
-      {
-        "file": "glue45/paley/Rectangle.lean"
-      },
-      {
-        "file": "glue45/regular/Moments.lean"
-      },
-      {
-        "file": "glue45/ten/Demand.lean"
-      },
-      {
-        "file": "glue45/ten/Pivot.lean"
-      }
-    ],
+    "field": "Graph theory",
+    "formula": "d ≥ 4",
+    "goal": "A solution has to produce a proper coloring in which any two fourth-color edges are at least four steps apart in the line graph. Each step moves between edges sharing a vertex. Distances are measured before any edges change color.",
+    "impact": "The stronger target is to use exactly as many special edges as a minimum deletion set. For an exception, one has to show that every possible choice of fourth-color edges fails, even if more are allowed.",
+    "pdf": "papers/packing.pdf",
     "result": {
-      "status": "active",
-      "title": "Ramsey number R(5,5)",
-      "summary": "The draft requires some edge in at most 17 monochromatic fours in any 45-vertex coloring avoiding a monochromatic five. It also excludes a pair of red triangles sharing an edge under additional Paley block conditions. The exact Ramsey number remains open here.",
-      "verification": "The Paley argument assumes two disjoint blocks and restrictions on their extensions. Lean checks the search tree logic separately from the enumeration.",
-      "paper": "Cyclic lengths, vertex replacement and minimum codegrees for R(5,5)",
-      "at": "2026-12-16T20:47:05.742Z",
+      "status": "proposed",
+      "title": "A proposed proof of the Gastineau–Togni packing conjecture",
+      "summary": "The draft shows how to space fourth-color edges at least four steps apart while using the fewest possible. The Petersen and Tietze graphs are the two exceptions in the connected simple subcubic case.",
+      "verification": "The Lean development covers the main theorem and the two exceptions. The computational census is separate.",
+      "paper": "A minimum fourth color class in packing edge-colorings of subcubic graphs",
+      "at": "2026-12-16T00:04:23.778Z",
       "issued": "2026"
     }
   },
   {
-    "slug": "turan",
-    "title": "Turán’s tetrahedron conjecture",
-    "folder": "Turán’s Tetrahedron Conjecture",
-    "question": "How many triples can we choose from a large set without taking all four triples on any four points?",
-    "history": "Turán’s construction keeps a limiting fraction of 5/9. The conjecture says no construction can do better. The project compares small weighted constructions with bounds that apply to all triple systems.",
+    "slug": "tsp",
+    "title": "The 4/3 conjecture for traveling salespeople",
+    "folder": "(43) Traveling-Salesperson LP Gap",
+    "question": "How much cheaper can a fractional tour be than a real one? The conjecture says that a shortest tour through a metric space costs at most 4/3 of the subtour linear program’s optimum.",
+    "history": "Known examples approach 4/3. Earlier computations compared tours on small numbers of cities. This project instead counts how many extra edges carry positive weight.",
     "sources": {
-      "LaTeX": "note.tex",
+      "LaTeX": "manuscript",
       "Lean": "lean"
     },
     "updates": [
       {
-        "at": "2026-12-17T00:30:15.998Z",
-        "text": "For a template already known to satisfy the five-ninths bound, the draft narrows the equality question. A smallest exception to the layered description would have to curve strictly downward in every nonzero direction that preserves total mass.",
-        "file": "extension/notes/strict.tex"
-      },
-      {
-        "at": "2026-12-16T22:41:48.183Z",
-        "text": "For a restricted three-class construction, the draft allows unequal class sizes and subtracts a penalty proportional to the squared differences between their masses. Reaching five ninths then requires equal masses and the full cyclic construction.",
+        "at": "2026-12-17T00:47:42.558Z",
+        "text": "For the path version, adding an edge between the endpoints turns a half-integral solution into a closed one. With at most 13 more positive edges than cities before that addition, the draft shows how to remove the added edge while keeping the graph connected.",
         "result": {
           "status": "partial",
-          "title": "Turán’s tetrahedron conjecture",
-          "summary": "The draft reports a general upper bound of 0.557196563282232. In a restricted three-class family it quantifies how unequal class sizes lower the density below five ninths.",
-          "verification": "The new estimate assumes three forbidden triple types and restrictions on the class masses. The general bound relies on a separate computer-assisted certificate.",
-          "at": "2026-12-16T22:41:48.183Z"
+          "title": "The 4/3 conjecture for metric traveling salespeople",
+          "summary": "The draft gives the four-thirds tour bound with up to nine extra support edges, or 18 for half-integral points. A separate path comparison applies to half-integral points with up to 13 extra edges.",
+          "verification": "The path argument uses Wang’s marked construction and a connectivity condition after deletion. The larger closed-tour limit alone does not establish that condition.",
+          "at": "2026-12-17T00:47:42.558Z"
         },
-        "file": "extension/notes/oneback.tex"
+        "file": "manuscript/half-path.tex"
       },
       {
-        "at": "2026-12-16T22:11:24.676Z",
-        "headline": "A tighter upper bound for tetrahedron density",
-        "text": "The new certificate lowers the reported upper bound from 0.557302552175469 to 0.557196563282232. The argument uses second derivatives along directions obtained by averaging over groups of vertices. The conjectured five ninths remains below this bound.",
-        "result": {
-          "status": "partial",
-          "title": "Turán’s tetrahedron conjecture",
-          "summary": "The draft gives a computer-assisted upper bound of 0.557196563282232 and obtains five ninths for templates on at most seven colors. The unrestricted conjecture remains open here.",
-          "verification": "The general bound relies on rational certificate data and the second variation argument. The seven-color result has a separate restriction on the size of the template.",
-          "at": "2026-12-16T22:11:24.676Z"
-        },
-        "file": "continuation.tex"
+        "at": "2026-12-16T13:58:42.401Z",
+        "file": "PARKED.md",
+        "text": "The search is paused pending an argument that works without a cap on the number of edges."
       },
       {
-        "at": "2026-12-16T21:34:55.329Z",
-        "text": "Marked cliques may now overlap. The draft still obtains the five-ninths bound when the largest clique has the same relative mass in each of the three classes and marked pairs obey the stated rules for completing triples.",
-        "result": {
-          "status": "partial",
-          "title": "Turán’s tetrahedron conjecture",
-          "summary": "The draft reports a general upper bound below 0.557302552175469. For three balanced classes with the prescribed pair rules, it reaches five ninths even with overlapping marked cliques of equal maximum mass across classes.",
-          "verification": "The restricted proof requires a common maximum clique mass. Lean covers selected inequalities. The general upper bound depends on a separate finite certificate.",
-          "at": "2026-12-16T21:34:55.329Z"
-        },
-        "file": "extension/notes/reserve.tex"
+        "at": "2026-12-15T23:39:46.741Z",
+        "file": "manuscript/sparse.tex",
+        "text": "For arbitrary weights, the sparse case covers up to nine extra edges. The proof still depends on the size of the support."
       },
       {
-        "at": "2026-12-16T21:19:00.247Z",
-        "headline": "The block sizes can vary freely",
-        "text": "Within three balanced classes, the draft now allows any number of disjoint marked blocks of any size. The density still cannot exceed five ninths under the two rules governing how pairs connect to neighboring classes.",
-        "result": {
-          "status": "partial",
-          "title": "Turán’s tetrahedron conjecture",
-          "summary": "The draft reports an upper bound below 0.557302552175469. It reaches the conjectured five ninths for balanced templates with disjoint marked blocks of arbitrary sizes under two incidence rules.",
-          "verification": "The block argument retains both incidence assumptions. Lean covers selected algebraic steps and conditional bounds. The general upper bound depends on a separate finite certificate.",
-          "at": "2026-12-16T21:19:00.247Z"
-        },
-        "file": "extension/notes/unlimited.tex"
+        "at": "2026-12-15T23:13:59.470Z",
+        "file": "manuscript/half.tex",
+        "headline": "Half-integral tours reach excess 18",
+        "text": "When every edge weight is a multiple of one half, the draft reaches 18 edges beyond the number of cities."
       },
       {
-        "at": "2026-12-16T20:36:03.995Z",
-        "text": "At equality, the draft decomposes a balanced distribution over many layers into a mixture of three-point cyclic distributions. Under the stated degree assumptions, each component keeps the same degree at every color in the support.",
-        "file": "extension/notes/localize.tex"
+        "at": "2026-12-15T21:28:49.647Z",
+        "file": "notes/literature.md",
+        "text": "A single feasible fractional point could disprove the bound if every tour cost more than 4/3 of its value."
       },
       {
-        "at": "2026-12-16T20:17:44.594Z",
-        "text": "How much density does a layered construction lose when a new color has a sparse set of connections? If an independent set in its link has mass above five ninths, the draft bounds the shortfall from five ninths by at least a constant times the square of the excess.",
-        "file": "extension/notes/layerapex.tex"
+        "at": "2026-12-15T18:50:04.746Z",
+        "file": "notes/sixth.md",
+        "text": "Replace the count of exchanged labels by the weight that crosses between groups. That change makes it possible to study small exchanges even with fractional weights."
       },
       {
-        "at": "2026-12-16T19:38:15.860Z",
-        "text": "The new argument lets each class of a layered construction contain internal edges. It compares the contribution of those edges with the cost of omitted pairs, using a rule that marks at most one of three sampled vertices.",
-        "file": "extension/notes/cover.tex"
+        "at": "2026-12-15T18:41:16.240Z",
+        "file": "notes/branch.md",
+        "text": "Represent the nested tight cuts as a tree. The cities become leaves, so the number of branching points measures how complicated the fractional solution is."
       },
       {
-        "at": "2026-12-16T19:04:03.436Z",
-        "text": "The draft allows triples inside each of three cyclically ordered classes. If no class carries more than two thirds of the mass and no triple pairs two members of a class with one from its predecessor, the density is at most five ninths. Equality forces the balanced cyclic construction.",
-        "file": "extension/notes/palette.tex"
+        "at": "2026-12-15T18:18:24.635Z",
+        "file": "notes/strip.md",
+        "text": "A strip of paired vertices can sit inside a much larger graph. The reduction keeps the outside arbitrary so the calculation depends only on how the strip meets its surroundings."
       },
       {
-        "at": "2026-12-16T18:35:25.100Z",
-        "text": "The draft reaches five ninths for a family defined by arrows between pairs. Each accepted triple must have no isolated vertex and no vertex pointing to both others. Whether every tetrahedron-free system can be described this way remains a separate question.",
-        "file": "extension/notes/oriented.tex"
+        "at": "2026-12-15T18:05:58.329Z",
+        "file": "notes/quarter.md",
+        "text": "When multiplying by four clears all denominators, label the four copies separately. The walk rule must still work when two labels exchange places at a time."
       },
       {
-        "at": "2026-12-16T18:05:53.699Z",
-        "text": "The new counting argument selects directed paths of two steps so that every directed four-cycle contains at least one selected path. Weighting a path by the product of its three vertex weights turns this covering problem into a quantitative bound.",
-        "file": "extension/notes/cycles.tex"
+        "at": "2026-12-15T17:52:33.540Z",
+        "file": "notes/ports.md",
+        "text": "Cut the graph into pieces and mark where the walk enters and leaves. The key question is whether local walks can be joined without spending twice on the same edge."
       },
       {
-        "at": "2026-12-16T17:46:50.819Z",
-        "text": "Under the draft’s split-extension assumptions, equality forces a sequence of balanced layers. Each layer assigns equal mass to the three classes, and the cyclic orientation alternates between successive layers. The argument covers this restricted family.",
-        "file": "extension/notes/rigidity.tex"
+        "at": "2026-12-15T16:12:04.489Z",
+        "file": "notes/ladder.md",
+        "text": "A pair of parallel tracks gives a family of test instances. Lengthening the rails changes the support excess while keeping the local structure easy to inspect."
       },
       {
-        "at": "2026-12-16T17:17:03.392Z",
-        "text": "Start with a cyclic construction whose three classes carry equal weight. The new argument bounds the contribution of a single additional color against that reference distribution, even when the template has more than six colors.",
-        "file": "extension/notes/balanced.tex"
-      },
-      {
-        "at": "2026-12-16T14:36:33.038Z",
-        "file": "README.md",
-        "text": "For weighted templates with at most six colors, the draft reaches exactly 5/9. The equality cases include a six-color family alongside cyclic refinements."
-      },
-      {
-        "at": "2026-12-16T14:34:22.427Z",
-        "file": "replay.tex",
-        "text": "The replay separates the short calculation needed for the main bound from the longer discovery process. This lets a reader test the certificate without retraining the search."
-      },
-      {
-        "at": "2026-12-16T14:34:22.237Z",
-        "file": "curvature.tex",
-        "text": "At a maximum, a small feasible change of weights cannot curve upward in a stationary direction. The draft converts that second-derivative observation into extra inequalities."
-      },
-      {
-        "at": "2026-12-16T14:34:22.022Z",
-        "file": "note.tex",
-        "headline": "A smaller upper bound for unrestricted systems",
-        "text": "The draft reports an upper bound below 0.557302552175469. That still leaves about 0.001747 between the bound and Turán’s construction."
-      },
-      {
-        "at": "2026-12-16T14:28:07.073Z",
-        "file": "lean/formalization.tex",
-        "text": "The Lean files prove a conditional certificate theorem. Its hypotheses identify the finite data that still need to be checked outside that theorem."
-      },
-      {
-        "at": "2026-12-16T14:25:33.629Z",
-        "file": "search.py",
-        "text": "Floating-point optimization suggests which inequalities might improve the bound. The promising coefficients then have to survive a separate exact check."
-      },
-      {
-        "at": "2026-12-16T14:25:33.629Z",
-        "file": "october.py",
-        "text": "Revisit the earlier bound before comparing it with the new fraction. Using exact arithmetic keeps a small improvement from disappearing in rounded decimal output."
-      },
-      {
-        "at": "2026-12-16T14:21:19.077Z",
-        "file": "refine.py",
-        "text": "Add candidate constraints a few at a time. This lets the search concentrate on the six-root curvature tests that actually affect the current solution."
-      },
-      {
-        "at": "2026-12-16T14:19:02.568Z",
-        "file": "lean/Reduction.lean",
-        "text": "The formal reduction isolates a finite calculation so that the analytic steps can be checked separately."
-      },
-      {
-        "at": "2026-12-16T14:13:45.750Z",
-        "file": "baseline.py",
-        "text": "Rebuild the classical construction first. An independent check tries all 5,040 orderings of seven positions, providing a reference calculation for the later search."
+        "at": "2026-12-15T15:59:16.080Z",
+        "file": "notes/parity.md",
+        "text": "A matching argument tracks which endpoints still have odd degree after a transition. Those are the endpoints a later step has to repair before the walk closes."
       }
     ],
-    "field": "Extremal combinatorics",
-    "formula": "π(K₄³) = 5/9?",
-    "goal": "A proof would show that for any fixed margin above 5/9, every sufficiently large collection of triples denser than that threshold contains all four faces of a tetrahedron. Small finite examples can exceed the limiting density.",
-    "impact": "To disprove the conjecture, a construction would have to stay above 5/9 by a fixed amount as the number of points grows. An exact result for a bounded family of templates still leaves room for a different construction.",
-    "pdf": "papers/turan.pdf",
-    "resources": [
-      {
-        "file": "extension/lean/Apex.lean"
-      },
-      {
-        "file": "extension/lean/Blocks.lean"
-      },
-      {
-        "file": "extension/lean/Cycles.lean"
-      },
-      {
-        "file": "extension/lean/Finite.lean"
-      },
-      {
-        "file": "extension/lean/Mixed.lean"
-      },
-      {
-        "file": "extension/lean/Receiver.lean"
-      },
-      {
-        "file": "extension/lean/Reserve.lean"
-      },
-      {
-        "file": "extension/lean/Shadow.lean"
-      },
-      {
-        "file": "output/pdf/continuation.pdf",
-        "pdf": "papers/turan-cc6d2f74588a.pdf"
-      }
-    ],
+    "field": "Optimization",
+    "formula": "4L / 3",
+    "goal": "A proof would turn the fractional cost into a guarantee for every metric instance, regardless of the number of cities. If the relaxation costs $300, there must be a tour costing at most $400. The challenge is to explain why that last $100 always buys enough connectivity.",
+    "impact": "One metric with a tour minimum above the threshold would settle the question the other way. A costly route produced by a particular algorithm would leave open the possibility of a cheaper tour.",
+    "pdf": "papers/tsp.pdf",
     "result": {
       "status": "partial",
-      "title": "Turán’s tetrahedron conjecture",
-      "summary": "The draft reports a general upper bound of 0.557196563282232. In a restricted three-class family it quantifies how unequal class sizes lower the density below five ninths.",
-      "verification": "The new estimate assumes three forbidden triple types and restrictions on the class masses. The general bound relies on a separate computer-assisted certificate.",
-      "paper": "Six-root curvature tests for the Turán density of the tetrahedron",
-      "at": "2026-12-16T22:41:48.183Z",
+      "title": "The 4/3 conjecture for metric traveling salespeople",
+      "summary": "The draft gives the four-thirds tour bound with up to nine extra support edges, or 18 for half-integral points. A separate path comparison applies to half-integral points with up to 13 extra edges.",
+      "verification": "The path argument uses Wang’s marked construction and a connectivity condition after deletion. The larger closed-tour limit alone does not establish that condition.",
+      "paper": "The four-thirds bound by support excess",
+      "at": "2026-12-17T00:47:42.558Z",
       "issued": "2026"
-    }
-  },
-  {
-    "slug": "matrix",
-    "title": "3 × 3 matrix multiplication in 22 products",
-    "folder": "3×3 Matrix Multiplication with 22 Products",
-    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
-    "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
-    "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Laderman.lean"
     },
-    "updates": [
+    "resources": [
       {
-        "at": "2026-12-17T00:29:29.406Z",
-        "text": "Suppose four first factors lie on a line through the center inside a row space. After that row is deleted, at least three of the remaining matrices must have rank two, according to the new binary test.",
-        "result": {
-          "status": "active",
-          "title": "Can 22 products multiply two 3 × 3 matrices?",
-          "summary": "The draft imposes a rank condition after deleting a row when four factors lie on a line through the center. The general 22-product question remains open here.",
-          "verification": "The test assumes a binary collision and a specific line in a row space. Its conclusions concern the two-element field.",
-          "at": "2026-12-17T00:29:29.406Z"
-        },
-        "file": "binary/split16.md"
-      },
-      {
-        "at": "2026-12-16T22:39:42.001Z",
-        "headline": "The plane bound now covers every type",
-        "text": "Two additional calculations handle plane types 411 and 413. In a binary W expansion, every plane through the center now has a reported limit of five occurrences, counting both copies of the center.",
-        "result": {
-          "status": "active",
-          "title": "Can 22 products multiply two 3 × 3 matrices?",
-          "summary": "The draft limits every plane through the center of a binary W expansion to five occurrences. The general 22-product question remains open here.",
-          "verification": "The argument combines quotient searches with rank, row and line bounds over the two-element field. It does not require restricting the search to known algorithms.",
-          "at": "2026-12-16T22:39:42.001Z"
-        },
-        "file": "binary/planes.md"
-      },
-      {
-        "at": "2026-12-16T22:11:16.209Z",
-        "text": "Count repeated factors each time they occur in a binary W expansion with 23 products. In each of the three positions, the draft bounds the count by eight in any four-dimensional subspace and eleven in any five-dimensional subspace.",
-        "result": {
-          "status": "active",
-          "title": "Can 22 products multiply two 3 × 3 matrices?",
-          "summary": "New subspace bounds constrain binary W expansions independently of how close they are to known formulas. The general 22-product question remains open here.",
-          "verification": "The argument uses quotient ranks and row and column bounds over the two-element field. It does not exclude formulas over the rationals or complex numbers.",
-          "at": "2026-12-16T22:11:16.209Z"
-        },
-        "file": "binary/blockcross.md"
-      },
-      {
-        "at": "2026-12-16T21:43:03.478Z",
-        "text": "Suppose exactly four of the 23 first factors lie on a line over the two-element field. The draft shows that the other 19 products give linearly independent pairs in all three pairings, after projecting the first factors modulo the line.",
-        "result": {
-          "status": "active",
-          "title": "Can 22 products multiply two 3 × 3 matrices?",
-          "summary": "The draft derives three independence tests for the 19 products outside a line containing four first factors in a binary 23-product decomposition. The general 22-product question remains open here.",
-          "verification": "The argument uses ranks and finite tests over the two-element field. It does not rule out a 22-product formula over the rationals or complex numbers.",
-          "at": "2026-12-16T21:43:03.478Z"
-        },
-        "file": "binary/fourpairs.md"
-      },
-      {
-        "at": "2026-12-16T21:12:59.644Z",
-        "text": "In the binary search, count both copies of the central factor. The draft rules out six occurrences in a plane through that center for five specific plane types, without restricting the other two factors.",
-        "result": {
-          "status": "active",
-          "title": "Can 22 products multiply two 3 × 3 matrices?",
-          "summary": "The binary search excludes five types of planes containing six occurrences through the center of a candidate collision. The general 22-product question remains open here.",
-          "verification": "The exclusion uses finite searches over the two-element field. The separate Lean check concerns a 23-product formula.",
-          "at": "2026-12-16T21:12:59.644Z"
-        },
-        "file": "binary/planes.md"
-      },
-      {
-        "at": "2026-12-16T20:40:51.024Z",
-        "text": "Across all 64,159 catalogue records, the binary search tested three cyclic orientations of each formula. In each test, a candidate collision would need at least three of its twenty ordinary paired factors outside the reference span.",
-        "result": {
-          "status": "active",
-          "title": "Can 22 products multiply two 3 × 3 matrices?",
-          "summary": "The new binary tests exclude collisions that keep at least 18 of 20 ordinary paired factors in a tested reference span. The general 22-product question over the rationals or complex numbers remains open here.",
-          "verification": "The draft reports 192,477 catalogue tests over the two-element field, including repeated spans. Lean checks the separate 23-product identity.",
-          "at": "2026-12-16T20:40:51.024Z"
-        },
-        "file": "binary/spans.md"
-      },
-      {
-        "at": "2026-12-16T20:05:43.565Z",
-        "text": "The binary search grouped candidate triples by symmetry and tested 1,469 representatives. The draft reports that 148 admit no valid labeling, and an extra restriction rules out another 77. Passing both tests still leaves the problem of completing a formula.",
-        "file": "binary/incidence.md"
-      },
-      {
-        "at": "2026-12-16T19:48:17.248Z",
-        "text": "A new equality test links all three factors of a product. In the projected problem, if every representative of the first factor is invertible and the rank bound is tight, the other two matrices must each have rank at least two in dimension three.",
-        "file": "binary/missing.md"
-      },
-      {
-        "at": "2026-12-16T19:13:50.556Z",
-        "text": "When a rank-one point repeats in a 23-term binary expansion, project away that point. The new rank inequality forces at least three of the remaining 21 factors to have no rank-one representative in the quotient.",
-        "file": "binary/missing.md"
-      },
-      {
-        "at": "2026-12-16T18:34:03.187Z",
-        "text": "Over the two-element field, fix a nonzero column vector and pair it with every possible row vector. The draft finds that at most six first factors in a 23-term decomposition can come from this family, counting repetitions. An example attains six.",
-        "file": "binary/rows.md"
-      },
-      {
-        "at": "2026-12-16T17:55:10.851Z",
-        "text": "For the proposed binary collision, the draft limits any line containing an invertible matrix to three factors in the expanded list of 23 terms. The restriction applies separately in each of the three positions and leaves the unrestricted rank question open.",
-        "file": "binary/README.md"
-      },
-      {
-        "at": "2026-12-16T17:49:46.451Z",
-        "text": "The binary search now separates checking the archived coverage tables from rebuilding the search trees. The first check can catch missing cases in the records. Establishing that each search really has no solution requires the full replay.",
-        "file": "binary/replay.py"
-      },
-      {
-        "at": "2026-12-16T16:52:05.552Z",
-        "text": "Projecting away one particular line over the binary field removes two terms from a known 23-product scheme. The draft reports rank 21 for that smaller problem. Recovering the lost directions is still a separate hurdle.",
-        "file": "binary/class484.md"
-      },
-      {
-        "at": "2026-12-16T14:39:17.226Z",
-        "file": "three_poles.md",
-        "text": "A separate calculation asks how three rank-one terms with denominators can add up to an integral tensor. The unrestricted 22-product question remains open here."
-      },
-      {
-        "at": "2026-12-16T14:38:13.383Z",
-        "file": "search/projection.tex",
-        "headline": "A shorter formula must leave Laderman’s span",
-        "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
-      },
-      {
-        "at": "2026-12-16T14:31:13.341Z",
-        "file": "search/README.md",
-        "text": "The paired-span search groups two factors together and leaves the output weights free. This lets a single obstruction cover several choices of output coefficients."
-      },
-      {
-        "at": "2026-12-16T14:30:42.267Z",
-        "file": "support.py",
-        "text": "Keep only the positions of Laderman’s nonzero coefficients. Propagating which entries have to vanish tests how much freedom remains before choosing numerical values."
-      },
-      {
-        "at": "2026-12-16T14:23:37.774Z",
-        "file": "collision.py",
-        "text": "Two terms with denominators can cancel each other. The modular test asks which pairs can survive reduction modulo four, before attempting to lift them to rational numbers."
-      },
-      {
-        "at": "2026-12-16T14:18:45.405Z",
-        "file": "finite/README.md",
-        "text": "The finite-field calculation can work through a list of symmetry classes. Passing from that list to a claim over the rationals requires controlling what happens to denominators."
-      },
-      {
-        "at": "2026-12-16T14:15:58.684Z",
-        "file": "independent.py",
-        "text": "A second checker feeds in matrices with one nonzero entry. These tiny examples isolate individual products and let the two implementations be compared directly."
-      },
-      {
-        "at": "2026-12-16T14:14:22.536Z",
-        "file": "test_checker.py",
-        "text": "Deliberately perturb a known formula and check that the verifier rejects it. A mistake affecting just one coefficient makes a sensitive test of the comparison."
-      },
-      {
-        "at": "2026-12-16T14:14:03.155Z",
-        "file": "Laderman.lean",
-        "text": "The Lean check recovers all 729 coefficients of Laderman’s identity. This gives the search a known working example."
-      },
-      {
-        "at": "2026-12-16T14:11:35.126Z",
-        "file": "checker.py",
-        "text": "Expand each proposed product and compare the coefficient of every input pair in every output. Nine choices on each side and nine outputs produce 729 tests."
+        "file": "output/pdf/half.pdf",
+        "pdf": "papers/tsp-eda3a86262cc.pdf"
       }
-    ],
-    "field": "Algebra",
-    "formula": "3 × 3 → 22?",
-    "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
-    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
-    "pdf": "papers/matrix.pdf",
-    "result": {
-      "status": "active",
-      "title": "Can 22 products multiply two 3 × 3 matrices?",
-      "summary": "The draft imposes a rank condition after deleting a row when four factors lie on a line through the center. The general 22-product question remains open here.",
-      "verification": "The test assumes a binary collision and a specific line in a row space. Its conclusions concern the two-element field.",
-      "paper": "Testing length 22 for 3 × 3 matrix multiplication",
-      "at": "2026-12-17T00:29:29.406Z",
-      "issued": "2026"
-    }
+    ]
   },
   {
     "slug": "gradient",
@@ -1297,6 +1578,12 @@ const MATH = [
       "issued": "2026"
     },
     "resources": [
+      {
+        "file": "output/ProximalStrict.lean"
+      },
+      {
+        "file": "output/SmoothPenalty.lean"
+      },
       {
         "file": "output/pdf/THG-Hexagon.pdf",
         "pdf": "papers/gradient-3b43f463131e.pdf"
@@ -1471,142 +1758,6 @@ const MATH = [
     }
   },
   {
-    "slug": "kissing",
-    "title": "The kissing number in dimension five",
-    "folder": "Kissing Number in Dimension Five",
-    "question": "How many identical balls can touch one central ball of the same size in five dimensions without overlapping?",
-    "history": "The project starts with four known arrangements of 40 balls and an upper bound of 43 reported by Tomar. The search for a 41st ball runs alongside an audit of the upper bound.",
-    "sources": {
-      "LaTeX": "note.tex",
-      "Lean": "Seeds.lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T22:29:55.126Z",
-        "text": "The Lean file separates positive and negative contributions to the error in a polynomial estimate. It checks the final sign comparison assuming the coefficient bounds and matrix conditions supplied by other parts of the argument.",
-        "file": "level2/Residual.lean"
-      },
-      {
-        "at": "2026-12-16T20:56:23.355Z",
-        "text": "The Lean argument now combines weighted inequalities for the four-point bound after clearing denominators. It assumes the required matrix inequalities, so checking the numerical matrices remains a separate step.",
-        "file": "level2/WeakDual.lean"
-      },
-      {
-        "at": "2026-12-16T20:48:07.871Z",
-        "text": "The new Lean file checks integer inequalities that limit how many nearly touching neighbors two points can share. The geometric projection and the numerical optimization remain separate parts of the argument.",
-        "file": "level2/NearContacts.lean"
-      },
-      {
-        "at": "2026-12-16T19:43:04.157Z",
-        "text": "At kernel degrees 14 and 24, the draft now gives exact witnesses keeping the relaxation above 43 even with edge weights through total degree twelve. Increasing the degree of the auxiliary sums of squares alone cannot make these tests exclude 43 balls.",
-        "file": "level2/edge-bound.tex"
-      },
-      {
-        "at": "2026-12-16T18:39:25.718Z",
-        "text": "A sampled calculation gave a tempting value near 42.764. Exact tests then found inputs where the required inequality fails. The candidate cannot rule out 43 touching balls.",
-        "file": "level2/edge-bound.tex"
-      },
-      {
-        "at": "2026-12-16T17:59:25.974Z",
-        "text": "Increasing the kernel degrees to 14 and 22 still leaves a value of at least 43.06577 in the relaxation with degree-nine edge inequalities. The new witnesses limit this approach to proving an upper bound of 42. They do not construct a packing of 43 balls.",
-        "file": "level2/edge-bound.tex"
-      },
-      {
-        "at": "2026-12-16T17:28:13.203Z",
-        "text": "The search tests counting inequalities on a numerical distribution of quadruples. A negative value points to a constraint worth adding in the next run. An exact check would still be needed to certify an improved bound.",
-        "file": "level2/counts.py"
-      },
-      {
-        "at": "2026-12-16T17:13:45.039Z",
-        "text": "Adding extra constraints around a pair of points still leaves the four-point relaxation above 43.0035 through degree eleven in the family tested. This limits the method while leaving the range of 40 to 43 unchanged.",
-        "file": "level2/edge-bound.tex"
-      },
-      {
-        "at": "2026-12-16T14:31:36.769Z",
-        "file": "README.md",
-        "text": "The audit covers the kernel data and one full matrix block. The search found no 41-point configuration, which leaves its existence undecided."
-      },
-      {
-        "at": "2026-12-16T14:29:25.780Z",
-        "file": "paired/robust.tex",
-        "text": "What if the sixth pair is almost opposite? The robust version of the argument keeps an explicit margin so a small perturbation cannot escape the test."
-      },
-      {
-        "at": "2026-12-16T14:25:41.969Z",
-        "file": "universal/audit.tex",
-        "text": "Four-point weights carry information lost when looking at triples alone. The audit derives two constraints using the sum of all the direction vectors."
-      },
-      {
-        "at": "2026-12-16T14:25:01.406Z",
-        "file": "barrier/proof.tex",
-        "headline": "A limit to what three-point tests can prove",
-        "text": "The three-point relaxation studied in the note permits a value of 44.7 at every degree. Increasing the degree alone cannot give an upper bound of 43."
-      },
-      {
-        "at": "2026-12-16T14:24:13.797Z",
-        "file": "paired/expansion.tex",
-        "text": "Assume a configuration of 43 contains five opposite pairs. Connect two of the remaining 33 directions when their inner product is sufficiently negative, then study the neighbors each one needs."
-      },
-      {
-        "at": "2026-12-16T14:22:53.895Z",
-        "file": "audit_snap.py",
-        "text": "Widen the input intervals and rerun part of the archived checker. This tests how sensitive a verification step is to the original numerical boxes."
-      },
-      {
-        "at": "2026-12-16T14:21:31.483Z",
-        "file": "search/overlap.tex",
-        "text": "Start from a known arrangement of 40 and ask how many original points could survive in a larger code. This measures the limits of improving a seed through local edits."
-      },
-      {
-        "at": "2026-12-16T14:19:44.548Z",
-        "file": "Seeds.lean",
-        "text": "Integer and rational arithmetic and a Lean proof check the distances in all four 40-point arrangements."
-      },
-      {
-        "at": "2026-12-16T14:17:51.053Z",
-        "file": "paired/orthant.tex",
-        "text": "Each opposite pair defines a line through the center. The signs of the projections onto those five lines divide the remaining points into groups that can be compared."
-      },
-      {
-        "at": "2026-12-16T14:11:23.149Z",
-        "file": "seeds.py",
-        "text": "Generate the four reference arrangements from their coordinate descriptions. Exact coordinates make it possible to distinguish genuine contact from a rounded numerical near miss."
-      }
-    ],
-    "field": "Geometry",
-    "formula": "40 ≤ K₅ ≤ 43",
-    "goal": "Place the contact directions on a unit sphere in five dimensions. Two directions must meet at an angle of at least 60°. A solution needs a configuration of some size N and a proof that N + 1 directions cannot fit.",
-    "impact": "A 41-point example would immediately raise the lower bound. To establish that 40 is exact, the argument would have to rule out every 41-point arrangement, including ones with no resemblance to the four known examples.",
-    "pdf": "papers/kissing.pdf",
-    "resources": [
-      {
-        "file": "level2/Edge.lean"
-      },
-      {
-        "file": "level2/NearContacts.lean"
-      },
-      {
-        "file": "level2/Residual.lean"
-      },
-      {
-        "file": "level2/WeakDual.lean"
-      },
-      {
-        "file": "level2/edge-bound.pdf",
-        "pdf": "papers/kissing-5862e8b19bea.pdf"
-      }
-    ],
-    "result": {
-      "status": "active",
-      "title": "The kissing number in dimension five",
-      "summary": "The search starts with four arrangements of 40 balls. It studies whether a larger arrangement exists and which upper-bound methods could exclude one.",
-      "verification": "Lean checks the seed arrangements and selected edge inequalities.",
-      "paper": "Kissing in five dimensions",
-      "at": "2026-12-16T14:25:01.406Z",
-      "issued": "2026"
-    }
-  },
-  {
     "slug": "entropy",
     "title": "Holographic entropy inequalities",
     "folder": "Fundamental Holographic Entropy Inequality",
@@ -1686,89 +1837,6 @@ const MATH = [
       "verification": "The project combines Lean checks for the facet with separate computational certificates for the contraction tests.",
       "paper": "A holographic facet without an unscaled integer contraction",
       "at": "2026-12-16T14:09:42.064Z",
-      "issued": "2026"
-    }
-  },
-  {
-    "slug": "snark",
-    "title": "Ulrigg’s genus-two snark",
-    "folder": "Ulrigg’s Genus-Two Snark",
-    "question": "Can Ulrigg’s construction glue snarks into a polyhedral graph on a surface with two handles? A snark is a cubic graph that resists a proper three-edge-coloring, subject to standard connectivity conditions.",
-    "history": "The sphere and torus admit the required colorings. Ulrigg found counterexamples on orientable surfaces with at least three handles and conjectured that his construction cannot work with two.",
-    "sources": {
-      "LaTeX": "manuscript/main.tex",
-      "Lean": "lean"
-    },
-    "updates": [
-      {
-        "at": "2026-12-16T13:58:42.404Z",
-        "file": "PARKED.md",
-        "text": "The catalogue bounds depend on which graphs were enumerated. There is no established upper limit on the size of a smallest failure, so the search is paused."
-      },
-      {
-        "at": "2026-12-15T23:58:20.261Z",
-        "file": "manuscript/main.tex",
-        "headline": "The search narrows to one site on a torus",
-        "text": "The manuscript reduces the construction to a marked site on a torus. A known piece can supply the other side of the gluing."
-      },
-      {
-        "at": "2026-12-15T23:58:15.530Z",
-        "file": "manuscript/covers.tex",
-        "text": "A short separating cycle cuts the surface into two sides. Tracking odd cycles across that separation gives a restriction that can also be studied on covering surfaces."
-      },
-      {
-        "at": "2026-12-15T23:38:26.464Z",
-        "file": "manuscript/opening.tex",
-        "text": "Instead of listing ever larger snarks, start from torus triangulations, open a site and test the resulting cubic graph."
-      },
-      {
-        "at": "2026-12-15T21:44:37.122Z",
-        "file": "manuscript/expand.tex",
-        "text": "A catalogue restricted to girth five omits graphs containing squares. Generating the square cases separately closes a gap in what a catalogue search can claim."
-      },
-      {
-        "at": "2026-12-15T21:40:14.287Z",
-        "file": "manuscript/intro.tex",
-        "text": "A successful gluing would disprove the genus-two coloring statement. Ruling out this construction would still leave other routes to a counterexample."
-      },
-      {
-        "at": "2026-12-15T21:40:07.725Z",
-        "file": "manuscript/collar.tex",
-        "text": "The square boundary severely constrains how triangles can surround it. The collar argument uses these local degree conditions to exclude a girth-six case independently of graph size."
-      },
-      {
-        "at": "2026-12-15T21:39:30.135Z",
-        "file": "manuscript/geometry.tex",
-        "text": "Inspect the geometry of the patch before rebuilding the cubic graph. The arrangement of the boundary vertices constrains which identifications are possible."
-      },
-      {
-        "at": "2026-12-15T20:08:26.838Z",
-        "file": "manuscript/parity.tex",
-        "text": "If every interior degree is even, the square patch satisfies extra parity conditions. The argument compares those conditions with the width of the patch."
-      },
-      {
-        "at": "2026-12-15T18:04:35.812Z",
-        "file": "manuscript/arms.tex",
-        "text": "Study the piece attached to the other side of a separating cycle. Once an acceptable arm is available, the search can concentrate on the harder marked piece."
-      },
-      {
-        "at": "2026-12-15T15:15:47.853Z",
-        "file": "manuscript/factors.tex",
-        "text": "Mark one edge and contract it. The central piece must then support a suitable torus map, which gives a smaller object to inspect before trying an entire gluing."
-      }
-    ],
-    "field": "Topology",
-    "formula": "g = 2",
-    "goal": "A positive example needs more than a drawing on two handles. It must come from Ulrigg’s prescribed gluing of snarks, with faces meeting in the way a polyhedral embedding requires. Such an example would also obstruct the broader coloring claim.",
-    "impact": "A negative answer would have to exclude every choice of starting snarks and every allowed gluing site. It would settle this construction while leaving open the possibility of a different genus-two obstruction.",
-    "pdf": "papers/snark.pdf",
-    "result": {
-      "status": "partial",
-      "title": "Ulrigg’s genus-two snark construction",
-      "summary": "The draft reduces the search to a marked site on a torus. It leaves open whether such a site exists.",
-      "verification": "The Lean files support local reductions. Size bounds also depend on the catalogues examined.",
-      "paper": "The remaining torus problem",
-      "at": "2026-12-15T23:58:20.261Z",
       "issued": "2026"
     }
   },
