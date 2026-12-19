@@ -287,6 +287,13 @@ const MATH = [
         "file": "output/pdf/T8-research.pdf",
         "pdf": "papers/entropy-73077f993472.pdf"
       }
+    ],
+    "hexagon": [
+      {
+        "id": "2612.04363v1",
+        "title": "A holographic facet without an unscaled integer contraction",
+        "publishedAt": "2026-12-19T15:23:11.212Z"
+      }
     ]
   },
   {
@@ -1022,6 +1029,13 @@ const MATH = [
       {
         "file": "output/pdf/resistance.pdf",
         "pdf": "papers/packing-190debee59d8.pdf"
+      }
+    ],
+    "hexagon": [
+      {
+        "id": "2612.04360v1",
+        "title": "A minimum fourth color class in packing edge-colorings of subcubic graphs",
+        "publishedAt": "2026-12-19T15:08:17.931Z"
       }
     ]
   },
