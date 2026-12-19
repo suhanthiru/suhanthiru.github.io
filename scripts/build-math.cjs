@@ -41,15 +41,8 @@ const person = {"@type":"Person","@id":origin+"/#person",name:profile.name,alter
   sameAs:[...new Set(["https://github.com/suhanthiru",...links.map(l=>l.url).filter(u=>/^https:\/\//.test(u))])],
   knowsAbout:[...new Set(["Mathematics","AI-assisted mathematical research","Lean theorem prover",...MATH.map(p=>p.field)])]};
 const pathFor = p => "/math/"+p.slug+"/";
-const paperName = r => ({
-  "output/pdf/sharp-qubit-bound.pdf":"How much can complementary qubit measurements overcount?",
-  "glue45/output/pdf/ceiling.pdf":"A local triangle bound for the order-45 Ramsey problem",
-  "glue45/output/pdf/conference.pdf":"Triangle extensions in the conference case of R(5,5) at order 45",
-  "glue45/output/pdf/incidence.pdf":"An edge in at most 17 monochromatic fours",
-  "glue45/output/pdf/seventeen.pdf":"An edge in at most seventeen monochromatic fours at order 45",
-  "level2/edge-bound.pdf":"Edge inequalities in the four-point bound for five-dimensional kissing codes",
-  "glue45/output/pdf/overlap.pdf":"Overlap of two 24-vertex neighbourhoods in Ramsey(5,5) colourings"
-}[r.file] || r.file.split("/").pop().replace(/\.pdf$/i,"").replace(/[-_]/g," "));
+const titles = require("./math-paper-titles.json");
+const paperName = r => titles[r.pdf] || r.file.split("/").pop().replace(/\.pdf$/i,"").replace(/[-_]/g," ");
 const papers = [];
 for(const p of MATH) {
   if(!/^[a-z0-9-]+$/.test(p.slug)) throw Error("Invalid slug");
@@ -120,6 +113,11 @@ function renderMath() {
 function renderProblem(p) {
   const links = el("div", { class: "math-links" });
   if (p.pdf) links.append(el("a", { href: "/" + p.pdf, text: "Read paper (PDF)" }));
+  for (const { id, title } of p.hexagon || []) {
+    if (!/^\d{4}\.\d{5}v[1-9]\d*$/.test(id)) throw Error("Invalid Hexagon record");
+    links.append(el("a", { href: "https://hexagonmath.org/abs/" + id, title,
+      text: p.hexagon.length === 1 ? "View on Hexagon" : "Hexagon · " + id }));
+  }
   for (const [label, file] of Object.entries(p.sources)) {
     const text = label === "LaTeX" ? "LaTeX source" : label;
     links.append(el("a", { href: mathSource(p, file), text }));

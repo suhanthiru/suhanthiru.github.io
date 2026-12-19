@@ -2045,6 +2045,12 @@ const MATH = [
         "file": "output/proximal_scope.pdf",
         "pdf": "papers/gradient-e406563a0407.pdf"
       }
+    ],
+    "hexagon": [
+      {
+        "id": "2612.03858v1",
+        "title": "The worst-case final gradient norm of fixed-step gradient descent"
+      }
     ]
   },
   {
