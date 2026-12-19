@@ -11,9 +11,10 @@ const project = slug => ({ slug, result: { paper: "A fixed–step method" } });
 
 test("a later version replaces the original without duplicates or downgrades", () => {
   const p = project("one");
-  merge([p], [work, work, { ...work, links: { record: work.links.record.slice(0,-1)+"2" } }, work]);
+  merge([p], [work, work, { ...work, publishedAt: "2025-02-01T00:00:00Z",
+    links: { record: work.links.record.slice(0,-1)+"2" } }, work]);
   merge([p], []);
-  assert.deepEqual(p.hexagon, [{ id: "2501.00001v2", title: work.title }]);
+  assert.deepEqual(p.hexagon, [{ id: "2501.00001v2", title: work.title, publishedAt: "2025-01-01T00:00:00.000Z" }]);
 });
 
 test("reject unpublished, unrelated and invalid links", () => {

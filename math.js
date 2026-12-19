@@ -2049,7 +2049,8 @@ const MATH = [
     "hexagon": [
       {
         "id": "2612.03858v1",
-        "title": "The worst-case final gradient norm of fixed-step gradient descent"
+        "title": "The worst-case final gradient norm of fixed-step gradient descent",
+        "publishedAt": "2026-12-18T12:09:12.000Z"
       }
     ]
   },

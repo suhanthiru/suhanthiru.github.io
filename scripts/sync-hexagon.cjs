@@ -41,10 +41,12 @@ function merge(projects, works, overrides = new Map()) {
       continue;
     }
     overrides.delete(key);
-    const entry = { id: key + "v" + version, title: work.title };
     const old = existing(project);
+    const publishedAt = old?.publishedAt || new Date(work.publishedAt).toISOString();
+    const entry = { id: key + "v" + version, title: work.title, publishedAt };
     if (!old) (project.hexagon ??= []).push(entry);
     else if (Number(old.id.split("v")[1]) < Number(version)) Object.assign(old, entry);
+    else if (entry.id === old.id) old.publishedAt = publishedAt;
   }
   if (overrides.size) throw Error("Unknown project or unpublished record");
   return [...unmatched];

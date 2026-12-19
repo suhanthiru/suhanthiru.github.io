@@ -45,6 +45,13 @@ const titles = require("./math-paper-titles.json");
 const paperName = r => titles[r.pdf] || r.file.split("/").pop().replace(/\.pdf$/i,"").replace(/[-_]/g," ");
 const papers = [];
 for(const p of MATH) {
+  // Merge publication milestones only for rendering, leaving research logs intact.
+  for (const paper of p.hexagon || []) {
+    if (!paper.publishedAt) continue;
+    p.updates.push({ at: paper.publishedAt, headline: "Published on Hexagon",
+      text: paper.title, publication: "https://hexagonmath.org/abs/" + paper.id });
+  }
+  if (p.hexagon?.length) p.updates.sort((a,b) => Date.parse(b.at) - Date.parse(a.at));
   if(!/^[a-z0-9-]+$/.test(p.slug)) throw Error("Invalid slug");
   p.result ??= {status:"active",title:p.title,summary:p.question,at:p.updates.at(-1).at};
   if(!Object.hasOwn(labels,p.result.status)) throw Error("Invalid research status");
@@ -139,7 +146,8 @@ function renderProblem(p) {
     entries.append(el("section", { class: "update", id:"event-"+Date.parse(u.at) },
       u.file ? el("a", { href: mathSource(p, u.file), class: "meta", title: u.file }, mathTime(u.at))
         : el("div", { class: "stamp meta" }, mathTime(u.at)),
-      el("div", {}, u.headline && el("h3", { text: u.headline }), el("p", { text: u.text }))));
+      el("div", {}, u.headline && el("h3", { text: u.headline }),
+        u.publication ? el("p", {}, el("a", { href: u.publication, text: u.text })) : el("p", { text: u.text }))));
   }
   return el("article", {}, el("a", { class: "back", href: "/math/", text: "← Math" }),
     el("h1", { text: p.result.title }),
