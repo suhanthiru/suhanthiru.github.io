@@ -20,9 +20,15 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-27T23:24:20.599Z",
+        "headline": "The spectral condition holds for every pair of three-site planes",
+        "text": "An integer certificate removes the spectral assumption from the previous result. At \u03b1 = \u22121/2, a four-copy test cannot be negative if it splits into two rank-one terms and one term has zero partial trace at any one site. The other term is unrestricted. The general four-copy case remains open.",
+        "file": "endpoint/bell-proof.md"
+      },
+      {
         "at": "2026-12-27T23:06:36.177Z",
         "headline": "A spectral test for four-copy candidates",
-        "text": "At \u03b1 = \u22121/2, a four-by-four matrix can rule out a negative value for a restricted class of tests. One rank-one term must have orthogonal local supports at one site. The other must pass the two-plane condition in the note. Whether all three-site planes pass remains open.",
+        "text": "At \u03b1 = \u22121/2, a four-by-four matrix can rule out a negative value for a restricted class of tests. One rank-one term must have orthogonal local supports at one site. The other must pass the two-plane condition in the note. The subsequent integer certificate verifies this condition for all three-site planes.",
         "file": "endpoint/bell-projection.md"
       },
       {
