@@ -1877,6 +1877,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-27T22:03:00.000Z",
+        "headline": "Matching edge frequencies can miss a route pattern",
+        "text": "Two ways of sampling tours on four cities use each road equally often, even counting double uses separately. Yet one pattern at a city occurs once in six draws under one rule and never under the other. This limits how we can join tours at the 4/3 budget. The conjecture remains open.",
+        "file": "research/boundary.md"
+      },
+      {
         "at": "2026-12-17T05:14:57.893Z",
         "text": "The cycle calculation starts with the vertices that need odd degree to match the edges outside the cycle. The draft gives conditions on the edge deficits and the frequency of these parity patterns that allow a connected extension.",
         "file": "manuscript/rim-local.tex"
