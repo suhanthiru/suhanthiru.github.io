@@ -80,6 +80,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-27T23:01:35.062Z",
+        "headline": "Two examples per class suffice with decay on both layers",
+        "text": "The exact-collapse obstruction now covers AdamW with two examples per class when both layers have positive weight decay. It still assumes generic inputs, bounded parameters, vanishing updates and the stated fixed-step optimizer settings. It gives no practical lower bound on how close the features can get.",
+        "file": "dense/09-two-examples.md"
+      },
+      {
         "at": "2026-12-27T22:31:34.465Z",
         "headline": "When exact collapse is impossible",
         "text": "In a bias-free two-layer ReLU network, examples in each class cannot all converge to identical hidden features with some feature nonzero for almost every input array under the stated training conditions. The proof assumes fixed steps, positive first-layer decay, bounded weights and vanishing updates. It covers momentum SGD and SGDW with at least two examples per class and the specified AdamW settings with at least three. Features can still become very close.",
@@ -577,6 +583,12 @@ const MATH = [
       "Lean": "Lifting.lean"
     },
     "updates": [
+      {
+        "at": "2026-12-27T23:01:35.062Z",
+        "headline": "Adding two goods without making anyone worse off",
+        "text": "Starting from an EFX allocation that tests every deletion, including zero-value goods, two new goods can be added if all but one agent rank both at or below every old good. The agents can disagree on which new good is better. The proof preserves each old bundle intact and guarantees each agent at least their previous utility. It works for any number of agents with nonnegative additive values.",
+        "file": "research/pair_lift.md"
+      },
       {
         "at": "2026-12-17T05:39:30.314Z",
         "headline": "A computer-assisted argument for ten goods",
