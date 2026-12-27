@@ -80,6 +80,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-27T22:31:34.465Z",
+        "headline": "When exact collapse is impossible",
+        "text": "In a bias-free two-layer ReLU network, examples in each class cannot all converge to identical hidden features with some feature nonzero for almost every input array under the stated training conditions. The proof assumes fixed steps, positive first-layer decay, bounded weights and vanishing updates. It covers momentum SGD and SGDW with at least two examples per class and the specified AdamW settings with at least three. Features can still become very close.",
+        "file": "dense/01-generic-obstruction.md"
+      },
+      {
         "at": "2026-12-27T21:15:41.964Z",
         "headline": "Metric comparison and local AdamW proof audited",
         "text": "At a fixed training step, total scatter and conventional NC1 often ranked AdamW and momentum SGD differently. That ordering was uncommon at matched loss. A separate class-gated ReLU model gives local feature collapse with a nonzero classifier row sum.",
