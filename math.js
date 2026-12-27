@@ -1,5 +1,50 @@
 const MATH = [
   {
+    "slug": "quantum-penrose",
+    "title": "Quantum Penrose inequality",
+    "folder": "quantum-penrose",
+    "field": "Quantum gravity",
+    "formula": "m² ≥ ℏSgen / 4πG",
+    "question": "Does the generalized entropy on the future light sheet of an appropriate quantum trapped surface bound the mass measured at infinity?",
+    "history": "Bousso, Shahbazi-Moghaddam and Tomašević proposed the quantum inequality in 2019. Their collapse example predicts a logarithmic gap in the Unruh state.",
+    "goal": "Reproduce the collapse estimate and test how inter-field correlations change the entropy at fixed mass in a controlled model.",
+    "impact": "The model isolates an entropy change at fixed mean geometry and makes explicit which assumptions would be needed to carry the comparison over to continuum fields.",
+    "sources": {
+      "LaTeX": "note.tex",
+      "Replay instructions": "README.md",
+      "Technical checks": "methods.md"
+    },
+    "discovered": true,
+    "mainPaper": "note.pdf",
+    "pdf": "papers/quantum-penrose.pdf",
+    "updates": [
+      {
+        "at": "2026-12-27T21:00:45.511Z",
+        "headline": "Fixed-mass packet model reproduced",
+        "text": "In a finite geometric-optics model, correlating two infalling fields at fixed mean energy increases the gap in the proposed mass bound by their mutual information. The four-dimensional conjecture remains open.",
+        "file": "README.md",
+        "result": {
+          "status": "partial",
+          "title": "A fixed-mass test of the quantum Penrose inequality",
+          "summary": "In a finite geometric-optics model, correlating two infalling fields at fixed mean energy increases the gap in the proposed mass bound by their mutual information. The four-dimensional conjecture remains open.",
+          "verification": "Both replay scripts passed. At mean occupation 1 and correlation parameter 0.2 the independently checked increase is 0.02023756 nats per pair. The extension to continuum fields is conditional.",
+          "paper": "A fixed-mass test of the quantum Penrose inequality",
+          "issued": "2026",
+          "at": "2026-12-27T21:00:45.511Z"
+        }
+      }
+    ],
+    "result": {
+      "status": "partial",
+      "title": "A fixed-mass test of the quantum Penrose inequality",
+      "summary": "In a finite geometric-optics model, correlating two infalling fields at fixed mean energy increases the gap in the proposed mass bound by their mutual information. The four-dimensional conjecture remains open.",
+      "verification": "Both replay scripts passed. At mean occupation 1 and correlation parameter 0.2 the independently checked increase is 0.02023756 nats per pair. The extension to continuum fields is conditional.",
+      "paper": "A fixed-mass test of the quantum Penrose inequality",
+      "issued": "2026",
+      "at": "2026-12-27T21:00:45.511Z"
+    }
+  },
+  {
     "slug": "erdos-617",
     "title": "Erdős problem 617",
     "folder": "Erdos 617",
