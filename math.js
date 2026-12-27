@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-27T22:12:00.000Z",
+        "headline": "A necessary condition for a negative minimum",
+        "text": "For any number of qutrit copies, a globally minimizing test with a negative value must have a strict gap between the second and third singular values of its transformed matrix. The note classifies ties at a zero minimum at α = −1/2. The strict-gap case remains open.",
+        "file": "endpoint/singular-gap.md"
+      },
+      {
         "at": "2026-12-27T21:17:53.974Z",
         "headline": "Four-copy interval extended by exact certificates",
         "text": "An exact certificate gives four-copy undistillability for qutrit Werner states at α ≥ −0.4979122768. At α = −1/2, a separate proof covers support planes containing a product over disjoint pairs and single sites for any number of copies. The unrestricted four-copy endpoint remains open in this work.",
