@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-27T23:30:30.972Z",
+        "headline": "A single factored vector rules out a negative test",
+        "text": "At \u03b1 = \u22121/2, a four-copy counterexample would need every nonzero vector in both its range and co-range to be entangled across every one-versus-three split. Even one vector that factors across one such split rules it out. The remaining case is open.",
+        "file": "endpoint/one-site.md"
+      },
+      {
         "at": "2026-12-27T23:24:20.599Z",
         "headline": "The spectral condition holds for every pair of three-site planes",
         "text": "An integer certificate removes the spectral assumption from the previous result. At \u03b1 = \u22121/2, a four-copy test cannot be negative if it splits into two rank-one terms and one term has zero partial trace at any one site. The other term is unrestricted. The general four-copy case remains open.",
