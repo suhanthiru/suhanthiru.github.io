@@ -14,6 +14,7 @@ function el(tag, attrs, ...children) {
   return {
     append(...items) { content.push(...items); },
     toString() {
+      if (tag === "img" || tag === "source") return "<" + tag + props + ">";
       const html = content.filter(item => item != null && item !== false)
         .map(item => typeof item === "object" ? String(item) : escape(item)).join("");
       return "<" + tag + props + ">" + html + "</" + tag + ">";
@@ -149,16 +150,25 @@ function renderProblem(p) {
       el("div", {}, u.headline && el("h3", { text: u.headline }),
         u.publication ? el("p", {}, el("a", { href: u.publication, text: u.text })) : el("p", { text: u.text }))));
   }
+  const animation = "/images/math-animations/" + p.slug;
+  const illustration = p.animationAlt && el("picture", { class: "math-illustration" },
+    el("source", { media: "(prefers-reduced-motion: reduce)", srcset: animation + ".png" }),
+    el("img", { src: animation + ".gif", alt: p.animationAlt, width: 360, height: 240 }));
   return el("article", {}, el("a", { class: "back", href: "/math/", text: "← Math" }),
-    el("h1", { text: p.result.title }),
-    el("div",{class:"meta"},"By "+profile.name+" · ",el("a",{href:"/research/#"+p.slug,text:labels[p.result.status]})),
+    el("div", { class: "math-project-heading" },
+      el("div", {}, el("h1", { text: p.result.title }),
+        el("div", { class: "meta" }, "By "+profile.name+" · ",
+          el("a", { href:"/research/#"+p.slug, text:labels[p.result.status] }))),
+      illustration),
     el("p",{class:"result-lead",text:p.result.summary}),
     p.result.paper && el("p",{class:"meta"}, "Research draft · ",el("cite",{text:p.result.paper})),
     p.result.verification && el("p",{class:"verification meta",text:p.result.verification}),
     p.awaitingFiles ? null : links,
     el("div", { class: "problem-summary" }, el("p", { class: "question", text: p.question }), el("p", { text: p.history })),
-    el("section", { class: "solution" }, el("h2", { text: "What would a solution mean?" }),
-      el("div", {}, el("p", { text: p.goal }), el("p", { text: p.impact }))), log);
+    el("section", { class: "solution" }, el("h2", { text: "What would it change in science?" }),
+      el("p", { text: p.impact })),
+    p.eli5 && el("section", { class: "math-eli5" }, el("h2", { text: "Explain it like I’m five" }),
+      el("p", { text: p.eli5 })), log);
 }
 const homepage = fs.readFileSync("index.html", "utf8");
 const header = homepage.match(/<header>[\s\S]*?<\/header>/)[0]

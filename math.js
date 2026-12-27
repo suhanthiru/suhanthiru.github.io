@@ -1,14 +1,14 @@
 const MATH = [
   {
     "slug": "npt-bound-entanglement",
-    "title": "Qutrit Werner states and NPT bound entanglement",
+    "title": "Can Four Copies Unlock Qutrit Entanglement?",
     "folder": "npt-bound-entanglement",
     "field": "Quantum information",
     "formula": "α ≥ −0.4979122768",
-    "question": "Are four copies of the qutrit Werner state at α = −1/2 undistillable?",
+    "question": "At α = −1/2, can four copies of a qutrit Werner state yield usable entanglement, or is every allowed distillation test nonnegative?",
     "history": "Exact certificates settle the qutrit threshold for one, two and three copies. Tomar’s published four-copy certificate reaches α = −0.4979. Faisal’s independent existence result concerns a different question from this specific endpoint.",
     "goal": "Extend the certified four-copy interval and identify classes of support planes that cannot witness distillation at the endpoint.",
-    "impact": "The interval uses a signed combination of two aligned certificates. The separate endpoint argument tensorizes across copies, so it also applies to support planes with many internally entangled pairs.",
+    "impact": "Resolving this endpoint would pin down how much having several copies helps convert a noisy quantum resource into usable entanglement. A proof covering every copy count would explain why this particular state remains locked even with arbitrarily many copies.",
     "sources": {
       "Manuscript": "draft.md",
       "Replay instructions": "README.md",
@@ -37,24 +37,26 @@ const MATH = [
     ],
     "result": {
       "status": "partial",
-      "title": "A four-copy bound for qutrit Werner states",
-      "summary": "An exact certificate gives four-copy undistillability for qutrit Werner states at α ≥ −0.4979122768. At α = −1/2, a separate proof covers support planes containing a product over disjoint pairs and single sites for any number of copies. The unrestricted four-copy endpoint remains open in this work.",
+      "title": "Can Four Copies Unlock Qutrit Entanglement?",
+      "summary": "An exact certificate extends the four-copy undistillability interval for qutrit Werner states to α ≥ −0.4979122768. A separate argument covers restricted witness families at the still-open four-copy endpoint.",
       "verification": "Replayed both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
       "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
       "issued": "2026",
       "at": "2026-12-27T21:17:53.974Z"
-    }
+    },
+    "eli5": "Imagine four pairs of locked boxes. The boxes are connected in a special way. Can you use all four pairs together to turn that hidden connection into one clean, usable connection?",
+    "animationAlt": "Four paired paper tiles stack and lower together without opening."
   },
   {
     "slug": "neural-collapse",
-    "title": "Neural collapse after interpolation",
+    "title": "When Do Neural Features Collapse?",
     "folder": "neural-collapse",
     "field": "Machine learning",
     "formula": "NC1",
-    "question": "When do training dynamics collapse within-class features and align the classifier with a centered simplex?",
+    "question": "When do optimizers such as AdamW and momentum SGD drive features from the same class together and arrange different classes symmetrically?",
     "history": "Neural collapse describes several geometric properties observed late in training. The experiment compares total within-class scatter with conventional NC1, which only uses the span of the class means.",
     "goal": "Compare optimizer effects at matched updates and losses, then analyze a reduced model in which feature collapse and classifier centering can be separated.",
-    "impact": "The empirical comparison shows why metric and checkpoint choices matter. The proof identifies a local class-gated regime where the features collapse while the raw classifier retains a nonzero row sum.",
+    "impact": "A general explanation would help researchers tell whether a training method genuinely removes unwanted variation or just changes how a metric sees that variation. It would also clarify when classifier weights inherit the geometry learned by the features.",
     "sources": {
       "Report": "report.md",
       "Proof": "proof.md",
@@ -83,24 +85,26 @@ const MATH = [
     ],
     "result": {
       "status": "partial",
-      "title": "Which features collapse after the last training error?",
-      "summary": "At a fixed training step, total scatter and conventional NC1 often ranked AdamW and momentum SGD differently. That ordering was uncommon at matched loss. A separate class-gated ReLU model gives local feature collapse with a nonzero classifier row sum.",
+      "title": "When Do Neural Features Collapse?",
+      "summary": "Neural networks can compress each class into a tight cluster late in training. This project compares what two scatter measures detect and proves local feature collapse in a class-gated ReLU model.",
       "verification": "The release archive passed 87 file checks, nine tests, and an independent audit of 1,640 saved runs. The local proof assumes the class gates and does not establish full neural collapse from generic initialization.",
       "paper": "Which features collapse after the last training error?",
       "issued": "2026",
       "at": "2026-12-27T21:15:41.964Z"
-    }
+    },
+    "eli5": "Picture a model sorting pictures of cats, dogs, and birds into piles. After it learns the labels, does it keep squeezing each pile into one spot? Could two rulers disagree on how tightly the piles are packed?",
+    "animationAlt": "Three clouds of paper dots gather around the corners of a triangle."
   },
   {
     "slug": "quantum-penrose",
-    "title": "Quantum Penrose inequality",
+    "title": "The Quantum Penrose Inequality",
     "folder": "quantum-penrose",
     "field": "Quantum gravity",
     "formula": "m² ≥ ℏSgen / 4πG",
-    "question": "Does the generalized entropy on the future light sheet of an appropriate quantum trapped surface bound the mass measured at infinity?",
+    "question": "At spatial infinity, is the total mass bounded below by the generalized entropy on the future light sheet of an appropriate quantum trapped surface?",
     "history": "Bousso, Shahbazi-Moghaddam and Tomašević proposed the quantum inequality in 2019. Their collapse example predicts a logarithmic gap in the Unruh state.",
     "goal": "Reproduce the collapse estimate and test how inter-field correlations change the entropy at fixed mass in a controlled model.",
-    "impact": "The model isolates an entropy change at fixed mean geometry and makes explicit which assumptions would be needed to carry the comparison over to continuum fields.",
+    "impact": "A proof would connect a quantity measured far from a black hole to quantum information near it. A counterexample satisfying the conjecture’s assumptions would show where the classical mass–area relation needs a different quantum extension.",
     "sources": {
       "LaTeX": "note.tex",
       "Replay instructions": "README.md",
@@ -128,19 +132,21 @@ const MATH = [
     ],
     "result": {
       "status": "partial",
-      "title": "A fixed-mass test of the quantum Penrose inequality",
-      "summary": "In a finite geometric-optics model, correlating two infalling fields at fixed mean energy increases the gap in the proposed mass bound by their mutual information. The four-dimensional conjecture remains open.",
+      "title": "The Quantum Penrose Inequality",
+      "summary": "Does a black hole’s generalized entropy force a minimum total mass? A finite model tracks what changes when infalling fields become correlated. The full four-dimensional inequality remains open.",
       "verification": "Both replay scripts passed. At mean occupation 1 and correlation parameter 0.2 the independently checked increase is 0.02023756 nats per pair. The extension to continuum fields is conditional.",
       "paper": "A fixed-mass test of the quantum Penrose inequality",
       "issued": "2026",
       "at": "2026-12-27T21:00:45.511Z"
-    }
+    },
+    "eli5": "Imagine trying to weigh a black hole from far away. The question is whether knowing how much information hides near its edge tells you the lightest it could possibly be.",
+    "animationAlt": "Paper rings descend into a black-hole funnel as a small packet falls inward."
   },
   {
     "slug": "erdos-617",
-    "title": "Erdős problem 617",
+    "title": "Erdős Problem 617: A Missing Edge Color",
     "folder": "Erdos 617",
-    "question": "Color every edge of a complete graph on r² + 1 vertices using r colors. Must some set of r + 1 vertices miss a color, for every r ≥ 3?",
+    "question": "If every edge among r² + 1 vertices has one of r colors, must some group of r + 1 vertices miss at least one color?",
     "history": "Erdős and Gyárfás framed this as a question about balanced colorings. Earlier work handled small numbers of colors and sufficiently large ones. The two approaches leave a gap in the middle.",
     "sources": {
       "Proof notes": "finite-proof.md",
@@ -317,21 +323,23 @@ const MATH = [
     "field": "Combinatorics",
     "formula": "r² + 1",
     "goal": "A proof has to force a group of r + 1 vertices missing at least one color for every integer r ≥ 3. With three colors, for instance, the task is to find four vertices among ten whose six connecting edges use at most two colors.",
-    "impact": "A single coloring at any one value of r could refute the claim. Every group of r + 1 vertices in that coloring would have to display the entire palette. This is why the gap between the finite and large-r arguments matters.",
+    "impact": "A complete proof would reveal what forces a large network’s palette to shrink inside a smaller group. A counterexample would identify a design that keeps every color present locally despite the network’s size.",
     "result": {
       "status": "partial",
-      "title": "Erdős problem 617 on balanced colorings",
-      "summary": "This project reports results through 28 colors, at 30 and from 500 onward. A separate preprint by Howe, Huffman, Kohlmeyer and Kruer reports a proof for every color count from three onward.",
+      "title": "Erdős Problem 617: A Missing Edge Color",
+      "summary": "This project covers up to 28 colors, 30 colors, and 500 or more colors. A separate preprint reports a proof for every color count from three onward.",
       "verification": "Hexagon preprint 2612.03219v1 and the accompanying Lean statement cover the full range. This project has not independently rebuilt that formal proof.",
       "at": "2026-12-18T11:38:09.728Z",
       "issued": "2026"
-    }
+    },
+    "eli5": "Draw a line between every pair of dots and color each line. If you look at just the right little group, must one of the colors disappear?",
+    "animationAlt": "A paper network emphasizes a small group whose edges use fewer line patterns."
   },
   {
     "slug": "entropy",
-    "title": "Holographic entropy inequalities",
+    "title": "Which Holographic Entropy Bounds Admit Contraction Proofs?",
     "folder": "Fundamental Holographic Entropy Inequality",
-    "question": "Can every fundamental entropy inequality in the static graph model be proved by an integer map that never increases distance, without first scaling the inequality?",
+    "question": "Can each fundamental inequality in the static holographic graph model be proved with an integer map that never increases distance, without scaling its coefficients first?",
     "history": "Grimaldi, Headrick, Hubeny and Shteyner posed the question for inequalities in their smallest integer form. Scaling preserves the inequality but changes the maps available to prove it.",
     "sources": {
       "LaTeX": "paper/main.tex",
@@ -408,12 +416,12 @@ const MATH = [
     "field": "Quantum information",
     "formula": "T₈",
     "goal": "A counterexample needs two independent ingredients. The inequality has to describe a genuine boundary face of the entropy cone, and every allowed integer map at the original scale has to fail. Establishing only one would leave the question open.",
-    "impact": "The distinction matters for automated proofs. A search confined to the smallest integer coefficients could miss a valid inequality even when the same search succeeds after doubling them.",
+    "impact": "Knowing when contraction proofs fail would change how researchers design automated searches for entropy bounds. It would tell them when to try a different representation or scale before concluding that a valid bound is out of reach.",
     "pdf": "papers/entropy.pdf",
     "result": {
       "status": "proposed",
-      "title": "Holographic entropy inequalities and a proposed counterexample to unscaled integer contraction",
-      "summary": "The draft presents an eight-party holographic entropy inequality with no integer contraction at its original scale. Doubling the coefficients permits a map on realizable inputs.",
+      "title": "Which Holographic Entropy Bounds Admit Contraction Proofs?",
+      "summary": "The draft gives evidence that an eight-party holographic entropy inequality lacks an integer contraction at its original scale. Doubling the coefficients permits a map on realizable inputs.",
       "verification": "The project combines Lean checks for the facet with separate computational certificates for the contraction tests.",
       "paper": "A holographic facet without an unscaled integer contraction",
       "at": "2026-12-16T14:09:42.064Z",
@@ -431,13 +439,15 @@ const MATH = [
         "title": "A holographic facet without an unscaled integer contraction",
         "publishedAt": "2026-12-19T15:23:11.212Z"
       }
-    ]
+    ],
+    "eli5": "Imagine moving a set of pins on two boards. You want no pair of pins to end up farther apart. The question is whether changing the size of the grid can make a move possible.",
+    "animationAlt": "A layered network folds toward a smaller arrangement of paper pins."
   },
   {
     "slug": "removable",
-    "title": "Removable edges in cubic graphs",
+    "title": "Can a Cubic Graph Lose an Edge and Keep Its 4-Flow?",
     "folder": "Hoffmann–Ostenhof’s",
-    "question": "If a cubic graph has a nowhere-zero 4-flow, can we delete one edge and still find such a flow? The remaining edges may carry different values.",
+    "question": "If a cubic graph admits a nowhere-zero 4-flow, must some edge be deletable while the remaining graph still admits such a flow?",
     "history": "Hoffmann-Ostenhof’s question asks for just one removable edge. Looking at short circuits turns it into a local counting problem about three-edge-colorings.",
     "sources": {
       "LaTeX": "paper/removable.tex",
@@ -516,12 +526,12 @@ const MATH = [
     "field": "Graph theory",
     "formula": "G − e",
     "goal": "At every vertex, the flow coming in must match the flow going out, and every remaining edge has to carry a nonzero value. The task is to prove that at least one edge can always be removed while preserving the possibility of such a flow.",
-    "impact": "A graph that loses this property after every single deletion would disprove the conjecture. The short-circuit results narrow the search by excluding graphs with a sufficiently short cycle.",
+    "impact": "A proof would identify redundancy in a constrained network flow and could give graph theorists a way to reduce difficult instances to smaller ones. A counterexample would show how the flow can depend on every edge at once.",
     "pdf": "papers/removable.pdf",
     "result": {
       "status": "partial",
-      "title": "Removable edges in cubic graphs",
-      "summary": "The draft guarantees removable edges on circuits through length 13 and gives a separate sufficient test for certain cubic Cayley graphs. The general question remains open.",
+      "title": "Can a Cubic Graph Lose an Edge and Keep Its 4-Flow?",
+      "summary": "The draft guarantees a removable edge on cycles of length up to 13 and gives a test for certain cubic Cayley graphs. The general conjecture remains open.",
       "verification": "The new test assumes a particular quotient and a coprimality condition. The earlier Lean checks concern finite inequalities for short circuits.",
       "paper": "Removable edges on short circuits in cubic graphs",
       "at": "2026-12-17T05:09:20.067Z",
@@ -534,13 +544,15 @@ const MATH = [
       {
         "file": "lean/ReflectionTable.lean"
       }
-    ]
+    ],
+    "eli5": "Imagine a network of pipes where every junction has three pipes. Water must keep moving through every open pipe. Is there always one pipe you can remove and still find a way to make that work?",
+    "animationAlt": "A paper cube network highlights one removable edge and a route around it."
   },
   {
     "slug": "efx",
-    "title": "Fair division among four agents",
+    "title": "Can Four People Split Indivisible Goods Fairly?",
     "folder": "EFX",
-    "question": "Can four people divide indivisible goods so that nobody envies another person’s bundle after any one good is removed from it? Every good must be assigned, even when someone values it at zero.",
+    "question": "Can four people with additive preferences always allocate every indivisible good so that removing any one good from another person’s bundle eliminates envy?",
     "history": "The usual envy-free-up-to-one-good guarantee lets us choose which item to remove. EFX₀ requires every choice to work. The project starts with repeated goods and asks when an allocation survives adding more copies.",
     "sources": {
       "LaTeX": "four_agents.tex",
@@ -687,7 +699,7 @@ const MATH = [
     "field": "Fair division",
     "formula": "EFX₀",
     "goal": "A solution must assign every item. For each ordered pair of people, the first must value their own share at least as much as the second person’s share after any single item is removed. Everyone makes that comparison using their own values.",
-    "impact": "A counterexample would need four valuation lists for which every allocation fails at least one comparison. An example where one particular method gets stuck would still allow a different division.",
+    "impact": "A proof would establish a strong fairness guarantee for four people with different preferences, even when objects cannot be split. A counterexample would tell researchers exactly where that guarantee can no longer be promised.",
     "pdf": "papers/efx.pdf",
     "resources": [
       {
@@ -814,19 +826,21 @@ const MATH = [
     ],
     "result": {
       "status": "partial",
-      "title": "Fair division among four additive agents",
-      "summary": "The draft gives a computer-assisted argument for up to ten arbitrary goods and a separate result for up to 20 goods of at most three types. Unrestricted existence remains open here.",
+      "title": "Can Four People Split Indivisible Goods Fairly?",
+      "summary": "The project reports complete allocations for four additive agents with up to ten arbitrary goods and separate results for up to 20 goods of at most three types. The unrestricted question is open.",
       "verification": "The project reports three successful replays. The Lean kernel checks implications conditional on the finite tests. The reduction from real valuations also needs a mathematical argument.",
       "paper": "Complete EFX for four additive agents with at most three types of goods",
       "at": "2026-12-17T05:39:30.314Z",
       "issued": "2026"
-    }
+    },
+    "eli5": "Four friends have to share toys without breaking them. Each friend likes different toys. Can you make four piles so that anyone who wants someone else’s pile would stop wanting it if you took away any one toy from that pile?",
+    "animationAlt": "Four folded paper trays hold tokens while one token moves between them."
   },
   {
     "slug": "ramsey",
-    "title": "Ramsey number R(5,5)",
+    "title": "Ramsey R(5,5): Five Friends or Five Strangers",
     "folder": "Ramsey Number R(5,5)",
-    "question": "How many people guarantee five mutual acquaintances or five mutual strangers? Equivalently, when must a red–blue complete graph contain a single-color clique of size five?",
+    "question": "What is the smallest group size that guarantees five mutual acquaintances or five mutual strangers?",
     "history": "A coloring on 42 vertices avoids both outcomes. Angeltveit and McKay give an upper bound of 46. The next test is whether a coloring on 43 vertices can also avoid them.",
     "sources": {
       "LaTeX": "note.tex",
@@ -980,7 +994,7 @@ const MATH = [
     "field": "Combinatorics",
     "formula": "R(5,5)",
     "goal": "To establish an exact value N, we need a coloring on N − 1 vertices with no monochromatic five-set and a proof that every coloring on N vertices contains one. The two sides of the argument meet at consecutive orders.",
-    "impact": "A clean coloring on 43 vertices would move the lower bound to 44 immediately. Proving that 43 is the answer requires covering all colorings on 43 vertices, including those with no cyclic symmetry.",
+    "impact": "Settling this value would give an exact benchmark for a basic question about how much disorder networks can sustain. A new argument could also improve how researchers combine structural bounds with certified searches.",
     "pdf": "papers/ramsey.pdf",
     "resources": [
       {
@@ -1054,19 +1068,21 @@ const MATH = [
     ],
     "result": {
       "status": "active",
-      "title": "Ramsey number R(5,5)",
-      "summary": "The draft gives restrictions for both possible endpoint degree pairs of an edge in exactly three triangles of its color on 45 vertices.",
+      "title": "Ramsey R(5,5): Five Friends or Five Strangers",
+      "summary": "The exact threshold remains unresolved here. The project narrows the possible structure of some candidate colorings on 45 vertices.",
       "verification": "The tests assume there is no monochromatic five-clique. Surviving neighborhood types do not establish a full coloring.",
       "paper": "Cyclic lengths, vertex replacement and minimum codegrees for R(5,5)",
       "at": "2026-12-17T05:35:31.354Z",
       "issued": "2026"
-    }
+    },
+    "eli5": "At a party, every pair of people either knows each other or doesn’t. How many people do you need before you can guarantee five who all know each other, or five who are all strangers to one another?",
+    "animationAlt": "Five pins lift out of a paper social network and reveal their matching connections."
   },
   {
     "slug": "packing",
-    "title": "Packing a fourth edge color",
+    "title": "Packing a Fourth Edge Color in Subcubic Graphs",
     "folder": "Gastineau–Togni’s",
-    "question": "In a graph with at most three edges at each vertex, can a fourth color rescue a three-edge-coloring while keeping its edges far apart?",
+    "question": "In a connected simple graph with at most three edges at each vertex, when can a fourth color make a proper edge coloring while keeping its edges far apart?",
     "history": "Gastineau and Togni asked for a fourth class whose edges are at distance at least four in the line graph. The project also asks for the smallest possible number of fourth-color edges.",
     "sources": {
       "LaTeX": "paper/main.tex",
@@ -1148,12 +1164,12 @@ const MATH = [
     "field": "Graph theory",
     "formula": "d ≥ 4",
     "goal": "A solution has to produce a proper coloring in which any two fourth-color edges are at least four steps apart in the line graph. Each step moves between edges sharing a vertex. Distances are measured before any edges change color.",
-    "impact": "The stronger target is to use exactly as many special edges as a minimum deletion set. For an exception, one has to show that every possible choice of fourth-color edges fails, even if more are allowed.",
+    "impact": "A proof would connect the minimum number of edges obstructing a three-coloring to how far apart those obstructions can be placed. This could lead to sharper ways to measure how far a network is from being three-edge-colorable.",
     "pdf": "papers/packing.pdf",
     "result": {
       "status": "proposed",
-      "title": "A proposed proof of the Gastineau–Togni packing conjecture",
-      "summary": "The draft shows how to space fourth-color edges at least four steps apart while using the fewest possible. The Petersen and Tietze graphs are the two exceptions in the connected simple subcubic case.",
+      "title": "Packing a Fourth Edge Color in Subcubic Graphs",
+      "summary": "The manuscript proposes a way to keep fourth-color edges at least four steps apart while using as few as possible. It identifies the Petersen and Tietze graphs as exceptions in the stated setting.",
       "verification": "The Lean development covers the main theorem and the two exceptions. The computational census is separate.",
       "paper": "A minimum fourth color class in packing edge-colorings of subcubic graphs",
       "at": "2026-12-16T00:04:23.778Z",
@@ -1174,13 +1190,15 @@ const MATH = [
         "title": "A minimum fourth color class in packing edge-colorings of subcubic graphs",
         "publishedAt": "2026-12-19T15:08:17.931Z"
       }
-    ]
+    ],
+    "eli5": "Imagine coloring the roads on a map where at most three roads meet at each corner. If you need one special color as a spare, can you keep roads using it well away from each other?",
+    "animationAlt": "A paper graph highlights two well-separated special edges in turn."
   },
   {
     "slug": "turan",
-    "title": "Turán’s tetrahedron conjecture",
+    "title": "Turán’s Tetrahedron Problem: Packing Triples",
     "folder": "Turán’s Tetrahedron Conjecture",
-    "question": "How many triples can we choose from a large set without taking all four triples on any four points?",
+    "question": "What fraction of all triples can a large set contain if no four points carry all four of their possible triples?",
     "history": "Turán’s construction keeps a limiting fraction of 5/9. The conjecture says no construction can do better. The project compares small weighted constructions with bounds that apply to all triple systems.",
     "sources": {
       "LaTeX": "note.tex",
@@ -1361,7 +1379,7 @@ const MATH = [
     "field": "Extremal combinatorics",
     "formula": "π(K₄³) = 5/9?",
     "goal": "A proof would show that for any fixed margin above 5/9, every sufficiently large collection of triples denser than that threshold contains all four faces of a tetrahedron. Small finite examples can exceed the limiting density.",
-    "impact": "To disprove the conjecture, a construction would have to stay above 5/9 by a fixed amount as the number of points grows. An exact result for a bounded family of templates still leaves room for a different construction.",
+    "impact": "A solution would settle a basic difference between ordinary graphs and networks whose links join three objects at once. It would give a benchmark for which local patterns force global density limits in those networks.",
     "pdf": "papers/turan.pdf",
     "resources": [
       {
@@ -1401,19 +1419,21 @@ const MATH = [
     ],
     "result": {
       "status": "partial",
-      "title": "Turán’s tetrahedron conjecture",
-      "summary": "The draft reaches five ninths under two forbidden triple types and the stated class mass restrictions. It reports a general upper bound of 0.557196563282232.",
+      "title": "Turán’s Tetrahedron Problem: Packing Triples",
+      "summary": "The draft attains the conjectured density 5/9 under stated structural restrictions and reports a general upper bound of 0.557196563282232.",
       "verification": "The new ordering argument removes auxiliary conditions on links and internal edges. The unrestricted upper bound relies on a separate certificate.",
       "paper": "Six-root curvature tests for the Turán density of the tetrahedron",
       "at": "2026-12-17T05:29:45.009Z",
       "issued": "2026"
-    }
+    },
+    "eli5": "Take four dots and imagine that every triangle among them is a paper face. How many triangles can you add to a big collection of dots while making sure no four dots ever form a completely closed paper pyramid?",
+    "animationAlt": "One face lifts from a rotating paper tetrahedron, leaving a missing triangle."
   },
   {
     "slug": "quantum",
-    "title": "Qubit–qutrit quantum correlations",
+    "title": "Complementary Measurements of a Qubit and a Qutrit",
     "folder": "Qubit–Qutrit Quantum Correlations",
-    "question": "Measure a two-level and a three-level quantum system in two complementary ways. Can the sum of the two measured correlations exceed the total quantum mutual information?",
+    "question": "Can the sum of the classical correlations from two complementary measurements exceed the total quantum mutual information of a qubit and a qutrit?",
     "history": "The complementary correlations conjecture compares what different measurements reveal about the same state. In dimensions two and three, the draft reduces the choice of bases to standard and Fourier measurements.",
     "sources": {
       "LaTeX": "manuscript/main.tex",
@@ -1581,7 +1601,7 @@ const MATH = [
     "field": "Quantum information",
     "formula": "ℂ² ⊗ ℂ³",
     "goal": "The target is a nonnegative gap. Start with all the information the systems share and subtract what the two complementary measurement settings reveal. A proof would show that adding the two readouts never exceeds the original total.",
-    "impact": "A single physical state with a rigorously negative gap would disprove the inequality. Near zero, the calculation has to distinguish a genuine violation from numerical noise or an exact equality case.",
+    "impact": "A general bound would clarify how much of the same underlying quantum correlation can appear in two incompatible readouts. A counterexample would show where those readouts can count more correlation than this proposed budget allows.",
     "pdf": "papers/quantum.pdf",
     "resources": [
       {
@@ -1630,19 +1650,21 @@ const MATH = [
     ],
     "result": {
       "status": "partial",
-      "title": "Complementary quantum correlations for a qubit and a qutrit",
-      "summary": "The draft establishes a local bound near product states when both qubit readouts are biased. The sign of the gap for general mixed states remains open here.",
+      "title": "Complementary Measurements of a Qubit and a Qutrit",
+      "summary": "The draft establishes a local bound near product states when both qubit readouts are biased. The bound for general mixed states remains open.",
       "verification": "The argument treats perturbations with fixed marginals and uses an integer matrix certificate for a covariance estimate.",
       "paper": "Complementary quantum correlations for a qubit and a qutrit",
       "at": "2026-12-17T05:28:50.042Z",
       "issued": "2026"
-    }
+    },
+    "eli5": "One quantum object has two possible answers, and another has three. If you ask them two different kinds of questions, can the two scores together look bigger than everything they share?",
+    "animationAlt": "Two paper measurement frames with two and three markers turn between reading directions."
   },
   {
     "slug": "matrix",
-    "title": "3 × 3 matrix multiplication in 22 products",
+    "title": "Can Two 3 × 3 Matrices Be Multiplied in 22 Products?",
     "folder": "3×3 Matrix Multiplication with 22 Products",
-    "question": "Can we multiply two 3 × 3 matrices with just 22 scalar multiplications if additions and fixed linear combinations are free?",
+    "question": "Can two 3 × 3 matrices be multiplied using just 22 scalar multiplications when additions and fixed linear combinations are free?",
     "history": "The usual formula uses 27 products. Laderman brought that down to 23. This search asks how far a shorter formula would have to depart from his construction.",
     "sources": {
       "LaTeX": "note.tex",
@@ -1829,23 +1851,25 @@ const MATH = [
     "field": "Algebra",
     "formula": "3 × 3 → 22?",
     "goal": "A positive answer would be a list of 22 products of linear combinations of entries, together with instructions for reconstructing all nine outputs. The same list has to work for every pair of matrices over the chosen field.",
-    "impact": "To prove 23 is necessary, an argument would have to cover every possible choice of coefficients. A search near Laderman’s formula can rule out entire families while leaving unrelated formulas untouched.",
+    "impact": "A shorter formula would be a new building block for fast matrix multiplication. A lower bound would explain why a small, thoroughly studied operation resists one more reduction in its multiplication count.",
     "pdf": "papers/matrix.pdf",
     "result": {
       "status": "active",
-      "title": "Can 22 products multiply two 3 × 3 matrices?",
-      "summary": "The draft gives a necessary restriction on rectangular blocks over any field. A 22-product formula could still satisfy that restriction.",
+      "title": "Can Two 3 × 3 Matrices Be Multiplied in 22 Products?",
+      "summary": "The draft gives a necessary condition for a class of rectangular blocks. It leaves open whether a formula using 22 products exists.",
       "verification": "The block bound applies to each of the three factors separately. It does not prove that a 22-product formula is impossible.",
       "paper": "Testing length 22 for 3 × 3 matrix multiplication",
       "at": "2026-12-17T05:27:40.038Z",
       "issued": "2026"
-    }
+    },
+    "eli5": "Imagine two tic-tac-toe boards filled with numbers. There’s a recipe that blends the numbers to fill a third board. Can a clever recipe get the same answer with only 22 multiplication steps?",
+    "animationAlt": "Two cut-paper 3 × 3 grids feed into a third as individual tiles lift."
   },
   {
     "slug": "tsp",
-    "title": "The 4/3 conjecture for traveling salespeople",
+    "title": "The Four-Thirds Bound for Metric Traveling Salespeople",
     "folder": "(43) Traveling-Salesperson LP Gap",
-    "question": "How much cheaper can a fractional tour be than a real one? The conjecture says that a shortest tour through a metric space costs at most 4/3 of the subtour linear program’s optimum.",
+    "question": "Is the cheapest full tour always at most four thirds as expensive as the subtour linear program’s fractional solution?",
     "history": "Known examples approach 4/3. Earlier computations compared tours on small numbers of cities. This project instead counts how many extra edges carry positive weight.",
     "sources": {
       "LaTeX": "manuscript",
@@ -1929,12 +1953,12 @@ const MATH = [
     "field": "Optimization",
     "formula": "4L / 3",
     "goal": "A proof would turn the fractional cost into a guarantee for every metric instance, regardless of the number of cities. If the relaxation costs $300, there must be a tour costing at most $400. The challenge is to explain why that last $100 always buys enough connectivity.",
-    "impact": "One metric with a tour minimum above the threshold would settle the question the other way. A costly route produced by a particular algorithm would leave open the possibility of a cheaper tour.",
+    "impact": "A solution would quantify exactly how optimistic a standard relaxation for route planning can be. That would improve our understanding of approximation guarantees and help explain what information is missing from the relaxed model.",
     "pdf": "papers/tsp.pdf",
     "result": {
       "status": "partial",
-      "title": "The 4/3 conjecture for metric traveling salespeople",
-      "summary": "The draft gives the four-thirds tour bound with up to nine extra support edges, or 18 for half-integral points. A separate path comparison applies to half-integral points with up to 13 extra edges.",
+      "title": "The Four-Thirds Bound for Metric Traveling Salespeople",
+      "summary": "The draft proves the tour bound for support excess up to nine, or eighteen for half-integral solutions. The general fractional case remains open.",
       "verification": "The path argument uses Wang’s marked construction and a connectivity condition after deletion. The larger closed-tour limit alone does not establish that condition.",
       "paper": "The four-thirds bound by support excess",
       "at": "2026-12-17T00:47:42.558Z",
@@ -1948,13 +1972,15 @@ const MATH = [
         "file": "output/pdf/half.pdf",
         "pdf": "papers/tsp-eda3a86262cc.pdf"
       }
-    ]
+    ],
+    "eli5": "A salesperson needs to visit every town and come back home. A shortcut calculator cheats a little by using fractions of roads. Is a real trip always at most a third longer than the calculator’s answer?",
+    "animationAlt": "Paper town markers are connected first by faint fractional routes and then by a closed tour."
   },
   {
     "slug": "kissing",
-    "title": "The kissing number in dimension five",
+    "title": "How Many Balls Can Touch One in Five Dimensions?",
     "folder": "Kissing Number in Dimension Five",
-    "question": "How many identical balls can touch one central ball of the same size in five dimensions without overlapping?",
+    "question": "How many identical balls in five dimensions can all touch a central ball of the same size without overlapping one another?",
     "history": "The project starts with four known arrangements of 40 balls and an upper bound of 43 reported by Tomar. The search for a 41st ball runs alongside an audit of the upper bound.",
     "sources": {
       "LaTeX": "note.tex",
@@ -2061,7 +2087,7 @@ const MATH = [
     "field": "Geometry",
     "formula": "40 ≤ K₅ ≤ 43",
     "goal": "Place the contact directions on a unit sphere in five dimensions. Two directions must meet at an angle of at least 60°. A solution needs a configuration of some size N and a proof that N + 1 directions cannot fit.",
-    "impact": "A 41-point example would immediately raise the lower bound. To establish that 40 is exact, the argument would have to rule out every 41-point arrangement, including ones with no resemblance to the four known examples.",
+    "impact": "An exact answer would give a benchmark for high-dimensional packing and spherical codes. It would show whether existing constructions are optimal in a dimension where current methods still leave room between construction and exclusion.",
     "pdf": "papers/kissing.pdf",
     "resources": [
       {
@@ -2086,19 +2112,21 @@ const MATH = [
     ],
     "result": {
       "status": "active",
-      "title": "The kissing number in dimension five",
-      "summary": "The search starts with four arrangements of 40 balls. It studies whether a larger arrangement exists and which upper-bound methods could exclude one.",
+      "title": "How Many Balls Can Touch One in Five Dimensions?",
+      "summary": "The project starts from four arrangements of 40 balls and investigates whether a larger arrangement exists and which upper-bound methods could rule it out.",
       "verification": "Lean checks the seed arrangements and selected edge inequalities.",
       "paper": "Kissing in five dimensions",
       "at": "2026-12-16T14:25:01.406Z",
       "issued": "2026"
-    }
+    },
+    "eli5": "Put marbles around one marble so that every outside marble touches it. Now imagine space having five directions to move in instead of three. How many marbles fit around the middle one?",
+    "animationAlt": "A three-dimensional illustration of paper spheres rotating around a central sphere."
   },
   {
     "slug": "gradient",
-    "title": "The worst case for gradient descent",
+    "title": "How Large Can the Final Gradient Still Be?",
     "folder": "Worst-case Gradient-Descent Curve",
-    "question": "After a fixed number of gradient steps, how large can the final gradient still be if the starting point is within a given distance of a minimizer?",
+    "question": "After a fixed number of gradient steps from a point within a specified distance of a minimizer, how large can the final gradient norm be?",
     "history": "Taylor, Hendrickx and Glineur proposed an exact curve for smooth strongly convex objectives. Proving it requires both an upper bound and examples that reach it.",
     "sources": {
       "LaTeX": "manuscript/note.tex",
@@ -2170,12 +2198,12 @@ const MATH = [
     "field": "Optimization",
     "formula": "‖∇f(xₙ)‖",
     "goal": "An exact worst-case formula gives a guarantee after a specified number of steps. Given the step size, smoothness, curvature and starting distance, it tells us how far the final gradient can still be from zero.",
-    "impact": "A sharp result needs an example reaching the proposed limit and a proof that no allowed function in any dimension can exceed it. Together they tell us whether a better uniform guarantee would require changing the assumptions or the algorithm.",
+    "impact": "A sharp bound would tell optimization researchers what slope they can guarantee after a fixed amount of work. An extremal example would identify what must change in the algorithm or its assumptions to obtain a better guarantee.",
     "pdf": "papers/gradient.pdf",
     "result": {
       "status": "proposed",
-      "title": "A proposed proof of Taylor–Hendrickx–Glineur’s Conjecture 3",
-      "summary": "The draft gives the largest possible final gradient norm after any number of fixed steps and constructs examples that attain it.",
+      "title": "How Large Can the Final Gradient Still Be?",
+      "summary": "The draft proposes a sharp bound on the final gradient norm for fixed-step gradient descent and gives examples that attain it.",
       "verification": "The Lean statement covers the final bound for real gradients in arbitrary dimension.",
       "paper": "The worst-case final gradient norm of fixed-step gradient descent",
       "at": "2026-12-15T17:59:08.033Z",
@@ -2203,13 +2231,15 @@ const MATH = [
         "title": "The worst-case final gradient norm of fixed-step gradient descent",
         "publishedAt": "2026-12-18T12:09:12.000Z"
       }
-    ]
+    ],
+    "eli5": "Imagine walking downhill by taking the same kind of step each time. After a set number of steps, how steep could the ground under your feet still be?",
+    "animationAlt": "A small paper ball walks down a stack of curved contour terraces."
   },
   {
     "slug": "snark",
-    "title": "Ulrigg’s genus-two snark",
+    "title": "Can Ulrigg’s Snark Fit on a Two-Handled Surface?",
     "folder": "Ulrigg’s Genus-Two Snark",
-    "question": "Can Ulrigg’s construction glue snarks into a polyhedral graph on a surface with two handles? A snark is a cubic graph that resists a proper three-edge-coloring, subject to standard connectivity conditions.",
+    "question": "Can Ulrigg’s construction join snarks into a polyhedral graph on a surface with two handles?",
     "history": "The sphere and torus admit the required colorings. Ulrigg found counterexamples on orientable surfaces with at least three handles and conjectured that his construction cannot work with two.",
     "sources": {
       "LaTeX": "manuscript/main.tex",
@@ -2289,12 +2319,12 @@ const MATH = [
     "field": "Topology",
     "formula": "g = 2",
     "goal": "A positive example needs more than a drawing on two handles. It must come from Ulrigg’s prescribed gluing of snarks, with faces meeting in the way a polyhedral embedding requires. Such an example would also obstruct the broader coloring claim.",
-    "impact": "A negative answer would have to exclude every choice of starting snarks and every allowed gluing site. It would settle this construction while leaving open the possibility of a different genus-two obstruction.",
+    "impact": "Settling the construction would clarify which coloring obstructions can coexist with a controlled embedding on a surface. It would also tell researchers whether to keep looking for a genus-two obstruction using this gluing method.",
     "pdf": "papers/snark.pdf",
     "result": {
       "status": "partial",
-      "title": "Ulrigg’s genus-two snark construction",
-      "summary": "The draft rules out central examples below 42 vertices under its enumeration assumptions. Whether a marked edge can yield the required torus embedding remains open.",
+      "title": "Can Ulrigg’s Snark Fit on a Two-Handled Surface?",
+      "summary": "The draft excludes small central examples under its enumeration assumptions. The marked-edge condition for the required torus embedding remains open.",
       "verification": "The 40-vertex bound depends on the completeness of the graph lists. The stronger bound also uses 21 irreducible torus triangulations and one reverse enumeration.",
       "paper": "The remaining torus problem",
       "at": "2026-12-17T01:03:54.971Z",
@@ -2305,6 +2335,8 @@ const MATH = [
         "file": "output/pdf/Ulrigg-genus-two.pdf",
         "pdf": "papers/snark-5aee226c1815.pdf"
       }
-    ]
+    ],
+    "eli5": "Imagine a shape made of paper with two holes, like two doughnuts joined together. Can you draw a tricky road network on it without unwanted crossings, by gluing two smaller networks together?",
+    "animationAlt": "Two paper rings form handles while strands trace and join across their surfaces."
   }
 ];
