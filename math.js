@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-27T23:06:36.177Z",
+        "headline": "A spectral test for four-copy candidates",
+        "text": "At \u03b1 = \u22121/2, a four-by-four matrix can rule out a negative value for a restricted class of tests. One rank-one term must have orthogonal local supports at one site. The other must pass the two-plane condition in the note. Whether all three-site planes pass remains open.",
+        "file": "endpoint/bell-projection.md"
+      },
+      {
         "at": "2026-12-27T22:27:11.626Z",
         "headline": "How small can the singular-value gap be?",
         "text": "Using three-copy nonnegativity, the four-copy argument now gives a numerical lower bound on the relative gap at a global minimum. At α = −0.499, a zero minimum would require a gap of at least 1 in 270 billion. At α = −1/2 the bound falls to zero for a zero minimum, so the endpoint remains open.",
