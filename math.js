@@ -1,5 +1,97 @@
 const MATH = [
   {
+    "slug": "npt-bound-entanglement",
+    "title": "Qutrit Werner states and NPT bound entanglement",
+    "folder": "npt-bound-entanglement",
+    "field": "Quantum information",
+    "formula": "α ≥ −0.4979122768",
+    "question": "Are four copies of the qutrit Werner state at α = −1/2 undistillable?",
+    "history": "Exact certificates settle the qutrit threshold for one, two and three copies. Tomar’s published four-copy certificate reaches α = −0.4979. Faisal’s independent existence result concerns a different question from this specific endpoint.",
+    "goal": "Extend the certified four-copy interval and identify classes of support planes that cannot witness distillation at the endpoint.",
+    "impact": "The interval uses a signed combination of two aligned certificates. The separate endpoint argument tensorizes across copies, so it also applies to support planes with many internally entangled pairs.",
+    "sources": {
+      "Manuscript": "draft.md",
+      "Replay instructions": "README.md",
+      "Verification notes": "verification.md",
+      "Stability near pair products": "neighborhood.md"
+    },
+    "discovered": true,
+    "mainPaper": "note.pdf",
+    "pdf": "papers/npt-bound-entanglement.pdf",
+    "updates": [
+      {
+        "at": "2026-12-27T21:17:53.974Z",
+        "headline": "Four-copy interval extended by exact certificates",
+        "text": "An exact certificate gives four-copy undistillability for qutrit Werner states at α ≥ −0.4979122768. At α = −1/2, a separate proof covers support planes containing a product over disjoint pairs and single sites for any number of copies. The unrestricted four-copy endpoint remains open in this work.",
+        "file": "README.md",
+        "result": {
+          "status": "partial",
+          "title": "A four-copy bound for qutrit Werner states",
+          "summary": "An exact certificate gives four-copy undistillability for qutrit Werner states at α ≥ −0.4979122768. At α = −1/2, a separate proof covers support planes containing a product over disjoint pairs and single sites for any number of copies. The unrestricted four-copy endpoint remains open in this work.",
+          "verification": "Replayed both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
+          "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
+          "issued": "2026",
+          "at": "2026-12-27T21:17:53.974Z"
+        }
+      }
+    ],
+    "result": {
+      "status": "partial",
+      "title": "A four-copy bound for qutrit Werner states",
+      "summary": "An exact certificate gives four-copy undistillability for qutrit Werner states at α ≥ −0.4979122768. At α = −1/2, a separate proof covers support planes containing a product over disjoint pairs and single sites for any number of copies. The unrestricted four-copy endpoint remains open in this work.",
+      "verification": "Replayed both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
+      "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
+      "issued": "2026",
+      "at": "2026-12-27T21:17:53.974Z"
+    }
+  },
+  {
+    "slug": "neural-collapse",
+    "title": "Neural collapse after interpolation",
+    "folder": "neural-collapse",
+    "field": "Machine learning",
+    "formula": "NC1",
+    "question": "When do training dynamics collapse within-class features and align the classifier with a centered simplex?",
+    "history": "Neural collapse describes several geometric properties observed late in training. The experiment compares total within-class scatter with conventional NC1, which only uses the span of the class means.",
+    "goal": "Compare optimizer effects at matched updates and losses, then analyze a reduced model in which feature collapse and classifier centering can be separated.",
+    "impact": "The empirical comparison shows why metric and checkpoint choices matter. The proof identifies a local class-gated regime where the features collapse while the raw classifier retains a nonzero row sum.",
+    "sources": {
+      "Report": "report.md",
+      "Proof": "proof.md",
+      "Replay instructions": "README.md",
+      "Verification record": "verification.md"
+    },
+    "discovered": true,
+    "mainPaper": "output/pdf/neural-collapse.pdf",
+    "pdf": "papers/neural-collapse.pdf",
+    "updates": [
+      {
+        "at": "2026-12-27T21:15:41.964Z",
+        "headline": "Metric comparison and local AdamW proof audited",
+        "text": "At a fixed training step, total scatter and conventional NC1 often ranked AdamW and momentum SGD differently. That ordering was uncommon at matched loss. A separate class-gated ReLU model gives local feature collapse with a nonzero classifier row sum.",
+        "file": "report.md",
+        "result": {
+          "status": "partial",
+          "title": "Which features collapse after the last training error?",
+          "summary": "At a fixed training step, total scatter and conventional NC1 often ranked AdamW and momentum SGD differently. That ordering was uncommon at matched loss. A separate class-gated ReLU model gives local feature collapse with a nonzero classifier row sum.",
+          "verification": "The release archive passed 87 file checks, nine tests, and an independent audit of 1,640 saved runs. The local proof assumes the class gates and does not establish full neural collapse from generic initialization.",
+          "paper": "Which features collapse after the last training error?",
+          "issued": "2026",
+          "at": "2026-12-27T21:15:41.964Z"
+        }
+      }
+    ],
+    "result": {
+      "status": "partial",
+      "title": "Which features collapse after the last training error?",
+      "summary": "At a fixed training step, total scatter and conventional NC1 often ranked AdamW and momentum SGD differently. That ordering was uncommon at matched loss. A separate class-gated ReLU model gives local feature collapse with a nonzero classifier row sum.",
+      "verification": "The release archive passed 87 file checks, nine tests, and an independent audit of 1,640 saved runs. The local proof assumes the class gates and does not establish full neural collapse from generic initialization.",
+      "paper": "Which features collapse after the last training error?",
+      "issued": "2026",
+      "at": "2026-12-27T21:15:41.964Z"
+    }
+  },
+  {
     "slug": "quantum-penrose",
     "title": "Quantum Penrose inequality",
     "folder": "quantum-penrose",
