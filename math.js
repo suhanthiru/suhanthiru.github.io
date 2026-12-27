@@ -602,6 +602,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-27T23:35:46.524Z",
+        "headline": "Adding any number of lower-ranked goods",
+        "text": "Three agents can extend an EFX\u2080 allocation without breaking up old bundles or lowering anyone\u2019s utility when each agent ranks every new good at or below every old one. For four agents, the proof gives a sufficient test for a group of up to three to take all the additions. The unrestricted case remains open.",
+        "file": "research/three_lift.md"
+      },
+      {
         "at": "2026-12-27T23:01:35.062Z",
         "headline": "Adding two goods without making anyone worse off",
         "text": "Starting from an EFX allocation that tests every deletion, including zero-value goods, two new goods can be added if all but one agent rank both at or below every old good. The agents can disagree on which new good is better. The proof preserves each old bundle intact and guarantees each agent at least their previous utility. It works for any number of agents with nonnegative additive values.",
