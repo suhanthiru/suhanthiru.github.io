@@ -155,11 +155,12 @@ footer a { color: var(--muted); }
 .math-wide:has(.research-log) > :is(header, footer),
 .math-wide article > :not(.research-log), .log-intro { margin-inline: var(--gutter); }
 .math-wide article h1 { font-size: 36px; line-height: 1.16; }
-.math-project-heading { display: grid; align-items: center; gap: clamp(10px, 2.2vw, 26px); margin-block-start: 16px; }
-.math-project-heading:has(.math-illustration) { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); }
+.math-project-heading { display: grid; align-items: stretch; gap: clamp(10px, 2.2vw, 26px); margin-block-start: 16px; }
+.math-project-heading:has(.math-illustration) { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); min-block-size: clamp(148px, 17vw, 205px); }
+.math-project-heading > div { align-self: center; }
 .math-project-heading h1 { margin-block: 0 9px; text-wrap: balance; }
-.math-illustration { display: block; width: 100%; mix-blend-mode: multiply; mask-image: radial-gradient(ellipse closest-side, #000 61%, #000c 76%, transparent); }
-.math-illustration img { display: block; width: 100%; height: auto; }
+.math-illustration { display: block; position: relative; mix-blend-mode: multiply; }
+.math-illustration img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .math-eli5 { padding-left: 17px; border-left: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) {
   .math-illustration { mix-blend-mode: screen; }
@@ -203,7 +204,7 @@ footer a { color: var(--muted); }
 }
 @media (max-width: 600px) {
   .math-wide article h1 { font-size: 29px; }
-  .math-project-heading:has(.math-illustration) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .math-project-heading:has(.math-illustration) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); min-block-size: 0; }
   .problem-summary .question { font-size: 18px; }
   .log-entries { --date-width: 86px; --space: 12px; }
   .update { padding-block: 15px; }
