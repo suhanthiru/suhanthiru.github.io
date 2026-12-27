@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-27T22:27:11.626Z",
+        "headline": "How small can the singular-value gap be?",
+        "text": "Using three-copy nonnegativity, the four-copy argument now gives a numerical lower bound on the relative gap at a global minimum. At α = −0.499, a zero minimum would require a gap of at least 1 in 270 billion. At α = −1/2 the bound falls to zero for a zero minimum, so the endpoint remains open.",
+        "file": "endpoint/quantitative-gap.md"
+      },
+      {
         "at": "2026-12-27T22:12:00.000Z",
         "headline": "A necessary condition for a negative minimum",
         "text": "For any number of qutrit copies, a globally minimizing test with a negative value must have a strict gap between the second and third singular values of its transformed matrix. The note classifies ties at a zero minimum at α = −1/2. The strict-gap case remains open.",
