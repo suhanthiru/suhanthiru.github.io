@@ -680,6 +680,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T02:21:45.893Z",
+        "headline": "Up to ten goods with a more flexible fourth agent",
+        "text": "A computer-assisted draft covers up to ten goods when three people value items additively and the fourth can value combinations in any way that never makes extra goods harmful. All 11 offline checks passed. The written reductions still need mathematical review, and the general four-agent question remains open.",
+        "file": "ten-monotone/README.md"
+      },
+      {
         "at": "2026-12-27T23:35:46.524Z",
         "headline": "Adding any number of lower-ranked goods",
         "text": "Three agents can extend an EFX\u2080 allocation without breaking up old bundles or lowering anyone\u2019s utility when each agent ranks every new good at or below every old one. For four agents, the proof gives a sufficient test for a group of up to three to take all the additions. The unrestricted case remains open.",
