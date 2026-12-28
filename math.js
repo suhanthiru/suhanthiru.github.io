@@ -407,6 +407,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T15:10:01.405Z",
+        "headline": "Can rounding make a network look as if it learned?",
+        "text": "Two of 91 apparent successes in 512 fixed starts came from rounding. In exact arithmetic, both runs permanently lose a class after one step. The two classification tables agree on 89 fits without momentum.",
+        "file": "dense/rounding.md"
+      },
+      {
         "at": "2026-12-28T11:21:04.028Z",
         "headline": "A tiny neuron can recover a million updates later",
         "text": "One neuron had a weight norm below 10\u207b\u2075\u00b2 after 800,000 AdamW updates. It passed 0.15 at update 2,116,465. The experiment tracked four selected neurons, so it leaves open how often this happens.",
