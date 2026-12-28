@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T02:30:16.532Z",
+        "headline": "When can a plane be described by qubits and a shared spectator?",
+        "text": "A test using three replicas vanishes exactly when a two-dimensional subspace uses at most two local dimensions per active site and shares a common state on the remaining sites. Its lower bound depends on the number of sites but is uniform in their dimensions. Whether every four-copy Werner zero passes this test remains open.",
+        "file": "endpoint/conditional-planes.md"
+      },
+      {
         "at": "2026-12-28T02:24:40.670Z",
         "headline": "An explicit three-copy bound from local dimensions",
         "text": "Even when the two singular values are equal, a three-copy test at \u03b1 = \u22121/2 must be positive if its range or co-range uses all three dimensions at every site. For a normalized rank-two test, the smallest local eigenvalue on that side divided by 32,914,350 gives a lower bound. The proposed sharp coefficient of 1/8 remains open.",
