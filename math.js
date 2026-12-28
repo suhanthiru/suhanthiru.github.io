@@ -2470,6 +2470,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T19:09:49.045Z",
+        "headline": "When do thirds and quarters suffice?",
+        "text": "On a trivalent tight-cut tree with at most two branch points after removing the leaves, every extreme solution uses multiples of one-third or multiples of one-quarter. An eleven-city example with three branch points needs sixths.",
+        "file": "research/branch-matching.md"
+      },
+      {
         "at": "2026-12-28T15:40:16.757Z",
         "headline": "Can one walk distribution control many groups of roads?",
         "text": "A construction replaces each city with smaller sites so that nested groups of roads can be tracked together. If the expanded graph admits a balanced distribution, every prescribed group of weight one has odd total multiplicity with probability two-thirds. Existence remains open.",
