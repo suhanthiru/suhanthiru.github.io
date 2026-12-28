@@ -371,6 +371,12 @@ const MATH = [
     "pdf": "papers/quantum-penrose.pdf",
     "updates": [
       {
+        "at": "2026-12-28T07:52:18.310Z",
+        "headline": "How long does it take to cross the scalar benchmark?",
+        "text": "In a fixed Schwarzschild model, the optimized scalar rate lies between 0.00764334 and 0.00855868. Two units of logarithmic time fall short of the stationary benchmark of 1/45, while three exceed it. The comparison still needs a model of how the black hole mass responds.",
+        "file": "continuum/power-bounds.md"
+      },
+      {
         "at": "2026-12-28T04:51:30.233Z",
         "headline": "A numerical check of vacuum correlations across a gap",
         "text": "Two calculations agree at five separations in the flat-space scalar vacuum. Refining the integration grid gives a strip coefficient of about 0.03478. The estimate has no certified error interval and leaves the gravitational inequality open.",
