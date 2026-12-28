@@ -443,6 +443,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T18:41:13.825Z",
+        "headline": "Can rotating the inputs change what AdamW learns?",
+        "text": "Four runs started with identical predictions and became permanently correct at update 48. Changing coordinates produced all four combinations of regular class geometry and centered readout alignment in a six-example network. The draft and verification package are available for review.",
+        "file": "dense/orientation-summary.md"
+      },
+      {
         "at": "2026-12-28T18:09:55.850Z",
         "headline": "Can the examples stay separated even if training never settles?",
         "text": "On a six-example dataset, a bias-free two-layer ReLU network that maintains a positive classification margin cannot drive relative within-class scatter to zero under the four full-batch training settings studied. The bound holds at any finite width, even when active neurons keep changing.",
