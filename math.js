@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T14:13:45.787Z",
+        "headline": "How much farther from a known zero does the guarantee hold?",
+        "text": "The certified radius around every normalized spin-wedge zero grew from 1/6,100,000 to 1/6,000 in Frobenius distance. The four-copy test stays nonnegative throughout these neighborhoods for normalized matrices of rank at most two. Outside them, the endpoint remains open.",
+        "file": "endpoint/row-certificate.md"
+      },
+      {
         "at": "2026-12-28T14:02:36.422Z",
         "headline": "How close can a negative test get to a known zero?",
         "text": "For normalized matrices of rank at most two, the four-copy test stays nonnegative within Frobenius distance 1/6,100,000 of any normalized spin-wedge zero. The rest of the endpoint remains open.",
