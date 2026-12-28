@@ -27,6 +27,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T22:09:09.933Z",
+        "headline": "A larger interval for every number of qutrit copies",
+        "text": "The revised certificate improves on the original parameter of Faisal by about 0.00000912. The draft reports undistillability through t = 0.34389778 for every copy count. Independent review is pending. The endpoint at 0.5 remains open for arbitrary copy counts.",
+        "file": "endpoint/qutrit-gain.md"
+      },
+      {
         "at": "2026-12-28T21:39:23.241Z",
         "headline": "How far does the qutrit certificate reach?",
         "text": "Changing two blocks in the certificate of Faisal raises its parameter from about 0.3438886631 to 0.3438887037. The draft reports undistillability through t = 0.3438887 for every copy count. Independent review is pending. The endpoint at 0.5 remains open for arbitrary copy counts.",
