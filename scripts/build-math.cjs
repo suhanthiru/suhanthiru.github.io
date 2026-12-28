@@ -147,7 +147,7 @@ function renderProblem(p) {
     entries.append(el("section", { class: "update", id:"event-"+Date.parse(u.at) },
       u.file ? el("a", { href: mathSource(p, u.file), class: "meta", title: u.file }, mathTime(u.at))
         : el("div", { class: "stamp meta" }, mathTime(u.at)),
-      el("div", {}, u.headline && el("h3", { text: u.headline }),
+      el("div", {}, (u.milestone || u.publication) && u.headline && el("h3", { text: u.headline }),
         u.publication ? el("p", {}, el("a", { href: u.publication, text: u.text })) : el("p", { text: u.text }))));
   }
   const animation = "/images/math-animations/" + p.slug;

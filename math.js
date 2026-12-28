@@ -22,131 +22,135 @@ const MATH = [
       {
         "at": "2026-12-28T03:36:18.254Z",
         "headline": "Two determinant tests for four qutrit copies",
-        "text": "At any one site, two nonnegative averages measure different parts of the conditional matrix. If either average vanishes, the four-copy test cannot be negative. At a stationary zero, exchanging the two local inputs gives a further restriction. The case where both averages are positive at every site remains open.",
+        "text": "The draft separates the four-copy test into two averages of determinants at a chosen site. If either average is zero, the test cannot be negative. At a stationary zero, exchanging the two inputs gives a further bound.",
         "file": "endpoint/resolved-minors.md"
       },
       {
         "at": "2026-12-28T03:28:02.225Z",
         "headline": "A phase test for a single candidate matrix",
-        "text": "At any copy count, five quantities computed from one candidate must satisfy a common phase constraint. Averaging data from different candidates can lose that constraint. The test can rule out inconsistent data, but passing it does not settle four-copy positivity.",
+        "text": "Five quantities computed from a single matrix obey a common phase constraint at any copy count. Averaging several matrices can break that constraint, giving a way to discard some apparent counterexamples.",
         "file": "endpoint/phase.md"
       },
       {
         "at": "2026-12-28T03:13:45.246Z",
         "headline": "How uneven could the local weights be at a first zero?",
-        "text": "If a four-copy Werner test becomes negative, the first zero along the parameter path must have three positive local weights at every site. The largest can account for at most 6/11 of the total, and the gap between the two largest cannot exceed twice the smallest. These restrictions leave open whether such a crossing exists.",
+        "text": "At a first crossing into negative values, all three local weights must be positive at every site. The largest is at most 6/11 of the total. The two largest differ by at most twice the smallest.",
         "file": "endpoint/stationary-slices.md"
       },
       {
         "at": "2026-12-28T03:05:12.100Z",
+        "milestone": true,
         "headline": "One direction suffices for a four-copy test",
-        "text": "If a single local direction gives a three-by-three conditional matrix with a kernel of dimension at least two, the four-copy Werner test cannot be negative. An exact example meets this condition even though every vector in either support plane except zero is entangled across every one-site cut. The unrestricted case remains open.",
+        "text": "One local direction now suffices to rule out a negative four-copy test if its conditional matrix has two independent null vectors. The example works even when neither support plane contains a vector that factors across a one-site cut.",
         "file": "endpoint/two-row.md"
       },
       {
         "at": "2026-12-28T02:30:16.532Z",
         "headline": "When can a plane be described by qubits and a shared spectator?",
-        "text": "A test using three replicas vanishes exactly when a two-dimensional subspace uses at most two local dimensions per active site and shares a common state on the remaining sites. Its lower bound depends on the number of sites but is uniform in their dimensions. Whether every four-copy Werner zero passes this test remains open.",
+        "text": "A three-replica test identifies planes that use at most two dimensions per active site and share a common state elsewhere. Whether every four-copy zero has this form remains open.",
         "file": "endpoint/conditional-planes.md"
       },
       {
         "at": "2026-12-28T02:24:40.670Z",
         "headline": "An explicit three-copy bound from local dimensions",
-        "text": "Even when the two singular values are equal, a three-copy test at \u03b1 = \u22121/2 must be positive if its range or co-range uses all three dimensions at every site. For a normalized rank-two test, the smallest local eigenvalue on that side divided by 32,914,350 gives a lower bound. The proposed sharp coefficient of 1/8 remains open.",
+        "text": "For a normalized rank-two test on three copies at α = −1/2, the smallest local eigenvalue of the range projector divided by 32,914,350 gives a lower bound. The same estimate holds for the co-range.",
         "file": "endpoint/explicit-thickness.md"
       },
       {
         "at": "2026-12-28T02:19:00.982Z",
         "headline": "A counterexample must stay a positive distance away",
-        "text": "For a negative four-copy test at \u03b1 = \u22121/2, both the range and co-range must stay a uniform positive distance from two families of planes. One family contains a vector that factors across a one-versus-three split. The other uses at most two local dimensions at some site. The proof gives no numerical distance and leaves the general case open.",
+        "text": "A negative four-copy test would have to stay a positive distance from planes that use only two dimensions at one site or contain a vector that factors across a one-site cut. The proof gives no numerical distance.",
         "file": "endpoint/spin-neighborhood.md"
       },
       {
         "at": "2026-12-28T02:07:55.388Z",
         "headline": "A stronger lower bound for three copies",
-        "text": "For three qutrit copies at α = −1/2, every test of rank at most two has value at least 2/17 times the squared difference between the two singular values. This improves the earlier coefficient of 1/13,000 to about 94.1% of the proposed sharp value of 1/8. The sharp constant and the unrestricted four-copy question remain open.",
+        "text": "For three copies at α = −1/2, the coefficient on the squared difference of the singular values rises from 1/13,000 to 2/17. That reaches 16/17 of the proposed sharp coefficient of 1/8.",
         "file": "endpoint/trace-bound.md"
       },
       {
         "at": "2026-12-28T02:07:55.337Z",
         "headline": "A zero that the two-term test misses",
-        "text": "An explicit four-copy matrix gives exactly zero, yet no splitting into two rank-one terms passes the earlier sufficient condition, even after optimization. This limits that proof method. The example does not violate the inequality.",
+        "text": "A four-copy example gives zero, yet every decomposition into two rank-one terms fails the earlier test. This limits the method while leaving the inequality intact.",
         "file": "endpoint/shape-limit.md"
       },
       {
         "at": "2026-12-28T01:44:47.963Z",
         "headline": "A four-copy test that works even with full local rank",
-        "text": "A new sufficient condition checks two rank-one terms separately and guarantees a nonnegative result for every complex combination. An exact example passes even though every nonzero vector on either side has Schmidt rank three across all four one-versus-three splits. The condition does not cover all four-copy tests.",
+        "text": "A sufficient condition on two rank-one terms covers every complex combination of them. In the example, every nonzero vector in either support plane has Schmidt rank three across all four one-site cuts.",
         "file": "endpoint/dyad-shapes.md"
       },
       {
         "at": "2026-12-28T01:23:07.311Z",
         "headline": "Unequal singular values force a positive three-copy test",
-        "text": "For a three-copy qutrit test of rank at most two at \u03b1 = \u22121/2, the value is at least the squared difference of the two singular values divided by 13,000. The proof also gives two additional nonnegative terms. It leaves the proposed sharper coefficient of 1/8 and the general four-copy case open.",
+        "text": "For three copies at α = −1/2, the draft bounds the test value below by the squared difference of the two singular values divided by 13,000. Two further terms can strengthen the bound.",
         "file": "endpoint/defect-bounds.md"
       },
       {
         "at": "2026-12-28T00:42:12.931Z",
+        "milestone": true,
         "headline": "Two thresholds for four-copy tests",
-        "text": "At \u03b1 = \u22121/2, every nonzero test of rank at most two is strictly positive when the smaller singular value is at most 47.3% of the larger one. For stationary points of the normalized test, the bound reaches 54.7%. A negative global minimum would therefore require a ratio above 54.7%. The higher threshold does not apply to arbitrary tests.",
+        "text": "The four-copy positivity threshold reaches 47.3% for the ratio of the smaller singular value to the larger. At stationary points of the normalized test it reaches 54.7%, so a negative minimum would require a higher ratio.",
         "file": "endpoint/euler-ratio.md"
       },
       {
         "at": "2026-12-28T00:31:22.331Z",
         "headline": "The four-copy threshold rises to 46.6%",
-        "text": "At \u03b1 = \u22121/2, a nonzero rank-at-most-two test is strictly positive whenever the smaller singular value is at most 46.6% of the larger one. Two exact checks agree on a lower bound of 0.000059 times the larger singular value squared. No restriction on the singular vectors is needed. A later result extends the general bound to 47.3%.",
+        "text": "Two exact calculations extend the four-copy threshold to 46.6%. In that range the test value exceeds 0.000059 times the square of the larger singular value.",
         "file": "endpoint/ratio-maps.md"
       },
       {
         "at": "2026-12-28T00:16:15.439Z",
         "headline": "A four-copy counterexample would need two substantial singular values",
-        "text": "At \u03b1 = \u22121/2, the four-copy test is strictly positive whenever the smaller singular value is at most 43.5% of the larger one, for any nonzero matrix of rank at most two. This works for arbitrary support planes. A later calculation extends this threshold to 46.6%.",
+        "text": "At α = −1/2, a nonzero four-copy test of rank at most two is positive whenever the smaller singular value is at most 43.5% of the larger. The proof allows arbitrary support planes.",
         "file": "endpoint/ratio.md"
       },
       {
         "at": "2026-12-28T00:13:19.154Z",
         "headline": "How far above zero must a three-copy test be?",
-        "text": "For a rank-two three-copy test normalized to unit Frobenius norm, the value at \u03b1 = \u22121/2 is at least 1/2150 times the larger of two alternating projection weights, one for each side. The bound can vanish even for a positive test. It does not settle four copies.",
+        "text": "For three copies at α = −1/2, a normalized rank-two test is bounded below by the larger of its two alternating projection weights divided by 2,150. The bound can vanish even when the test is positive.",
         "file": "endpoint/alternating-bound.md"
       },
       {
         "at": "2026-12-28T00:05:16.563Z",
+        "milestone": true,
         "headline": "Which three-copy tests land exactly at zero?",
-        "text": "At \u03b1 = \u22121/2, the computer-assisted proof classifies all nonzero three-copy qutrit tests of rank at most two that give exactly zero. Each has two equal nonzero singular values. The classification extends to four-copy zeros when either side contains a vector that factors across a one-versus-three split. The unrestricted four-copy question remains open.",
+        "text": "The computer-assisted draft classifies the nonzero three-copy tests of rank at most two that give zero at α = −1/2. All have equal singular values. The classification also covers four copies when either plane contains a vector that factors across a one-site cut.",
         "file": "endpoint/zeros-three.md"
       },
       {
         "at": "2026-12-27T23:30:30.972Z",
         "headline": "A single factored vector rules out a negative test",
-        "text": "At \u03b1 = \u22121/2, a four-copy counterexample would need every nonzero vector in both its range and co-range to be entangled across every one-versus-three split. Even one vector that factors across one such split rules it out. The remaining case is open.",
+        "text": "A four-copy counterexample at α = −1/2 would require every nonzero vector in both the range and co-range to be entangled across every one-site cut.",
         "file": "endpoint/one-site.md"
       },
       {
         "at": "2026-12-27T23:24:20.599Z",
         "headline": "The spectral condition holds for every pair of three-site planes",
-        "text": "An integer certificate removes the spectral assumption from the previous result. At \u03b1 = \u22121/2, a four-copy test cannot be negative if it splits into two rank-one terms and one term has zero partial trace at any one site. The other term is unrestricted. The general four-copy case remains open.",
+        "text": "An integer certificate removes the spectral assumption. A four-copy test at α = −1/2 cannot be negative if it splits into two rank-one terms and one has zero partial trace at any site.",
         "file": "endpoint/bell-proof.md"
       },
       {
         "at": "2026-12-27T23:06:36.177Z",
         "headline": "A spectral test for four-copy candidates",
-        "text": "At \u03b1 = \u22121/2, a four-by-four matrix can rule out a negative value for a restricted class of tests. One rank-one term must have orthogonal local supports at one site. The other must pass the two-plane condition in the note. The subsequent integer certificate verifies this condition for all three-site planes.",
+        "text": "A four-by-four matrix gives a test for two rank-one terms at α = −1/2. One term needs orthogonal local supports at one site. The other must satisfy a condition on two planes.",
         "file": "endpoint/bell-projection.md"
       },
       {
         "at": "2026-12-27T22:27:11.626Z",
         "headline": "How small can the singular-value gap be?",
-        "text": "Using three-copy nonnegativity, the four-copy argument now gives a numerical lower bound on the relative gap at a global minimum. At α = −0.499, a zero minimum would require a gap of at least 1 in 270 billion. At α = −1/2 the bound falls to zero for a zero minimum, so the endpoint remains open.",
+        "text": "At α = −0.499, a four-copy minimum of zero would require a relative singular-value gap of at least one part in 270 billion. At α = −1/2 this estimate falls to zero.",
         "file": "endpoint/quantitative-gap.md"
       },
       {
         "at": "2026-12-27T22:12:00.000Z",
         "headline": "A necessary condition for a negative minimum",
-        "text": "For any number of qutrit copies, a globally minimizing test with a negative value must have a strict gap between the second and third singular values of its transformed matrix. The note classifies ties at a zero minimum at α = −1/2. The strict-gap case remains open.",
+        "text": "At any copy count, a negative global minimum requires a strict gap between the second and third singular values of the transformed matrix. The draft also classifies ties at a zero minimum at α = −1/2.",
         "file": "endpoint/singular-gap.md"
       },
       {
         "at": "2026-12-27T21:17:53.974Z",
+        "milestone": true,
         "headline": "Four-copy interval extended by exact certificates",
         "text": "An exact certificate gives four-copy undistillability for qutrit Werner states at α ≥ −0.4979122768. At α = −1/2, a separate proof covers support planes containing a product over disjoint pairs and single sites for any number of copies. The unrestricted four-copy endpoint remains open in this work.",
         "file": "README.md",
@@ -196,29 +200,31 @@ const MATH = [
       {
         "at": "2026-12-28T02:51:19.294Z",
         "headline": "Which gates keep switching after training errors disappear?",
-        "text": "Across 92 paired settings, 676 AdamW units briefly activated on an example from another class. The corresponding momentum SGD count was zero. Two different rules predicted the same outcomes on this grid, so the experiment leaves the switching threshold unresolved.",
+        "text": "In 92 paired settings, 676 AdamW units briefly activated on an example from another class. No momentum SGD units did. Two rules predicted the same outcomes, leaving the switching threshold unresolved.",
         "file": "wide-gates/README.md"
       },
       {
         "at": "2026-12-28T00:46:23.121Z",
         "headline": "Perfect accuracy, different hidden features",
-        "text": "All 288 controlled AdamW runs classified every training example correctly from the first update. At the two smaller learning rates all 192 final activation patterns matched their targets. At the largest rate none of 96 matched. The starting weights were deliberately structured, so these counts do not predict typical random starts.",
+        "text": "All 288 AdamW runs began with structured weights and classified every example correctly from the first update. The final activation patterns matched all 192 targets at the two smaller learning rates and none of 96 at the largest.",
         "file": "dense/parity-results.md"
       },
       {
         "at": "2026-12-27T23:01:35.062Z",
         "headline": "Two examples per class suffice with decay on both layers",
-        "text": "The exact-collapse obstruction now covers AdamW with two examples per class when both layers have positive weight decay. It still assumes generic inputs, bounded parameters, vanishing updates and the stated fixed-step optimizer settings. It gives no practical lower bound on how close the features can get.",
+        "text": "Two goods can be added without splitting existing bundles or lowering anyone’s utility when all but one agent rank both additions below or tied with every old good. The proof allows ties and zero values.",
         "file": "dense/09-two-examples.md"
       },
       {
         "at": "2026-12-27T22:31:34.465Z",
+        "milestone": true,
         "headline": "When exact collapse is impossible",
-        "text": "In a bias-free two-layer ReLU network, examples in each class cannot all converge to identical hidden features with some feature nonzero for almost every input array under the stated training conditions. The proof assumes fixed steps, positive first-layer decay, bounded weights and vanishing updates. It covers momentum SGD and SGDW with at least two examples per class and the specified AdamW settings with at least three. Features can still become very close.",
+        "text": "For almost all inputs, a bias-free two-layer ReLU network cannot reach exact nonzero feature collapse under the stated fixed-step, decay and convergence assumptions. The proof needs two examples per class for momentum SGD and SGDW and three for AdamW.",
         "file": "dense/01-generic-obstruction.md"
       },
       {
         "at": "2026-12-27T21:15:41.964Z",
+        "milestone": true,
         "headline": "Metric comparison and local AdamW proof audited",
         "text": "At a fixed training step, total scatter and conventional NC1 often ranked AdamW and momentum SGD differently. That ordering was uncommon at matched loss. A separate class-gated ReLU model gives local feature collapse with a nonzero classifier row sum.",
         "file": "report.md",
@@ -266,18 +272,20 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-28T01:49:19.259Z",
+        "milestone": true,
         "headline": "How much does the lowest angular mode explain?",
-        "text": "The lowest angular mode accounts for about 90.6% of the entropy difference coefficient in an eight-mode scalar calculation. Including all eight raises the estimate from 0.00738 to 0.00815. This comparison keeps the black hole geometry fixed and leaves the full inequality open.",
+        "text": "In a fixed black hole geometry, the lowest angular mode contributes 90.6% of the estimated entropy difference coefficient. Including all eight scalar modes raises the estimate from 0.00738 to 0.00815.",
         "file": "continuum/partial-waves.md"
       },
       {
         "at": "2026-12-28T00:17:39.561Z",
         "headline": "How much does the scattering phase matter?",
-        "text": "In a fixed Schwarzschild model, a 384-cell calculation gave an s-wave entropy difference rate of 0.00725, close to the reference estimate of 0.00738. Erasing the translation phase raised the result to 0.01716. This experiment measures a difference between two field states and leaves the absolute entropy needed for the conjecture unresolved.",
+        "text": "A 384-cell calculation on a fixed Schwarzschild background gives an s-wave entropy difference rate of 0.00725, close to the reference value of 0.00738. Removing the translation phase raises it to 0.01716.",
         "file": "continuum/rate-check.md"
       },
       {
         "at": "2026-12-27T21:00:45.511Z",
+        "milestone": true,
         "headline": "Fixed-mass packet model reproduced",
         "text": "In a finite geometric-optics model, correlating two infalling fields at fixed mean energy increases the gap in the proposed mass bound by their mutual information. The four-dimensional conjecture remains open.",
         "file": "README.md",
@@ -317,6 +325,7 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-18T11:38:09.728Z",
+        "milestone": true,
         "headline": "A separate preprint reports a proof for every color count",
         "text": "Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer report a proof for every integer from three onward in Hexagon preprint 2612.03219v1. Their argument is separate from the finite counts and large-color estimates developed here.",
         "result": {
@@ -329,6 +338,7 @@ const MATH = [
       },
       {
         "at": "2026-12-17T05:19:57.667Z",
+        "milestone": true,
         "headline": "A separate check for 30 colors",
         "text": "The project reports passing all 42 parameter sets for 30 colors. This calculation works within a single color count and does not require the 29-color case, which remains open here.",
         "result": {
@@ -346,6 +356,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T22:02:23.145Z",
+        "milestone": true,
         "headline": "The finite check reaches 28 colors",
         "text": "The matching argument now allows more points to be removed in exchange for fewer pairs to fill. The project reports that its checker examined 63,041,355 row choices and passed all 35 parameter sets for 28 colors.",
         "result": {
@@ -364,6 +375,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T21:04:51.920Z",
+        "milestone": true,
         "headline": "The finite argument reaches 27 colors",
         "text": "For 27 colors, the draft starts with 8,153,271 possible row choices. Five survived the earlier tests, and the last test excluded all five. The project also reran the checks for 25 and 26 colors.",
         "result": {
@@ -377,6 +389,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T20:27:39.700Z",
+        "milestone": true,
         "headline": "The finite argument reaches 26 colors",
         "text": "The 26-color calculation groups vertices that share the same two pivots. The draft reports that all 30 parameter sets passed the arithmetic tests. The reduction from a hypothetical coloring to those parameters still needs mathematical review.",
         "result": {
@@ -420,6 +433,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T17:00:18.514Z",
+        "milestone": true,
         "headline": "The finite argument reaches 25 colors",
         "text": "The new draft combines a count of missed colors with a way to cover missing pairs by stars and matchings. A separate script checks the arithmetic. The graph arguments still need review.",
         "file": "twenty-five.md"
@@ -427,6 +441,7 @@ const MATH = [
       {
         "at": "2026-12-16T13:52:59.411Z",
         "file": "twenty-four.md",
+        "milestone": true,
         "headline": "The finite checks reach 24 colors",
         "text": "The latest draft adds 23 and 24 colors to the finite argument. The arithmetic checks alone cannot validate the graph deductions."
       },
@@ -443,6 +458,7 @@ const MATH = [
       {
         "at": "2026-12-15T21:24:20.161Z",
         "file": "linear.md",
+        "milestone": true,
         "headline": "The large-color argument reaches 1,000",
         "text": "A stronger estimate for dense rows gives a proposed argument for r ≥ 1,000. The numerical checks rely on the combinatorial reduction."
       },
@@ -521,6 +537,7 @@ const MATH = [
       {
         "at": "2026-12-16T14:09:42.064Z",
         "file": "paper/main.tex",
+        "milestone": true,
         "headline": "An eight-party example separates the two scales",
         "text": "The draft reports that T₈ defines a facet with no integer contraction at scale one. Doubling the coefficients admits a map on realizable inputs."
       },
@@ -641,6 +658,7 @@ const MATH = [
       {
         "at": "2026-12-15T23:57:01.815Z",
         "file": "paper/removable.tex",
+        "milestone": true,
         "headline": "Every short circuit supplies removable edges",
         "text": "The manuscript finds at least two removable edges on each even circuit and three on each odd circuit of length at most 13."
       },
@@ -723,20 +741,21 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-28T03:22:07.930Z",
+        "milestone": true,
         "headline": "A draft extends the fair split to eleven goods",
-        "text": "Three people can add up item values while the fourth may value combinations, provided extra goods never hurt. All 19 checks passed for the finite part of the eleven-good argument. The written reductions still need review, and the general problem remains open.",
+        "text": "The draft extends the argument to eleven goods with three additive valuations and one monotone valuation. All 19 computational checks passed. The written reductions still need review.",
         "file": "eleven-monotone/README.md"
       },
       {
         "at": "2026-12-28T02:21:45.893Z",
         "headline": "Up to ten goods with a more flexible fourth agent",
-        "text": "A computer-assisted draft covers up to ten goods when three people value items additively and the fourth can value combinations in any way that never makes extra goods harmful. All 11 offline checks passed. The written reductions still need mathematical review, and the general four-agent question remains open.",
+        "text": "The ten-good draft allows the fourth person to value combinations as long as extra goods never hurt. The first three still add up item values. All 11 computational checks passed, with the written argument still under review.",
         "file": "ten-monotone/README.md"
       },
       {
         "at": "2026-12-27T23:35:46.524Z",
         "headline": "Adding any number of lower-ranked goods",
-        "text": "Three agents can extend an EFX\u2080 allocation without breaking up old bundles or lowering anyone\u2019s utility when each agent ranks every new good at or below every old one. For four agents, the proof gives a sufficient test for a group of up to three to take all the additions. The unrestricted case remains open.",
+        "text": "Three agents can add any number of goods without splitting old bundles or losing utility if each ranks the additions below or tied with every old good. For four agents the draft gives a sufficient test for up to three to take the additions.",
         "file": "research/three_lift.md"
       },
       {
@@ -747,6 +766,7 @@ const MATH = [
       },
       {
         "at": "2026-12-17T05:39:30.314Z",
+        "milestone": true,
         "headline": "A computer-assisted argument for ten goods",
         "text": "The draft now reports that Python, Rust and native Lean accepted all 3,486,008 proof records. The argument covers four agents with arbitrary nonnegative additive values for at most ten goods, including goods worth zero.",
         "result": {
@@ -838,6 +858,7 @@ const MATH = [
       {
         "at": "2026-12-16T14:32:26.879Z",
         "file": "four_agents.tex",
+        "milestone": true,
         "headline": "Three types covered through 20 goods",
         "text": "The draft gives allocations for every instance with at most three types and up to 20 goods. Two checkers agree on more than six million leaves of the case analysis."
       },
@@ -1059,6 +1080,7 @@ const MATH = [
       },
       {
         "at": "2026-12-17T05:20:01.832Z",
+        "milestone": true,
         "headline": "A gap in the triangle counts",
         "text": "The revised draft gives an argument for the gap in regular colorings on 45 vertices. If neither color has a five-clique and every edge lies in at least nine triangles of its color, then one edge with exactly nine forces at least 18 such edges.",
         "result": {
@@ -1104,6 +1126,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T19:33:19.670Z",
+        "milestone": true,
         "headline": "The 17-clique bound extends beyond regular colorings",
         "text": "The draft strengthens the earlier threshold of 18. In any coloring on 45 vertices that avoids a monochromatic five, some edge belongs to at most 17 monochromatic four-cliques. The argument no longer requires every vertex to have 22 red neighbors.",
         "file": "glue45/seventeen.tex"
@@ -1115,12 +1138,14 @@ const MATH = [
       },
       {
         "at": "2026-12-16T18:11:26.649Z",
+        "milestone": true,
         "headline": "Triangle extensions narrow the 45-vertex conference case",
         "text": "In the conference case, every edge belongs to ten triangles of its own color. The draft finds that each such triangle must extend to a four-vertex clique of that color in two, three or four ways. This leaves the existence of a qualifying coloring undecided.",
         "file": "glue45/regular/README.md"
       },
       {
         "at": "2026-12-16T16:59:53.209Z",
+        "milestone": true,
         "headline": "Two neighborhoods must share at least nine vertices",
         "text": "The draft considers two vertices joined by a red edge, each with 24 blue neighbors. To avoid a monochromatic five, at least nine of those neighbors must coincide. Reversing the colors gives the same restriction.",
         "file": "glue45/README.md"
@@ -1128,6 +1153,7 @@ const MATH = [
       {
         "at": "2026-12-16T14:33:05.364Z",
         "file": "note.tex",
+        "milestone": true,
         "headline": "Two defects are unavoidable under near-cyclic symmetry",
         "text": "If at least 17 of the 21 distances each have a fixed color, every coloring has at least two defects. The other 172 pairs can vary independently. Less symmetric colorings remain possible."
       },
@@ -1298,6 +1324,7 @@ const MATH = [
       {
         "at": "2026-12-16T00:04:23.778Z",
         "file": "paper/main.tex",
+        "milestone": true,
         "headline": "Two exceptions to the minimum-size packing",
         "text": "The draft reports that this minimum is attainable with the required spacing in connected simple subcubic graphs except for the Petersen and Tietze graphs."
       },
@@ -1434,6 +1461,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T22:11:24.676Z",
+        "milestone": true,
         "headline": "A tighter upper bound for tetrahedron density",
         "text": "The new certificate lowers the reported upper bound from 0.557302552175469 to 0.557196563282232. The argument uses second derivatives along directions obtained by averaging over groups of vertices. The conjectured five ninths remains below this bound.",
         "result": {
@@ -1459,6 +1487,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T21:19:00.247Z",
+        "milestone": true,
         "headline": "The block sizes can vary freely",
         "text": "Within three balanced classes, the draft now allows any number of disjoint marked blocks of any size. The density still cannot exceed five ninths under the two rules governing how pairs connect to neighboring classes.",
         "result": {
@@ -1528,6 +1557,7 @@ const MATH = [
       {
         "at": "2026-12-16T14:34:22.022Z",
         "file": "note.tex",
+        "milestone": true,
         "headline": "A smaller upper bound for unrestricted systems",
         "text": "The draft reports an upper bound below 0.557302552175469. That still leaves about 0.001747 between the bound and Turán’s construction."
       },
@@ -1706,12 +1736,14 @@ const MATH = [
       },
       {
         "at": "2026-12-16T19:14:02.379Z",
+        "milestone": true,
         "headline": "The draft limits any qutrit overcount to less than 3.507%",
         "text": "For a nonproduct state, the new estimate puts the sum of the two measured correlations below 1.03507 times the total quantum mutual information. The conjecture asks whether the factor can be brought all the way down to one.",
         "file": "manuscript/ratio3.tex"
       },
       {
         "at": "2026-12-16T18:49:17.116Z",
+        "milestone": true,
         "headline": "A sharp overcount in a broader measurement model",
         "text": "When the second system can have any finite dimension and its measurements are unrestricted, the draft gives a maximum overcount of about 0.01619 nats. The original problem imposes complementary measurements on a three-level system, so this calculation alone leaves that case open.",
         "file": "manuscript/maxgap.tex"
@@ -1723,6 +1755,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T17:42:42.238Z",
+        "milestone": true,
         "headline": "One uniform qutrit measurement suffices in the new argument",
         "text": "The draft derives a nonnegative correlation gap when either qutrit measurement gives all three outcomes equal probability. The other measurement can be biased. Its most likely outcome determines which of two estimates applies.",
         "file": "manuscript/fairbob.tex"
@@ -1735,6 +1768,7 @@ const MATH = [
       {
         "at": "2026-12-16T16:19:40.346Z",
         "file": "manuscript/main.tex",
+        "milestone": true,
         "headline": "Two families satisfy the correlation bound",
         "text": "The manuscript covers mixtures of two product states and states classical in any qutrit basis. A negative gap for a general state would still overturn the conjecture."
       },
@@ -1888,6 +1922,7 @@ const MATH = [
       },
       {
         "at": "2026-12-16T22:39:42.001Z",
+        "milestone": true,
         "headline": "The plane bound now covers every type",
         "text": "Two additional calculations handle plane types 411 and 413. In a binary W expansion, every plane through the center now has a reported limit of five occurrences, counting both copies of the center.",
         "result": {
@@ -1990,6 +2025,7 @@ const MATH = [
       {
         "at": "2026-12-16T14:38:13.383Z",
         "file": "search/projection.tex",
+        "milestone": true,
         "headline": "A shorter formula must leave Laderman’s span",
         "text": "In any formula with 22 terms or fewer, at most 16 paired matrices can lie in Laderman’s reference span. The restriction applies to each pairing of the three factors."
       },
@@ -2064,14 +2100,15 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-28T01:23:07.310Z",
+        "milestone": true,
         "headline": "Expanding seven- and nine-city cycles",
-        "text": "A route distribution on a contracted graph can expand several uniform cycles of length seven or nine while retaining the four-thirds budget. The proof requires exactly two incidences at each contracted cycle in every outcome and prescribed average counts on its exterior links. The general case remains open.",
+        "text": "The draft expands several uniform cycles of length seven or nine within the four-thirds budget. Each contracted cycle needs exactly two incidences in every sampled route and prescribed average counts on its exterior links.",
         "file": "research/odd-rims.md"
       },
       {
         "at": "2026-12-27T22:03:00.000Z",
         "headline": "Matching edge frequencies can miss a route pattern",
-        "text": "Two ways of sampling tours on four cities use each road equally often, even counting double uses separately. Yet one pattern at a city occurs once in six draws under one rule and never under the other. This limits how we can join tours at the 4/3 budget. The conjecture remains open.",
+        "text": "Two sampling rules use each road equally often on four cities. Yet one local pattern occurs once in six draws under one rule and never under the other. Matching road counts alone misses this difference.",
         "file": "research/boundary.md"
       },
       {
@@ -2104,6 +2141,7 @@ const MATH = [
       {
         "at": "2026-12-15T23:13:59.470Z",
         "file": "manuscript/half.tex",
+        "milestone": true,
         "headline": "Half-integral tours reach excess 18",
         "text": "When every edge weight is a multiple of one half, the draft reaches 18 edges beyond the number of cities."
       },
@@ -2248,6 +2286,7 @@ const MATH = [
       {
         "at": "2026-12-16T14:25:01.406Z",
         "file": "barrier/proof.tex",
+        "milestone": true,
         "headline": "A limit to what three-point tests can prove",
         "text": "The three-point relaxation studied in the note permits a value of 44.7 at every degree. Increasing the degree alone cannot give an upper bound of 43."
       },
@@ -2359,6 +2398,7 @@ const MATH = [
       {
         "at": "2026-12-15T17:59:08.033Z",
         "file": "manuscript/note.tex",
+        "milestone": true,
         "headline": "The upper bound meets the worst-case examples",
         "text": "The manuscript reports a proof of Conjecture 3 across its full parameter range, including examples attaining the bound."
       },
@@ -2446,6 +2486,7 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-17T01:03:54.971Z",
+        "milestone": true,
         "headline": "The reverse search raises the size threshold",
         "text": "The two catalogue checks put a lower bound of 40 vertices on the central snark. Adding the reverse search through torus triangulations raises that bound to 42, or 60 vertices after gluing.",
         "result": {
@@ -2465,6 +2506,7 @@ const MATH = [
       {
         "at": "2026-12-15T23:58:20.261Z",
         "file": "manuscript/main.tex",
+        "milestone": true,
         "headline": "The search narrows to one site on a torus",
         "text": "The manuscript reduces the construction to a marked site on a torus. A known piece can supply the other side of the gluing."
       },
