@@ -20,6 +20,13 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T07:40:40.306Z",
+        "milestone": true,
+        "headline": "A sharp partial-trace inequality for three qutrits",
+        "text": "An exact certificate establishes the three-qutrit case of Mishra and Senthilkumar\u2019s strong first-order conjecture for every complex matrix of rank at most two. It gives two further tests for four copies, where the endpoint remains open.",
+        "file": "endpoint/first-order-three.md"
+      },
+      {
         "at": "2026-12-28T07:13:33.705Z",
         "headline": "A limitation of the four-vector determinant test",
         "text": "For three or more copies and 0.49 \u2264 t \u2264 0.5, the relaxed four-vector test admits negative determinants even with the derivative constraints imposed. It also does so at three copies, where the physical inequality is known to hold.",
