@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T10:28:47.345Z",
+        "headline": "When does the four-copy Werner test vanish for positive matrices?",
+        "text": "For positive semidefinite matrices of rank at most two on four qutrits, the draft gives a sharp bound throughout the Werner interval from t = 0 to t = 1/2. At the endpoint, every nonzero matrix attaining zero has equal nonzero eigenvalues and a spin pair on one or three active sites. The unrestricted case remains open.",
+        "file": "endpoint/positive-four.md"
+      },
+      {
         "at": "2026-12-28T09:47:40.370Z",
         "headline": "A sharp three-site bound on a common plane",
         "text": "When a matrix and its adjoint both map into the same two-dimensional subspace, the three-site Werner bound is sharp throughout the interval from t = 0 to t = 1/2. The proof allows different local dimensions and covers non-Hermitian matrices. It leaves the case of distinct support planes open.",
