@@ -2374,6 +2374,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T14:38:19.768Z",
+        "headline": "Can doubled links always be kept separate?",
+        "text": "An eleven-city family shows why reserving separate outcomes for doubled links can fail. A different construction with 960 connected walks still meets the four-thirds bound throughout the family. The general conjecture remains open.",
+        "file": "research/angle-reserve.md"
+      },
+      {
         "at": "2026-12-28T14:08:54.617Z",
         "headline": "Can neighboring cuts agree on which links they use?",
         "text": "Each edge of a tight-cut tree can have a distribution over link pairs that agrees with its neighbors on shared links. A 15-city example shows why these distributions can still fail to fit together at a branch. The four-thirds bound remains open.",
