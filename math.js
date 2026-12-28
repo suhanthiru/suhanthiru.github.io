@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T15:39:50.123Z",
+        "headline": "How small can the third local eigenvalue be?",
+        "text": "Any four-copy rank-two counterexample must have a smallest eigenvalue above 10\u207b\u00b9\u2079\u2070 at every site on both sides, using trace-one local marginals. At a negative stationary point the bound rises to 10\u207b\u2079\u2074. These small thresholds leave the general endpoint open.",
+        "file": "endpoint/local-margin.md"
+      },
+      {
         "at": "2026-12-28T15:31:45.391Z",
         "headline": "Can one factor concentrate on a single local line?",
         "text": "At a negative four-copy stationary point, at least two sites must retain a positive amount of mass outside every local line. The bound holds even as the negative value approaches zero. Exchanging the factors can change which two sites qualify.",
