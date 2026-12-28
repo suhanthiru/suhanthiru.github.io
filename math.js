@@ -23,6 +23,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T13:42:56.364Z",
+        "headline": "At least 16/17 of the proposed bound across the full interval",
+        "text": "For any number of qutrit copies with at most three unrestricted sites, the proof recovers at least 16/17 of the proposed trace-norm bound from t = 0 through t = 1/2. Each remaining site needs at most two local levels on one side. With four unrestricted sites the sharp bound holds through t = 0.399.",
+        "file": "endpoint/adaptive-interval.md"
+      },
+      {
         "at": "2026-12-28T13:18:40.979Z",
         "headline": "How much weight must the two support planes carry together?",
         "text": "If a stationary four-copy test has value \u2212h after normalization, the two support planes together must carry weight in every local direction at every site. The lower bound scales as the square root of h near zero. Whether a negative stationary point exists remains open.",
