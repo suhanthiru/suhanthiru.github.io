@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T15:00:09.093Z",
+        "headline": "What survives when one local direction is removed?",
+        "text": "A three-copy inequality limits the mixed wedges that can remain at a four-copy stationary point with nonpositive value. When the removed direction carries at most half a unit of joint mass, the bound scales with the square of that mass. It applies after deletion and leaves the general endpoint open.",
+        "file": "endpoint/mixed-wedge.md"
+      },
+      {
         "at": "2026-12-28T14:42:16.691Z",
         "headline": "What does a small three-copy signal tell us?",
         "text": "For a two-dimensional subspace of four qutrits, at least one site has a smallest eigenvalue no larger than 7,710,000 times the signal from the three-copy test. This limits how much weight that site can have outside its best two-dimensional approximation. The Werner endpoint remains open.",
