@@ -20,9 +20,15 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T00:31:22.331Z",
+        "headline": "The four-copy threshold rises to 46.6%",
+        "text": "At \u03b1 = \u22121/2, a nonzero rank-at-most-two test is strictly positive whenever the smaller singular value is at most 46.6% of the larger one. Two exact checks agree on a lower bound of 0.000059 times the larger singular value squared. No restriction on the singular vectors is needed. Larger ratios remain open in general.",
+        "file": "endpoint/ratio-maps.md"
+      },
+      {
         "at": "2026-12-28T00:16:15.439Z",
         "headline": "A four-copy counterexample would need two substantial singular values",
-        "text": "At \u03b1 = \u22121/2, the four-copy test is strictly positive whenever the smaller singular value is at most 43.5% of the larger one, for any nonzero matrix of rank at most two. This works for arbitrary support planes. Ratios above 43.5% remain open in general.",
+        "text": "At \u03b1 = \u22121/2, the four-copy test is strictly positive whenever the smaller singular value is at most 43.5% of the larger one, for any nonzero matrix of rank at most two. This works for arbitrary support planes. A later calculation extends this threshold to 46.6%.",
         "file": "endpoint/ratio.md"
       },
       {
