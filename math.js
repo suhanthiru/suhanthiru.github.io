@@ -27,6 +27,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T21:39:23.241Z",
+        "headline": "How far does the qutrit certificate reach?",
+        "text": "Changing two blocks in the certificate of Faisal raises its parameter from about 0.3438886631 to 0.3438887037. The draft reports undistillability through t = 0.3438887 for every copy count. Independent review is pending. The endpoint at 0.5 remains open for arbitrary copy counts.",
+        "file": "endpoint/qutrit-perturbation.md"
+      },
+      {
         "at": "2026-12-28T21:09:21.800Z",
         "headline": "Does the interval for qutrits have to shrink with more copies?",
         "text": "A new draft proposes an exact minimum on a fixed interval extending about 0.000000000444 above one third. It relies on the qutrit theorem of Faisal and leaves the undistillability threshold unchanged. The proof awaits independent review.",
