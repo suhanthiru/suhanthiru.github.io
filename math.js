@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T01:23:07.311Z",
+        "headline": "Unequal singular values force a positive three-copy test",
+        "text": "For a three-copy qutrit test of rank at most two at \u03b1 = \u22121/2, the value is at least the squared difference of the two singular values divided by 13,000. The proof also gives two additional nonnegative terms. It leaves the proposed sharper coefficient of 1/8 and the general four-copy case open.",
+        "file": "endpoint/defect-bounds.md"
+      },
+      {
         "at": "2026-12-28T00:42:12.931Z",
         "headline": "Two thresholds for four-copy tests",
         "text": "At \u03b1 = \u22121/2, every nonzero test of rank at most two is strictly positive when the smaller singular value is at most 47.3% of the larger one. For stationary points of the normalized test, the bound reaches 54.7%. A negative global minimum would therefore require a ratio above 54.7%. The higher threshold does not apply to arbitrary tests.",
@@ -1972,6 +1978,12 @@ const MATH = [
       "Lean": "lean"
     },
     "updates": [
+      {
+        "at": "2026-12-28T01:23:07.310Z",
+        "headline": "Expanding seven- and nine-city cycles",
+        "text": "A route distribution on a contracted graph can expand several uniform cycles of length seven or nine while retaining the four-thirds budget. The proof requires exactly two incidences at each contracted cycle in every outcome and prescribed average counts on its exterior links. The general case remains open.",
+        "file": "research/odd-rims.md"
+      },
       {
         "at": "2026-12-27T22:03:00.000Z",
         "headline": "Matching edge frequencies can miss a route pattern",
