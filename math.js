@@ -261,6 +261,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T06:21:35.629Z",
+        "headline": "Nearly identical predictions can hide different features",
+        "text": "Across 24 paired starts, AdamW and momentum SGD assigned class probabilities within 0.0000051 of each other. AdamW grouped classmates more tightly in one controlled task and SGD did so in the other. Both the data and width changed between tasks.",
+        "file": "matched-geometry/README.md"
+      },
+      {
         "at": "2026-12-28T05:21:21.227Z",
         "headline": "Predicting which feature survives from the starting weights",
         "text": "A numerical threshold combined with the starting weights predicted whether one hidden unit survived in all 384 controlled AdamW runs. The simpler rule matched 178. The experiment reused 64 seeds across six settings.",
