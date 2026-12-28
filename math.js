@@ -128,6 +128,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T00:46:23.121Z",
+        "headline": "Perfect accuracy, different hidden features",
+        "text": "All 288 controlled AdamW runs classified every training example correctly from the first update. At the two smaller learning rates all 192 final activation patterns matched their targets. At the largest rate none of 96 matched. The starting weights were deliberately structured, so these counts do not predict typical random starts.",
+        "file": "dense/parity-results.md"
+      },
+      {
         "at": "2026-12-27T23:01:35.062Z",
         "headline": "Two examples per class suffice with decay on both layers",
         "text": "The exact-collapse obstruction now covers AdamW with two examples per class when both layers have positive weight decay. It still assumes generic inputs, bounded parameters, vanishing updates and the stated fixed-step optimizer settings. It gives no practical lower bound on how close the features can get.",
