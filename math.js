@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T15:53:35.313Z",
+        "headline": "Why can the correction equations miss entire directions?",
+        "text": "The five-replica calculation leaves at least 1,756 independent directions undetected even after both Euler conditions. This rules out a direct inversion of the proposed correction system. The sign of the four-copy test remains open.",
+        "file": "endpoint/spin-derivatives.md"
+      },
+      {
         "at": "2026-12-28T15:39:50.123Z",
         "headline": "How small can the third local eigenvalue be?",
         "text": "Any four-copy rank-two counterexample must have a smallest eigenvalue above 10\u207b\u00b9\u2079\u2070 at every site on both sides, using trace-one local marginals. At a negative stationary point the bound rises to 10\u207b\u2079\u2074. These small thresholds leave the general endpoint open.",
