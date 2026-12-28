@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T09:47:40.370Z",
+        "headline": "A sharp three-site bound on a common plane",
+        "text": "When a matrix and its adjoint both map into the same two-dimensional subspace, the three-site Werner bound is sharp throughout the interval from t = 0 to t = 1/2. The proof allows different local dimensions and covers non-Hermitian matrices. It leaves the case of distinct support planes open.",
+        "file": "endpoint/tn-plane.md"
+      },
+      {
         "at": "2026-12-28T09:29:17.173Z",
         "headline": "Bounding Werner terms before they cancel",
         "text": "For a product reference, the proof bounds the sum of the individual trace norms in any finite local dimension. A two-site entangled example rules out extending this proof method directly. Whether the inequality itself holds for arbitrary entangled references remains open.",
