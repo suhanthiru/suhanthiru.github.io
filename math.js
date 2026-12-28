@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T08:56:29.253Z",
+        "headline": "Why a two-level correction fails for four copies",
+        "text": "For the four-site W state, a proposed proof cannot work if its correction uses only two local levels. An exact calculation gives a negative value of \u2212183/1820 in the proof test. This leaves open both corrections using the third level and the original entanglement question.",
+        "file": "endpoint/mixed-anchor.md"
+      },
+      {
         "at": "2026-12-28T08:30:22.070Z",
         "headline": "A sharp two-thirds bound for four qutrits",
         "text": "For a rank-two matrix on four qutrits, at most two thirds of its squared norm can sit in terms with exactly one identity factor. Some matrices reach that limit. The bound rules out negative examples when all two-site partial traces vanish and in a larger class with small traces. The general four-copy case remains open.",
