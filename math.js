@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T03:28:02.225Z",
+        "headline": "A phase test for a single candidate matrix",
+        "text": "At any copy count, five quantities computed from one candidate must satisfy a common phase constraint. Averaging data from different candidates can lose that constraint. The test can rule out inconsistent data, but passing it does not settle four-copy positivity.",
+        "file": "endpoint/phase.md"
+      },
+      {
         "at": "2026-12-28T03:13:45.246Z",
         "headline": "How uneven could the local weights be at a first zero?",
         "text": "If a four-copy Werner test becomes negative, the first zero along the parameter path must have three positive local weights at every site. The largest can account for at most 6/11 of the total, and the gap between the two largest cannot exceed twice the smallest. These restrictions leave open whether such a crossing exists.",
