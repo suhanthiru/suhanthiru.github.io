@@ -2307,6 +2307,13 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T11:55:02.445Z",
+        "milestone": true,
+        "headline": "The four-thirds bound for weights in thirds on a tree of tight cuts",
+        "text": "Suppose the cities are leaves of a tree whose internal nodes each have three branches. If every tree cut has total link weight two and every link weight is a multiple of one third, the construction gives 648 walks averaging exactly four thirds of the fractional cost. Shortcutting the cheapest gives a tour within the bound. The general conjecture remains open.",
+        "file": "research/third-weights.md"
+      },
+      {
         "at": "2026-12-28T10:21:06.308Z",
         "headline": "When local choices must depart from the average",
         "text": "On eight cities, a mixture of 27 partial cycle configurations achieves the target average for every link. Forcing each active tree node to choose links in proportion to their fractional weights makes the same target impossible. Two enumerations agreed on all 39 eligible configurations.",
