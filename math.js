@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T02:24:40.670Z",
+        "headline": "An explicit three-copy bound from local dimensions",
+        "text": "Even when the two singular values are equal, a three-copy test at \u03b1 = \u22121/2 must be positive if its range or co-range uses all three dimensions at every site. For a normalized rank-two test, the smallest local eigenvalue on that side divided by 32,914,350 gives a lower bound. The proposed sharp coefficient of 1/8 remains open.",
+        "file": "endpoint/explicit-thickness.md"
+      },
+      {
         "at": "2026-12-28T02:19:00.982Z",
         "headline": "A counterexample must stay a positive distance away",
         "text": "For a negative four-copy test at \u03b1 = \u22121/2, both the range and co-range must stay a uniform positive distance from two families of planes. One family contains a vector that factors across a one-versus-three split. The other uses at most two local dimensions at some site. The proof gives no numerical distance and leaves the general case open.",
