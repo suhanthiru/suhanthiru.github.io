@@ -296,6 +296,12 @@ const MATH = [
     "pdf": "papers/quantum-penrose.pdf",
     "updates": [
       {
+        "at": "2026-12-28T04:51:30.233Z",
+        "headline": "A numerical check of vacuum correlations across a gap",
+        "text": "Two calculations agree at five separations in the flat-space scalar vacuum. Refining the integration grid gives a strip coefficient of about 0.03478. The estimate has no certified error interval and leaves the gravitational inequality open.",
+        "file": "continuum/strip-check.md"
+      },
+      {
         "at": "2026-12-28T01:49:19.259Z",
         "milestone": true,
         "headline": "How much does the lowest angular mode explain?",
