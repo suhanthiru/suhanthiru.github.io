@@ -27,6 +27,18 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T21:09:21.800Z",
+        "headline": "Does the interval for qutrits have to shrink with more copies?",
+        "text": "A new draft proposes an exact minimum on a fixed interval extending about 0.000000000444 above one third. It relies on the qutrit theorem of Faisal and leaves the undistillability threshold unchanged. The proof awaits independent review.",
+        "file": "endpoint/fixed-sharp-interval.md"
+      },
+      {
+        "at": "2026-12-28T21:09:21.745Z",
+        "headline": "Can one interval work in every dimension?",
+        "text": "Assuming the dimension-eight result of Faisal, the draft gives an exact minimum through t = 1/5,000,001 for every copy count. That interval reaches the NPT region only in dimensions above 5,000,001. Independent review is pending.",
+        "file": "endpoint/universal-sharp.md"
+      },
+      {
         "at": "2026-12-28T20:39:11.220Z",
         "headline": "Can a lower bound hold across all copy counts?",
         "text": "Assuming the all-copy theorem of Faisal, a new draft gives a normalized lower bound above 0.00598 for unit inputs at t = 0.34, regardless of copy count. The parameter range stays the same. The general endpoint remains open.",
