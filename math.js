@@ -2124,6 +2124,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T04:21:17.926Z",
+        "headline": "A cycle packing formulation of the four-thirds bound",
+        "text": "The draft turns a fractional tour into rings of positions, one ring per city. The question becomes whether enough simple directed cycles can visit every ring. All 5,832 cycles in two examples passed the checks. A general packing bound remains open.",
+        "file": "research/transversal-cycles.md"
+      },
+      {
         "at": "2026-12-28T01:23:07.310Z",
         "milestone": true,
         "headline": "Expanding seven- and nine-city cycles",
