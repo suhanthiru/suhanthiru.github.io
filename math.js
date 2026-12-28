@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T08:30:22.070Z",
+        "headline": "A sharp two-thirds bound for four qutrits",
+        "text": "For a rank-two matrix on four qutrits, at most two thirds of its squared norm can sit in terms with exactly one identity factor. Some matrices reach that limit. The bound rules out negative examples when all two-site partial traces vanish and in a larger class with small traces. The general four-copy case remains open.",
+        "file": "endpoint/single-four.md"
+      },
+      {
         "at": "2026-12-28T07:40:40.306Z",
         "milestone": true,
         "headline": "A sharp partial-trace inequality for three qutrits",
