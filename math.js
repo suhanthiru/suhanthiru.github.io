@@ -710,6 +710,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T03:22:07.930Z",
+        "headline": "A draft extends the fair split to eleven goods",
+        "text": "Three people can add up item values while the fourth may value combinations, provided extra goods never hurt. All 19 checks passed for the finite part of the eleven-good argument. The written reductions still need review, and the general problem remains open.",
+        "file": "eleven-monotone/README.md"
+      },
+      {
         "at": "2026-12-28T02:21:45.893Z",
         "headline": "Up to ten goods with a more flexible fourth agent",
         "text": "A computer-assisted draft covers up to ten goods when three people value items additively and the fourth can value combinations in any way that never makes extra goods harmful. All 11 offline checks passed. The written reductions still need mathematical review, and the general four-agent question remains open.",
