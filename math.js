@@ -23,6 +23,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T13:16:18.755Z",
+        "headline": "A sharp bound with at most two unrestricted sites",
+        "text": "The trace-norm bound holds for any number of copies when all but at most two sites use at most two local dimensions on one side. The side can change from site to site. Choosing measurement bases from the input lets the proof remove each restricted site in turn.",
+        "file": "endpoint/adaptive-qubit.md"
+      },
+      {
         "at": "2026-12-28T13:05:12.092Z",
         "milestone": true,
         "headline": "The four-copy bound reaches \u03b1 = \u22120.4999999",
