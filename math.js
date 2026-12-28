@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T03:13:45.246Z",
+        "headline": "How uneven could the local weights be at a first zero?",
+        "text": "If a four-copy Werner test becomes negative, the first zero along the parameter path must have three positive local weights at every site. The largest can account for at most 6/11 of the total, and the gap between the two largest cannot exceed twice the smallest. These restrictions leave open whether such a crossing exists.",
+        "file": "endpoint/stationary-slices.md"
+      },
+      {
         "at": "2026-12-28T03:05:12.100Z",
         "headline": "One direction suffices for a four-copy test",
         "text": "If a single local direction gives a three-by-three conditional matrix with a kernel of dimension at least two, the four-copy Werner test cannot be negative. An exact example meets this condition even though every vector in either support plane except zero is entangled across every one-site cut. The unrestricted case remains open.",
