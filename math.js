@@ -27,6 +27,18 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T20:39:11.220Z",
+        "headline": "Can a lower bound hold across all copy counts?",
+        "text": "Assuming the all-copy theorem of Faisal, a new draft gives a normalized lower bound above 0.00598 for unit inputs at t = 0.34, regardless of copy count. The parameter range stays the same. The general endpoint remains open.",
+        "file": "endpoint/grouped-margin.md"
+      },
+      {
+        "at": "2026-12-28T20:39:11.197Z",
+        "headline": "How far does the exact minimum extend beyond one third?",
+        "text": "Two drafts give an interval above t = 1/3 for every finite copy count. The stability estimate widens that interval above 100 copies. Its width still shrinks as the number of copies grows. Both proofs await independent review.",
+        "file": "endpoint/uniform-stability.md"
+      },
+      {
         "at": "2026-12-28T20:09:02.775Z",
         "headline": "Can entangling more copies lower the minimum in Conjecture S1?",
         "text": "A proposed proof gives the exact minimum for every copy count and dimension in the conjecture. A state entangled on just one pair attains it. For qutrits this concerns t = 1/3. The general NPT question at t = 1/2 remains open. The proof awaits independent review.",
