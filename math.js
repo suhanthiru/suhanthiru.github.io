@@ -973,6 +973,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T14:08:54.614Z",
+        "headline": "Can any two recipients leave one good unused?",
+        "text": "Yes, under a condition on the third person. If a feasible pair exists and every complete split lets the omitted person reach their minimum after one deletion, any chosen pair can meet their minima and mutual EFX requirements with exactly one good left over. The four-person allocation remains open.",
+        "file": "research/free_good.md"
+      },
+      {
         "at": "2026-12-28T09:21:03.331Z",
         "headline": "Adding three goods without breaking up old bundles",
         "text": "A matching proof works for any number of people starting with an EFX₀ allocation and nonnegative additive values. Everyone except one person must value each old good at least as much as each new one. The old bundles can change hands, but nobody loses value and the new allocation remains EFX₀.",
@@ -2355,6 +2361,12 @@ const MATH = [
       "Lean": "lean"
     },
     "updates": [
+      {
+        "at": "2026-12-28T14:08:54.617Z",
+        "headline": "Can neighboring cuts agree on which links they use?",
+        "text": "Each edge of a tight-cut tree can have a distribution over link pairs that agrees with its neighbors on shared links. A 15-city example shows why these distributions can still fail to fit together at a branch. The four-thirds bound remains open.",
+        "file": "research/quadratic-pairs.md"
+      },
       {
         "at": "2026-12-28T13:25:16.964Z",
         "headline": "Equal weights can require different probabilities",
