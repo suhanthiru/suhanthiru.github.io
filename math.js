@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T03:36:18.254Z",
+        "headline": "Two determinant tests for four qutrit copies",
+        "text": "At any one site, two nonnegative averages measure different parts of the conditional matrix. If either average vanishes, the four-copy test cannot be negative. At a stationary zero, exchanging the two local inputs gives a further restriction. The case where both averages are positive at every site remains open.",
+        "file": "endpoint/resolved-minors.md"
+      },
+      {
         "at": "2026-12-28T03:28:02.225Z",
         "headline": "A phase test for a single candidate matrix",
         "text": "At any copy count, five quantities computed from one candidate must satisfy a common phase constraint. Averaging data from different candidates can lose that constraint. The test can rule out inconsistent data, but passing it does not settle four-copy positivity.",
