@@ -27,6 +27,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T20:09:02.775Z",
+        "headline": "Can entangling more copies lower the minimum in Conjecture S1?",
+        "text": "A proposed proof gives the exact minimum for every copy count and dimension in the conjecture. A state entangled on just one pair attains it. For qutrits this concerns t = 1/3. The general NPT question at t = 1/2 remains open. The proof awaits independent review.",
+        "file": "endpoint/sharp-ppt-margin.md"
+      },
+      {
         "at": "2026-12-28T19:43:29.972Z",
         "headline": "How does the swap test scale with more sites?",
         "text": "For an antisymmetric pair formed from two orthonormal states on n sites, the draft bounds the chance of exactly one antisymmetric swap outcome below by 2^(2\u2212n), regardless of local dimension. The five-copy application relies on the four-copy draft. The general problem remains open.",
