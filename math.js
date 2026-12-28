@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T09:29:17.173Z",
+        "headline": "Bounding Werner terms before they cancel",
+        "text": "For a product reference, the proof bounds the sum of the individual trace norms in any finite local dimension. A two-site entangled example rules out extending this proof method directly. Whether the inequality itself holds for arbitrary entangled references remains open.",
+        "file": "endpoint/cross-variation.md"
+      },
+      {
         "at": "2026-12-28T09:11:17.496Z",
         "headline": "Combining small Dicke states across many copies",
         "text": "The Werner test is nonnegative whenever either support plane contains a product of the specified three-, four- or five-site Dicke states, with optional single sites and pairs. The other plane is unrestricted. The proof also covers small changes within the two-level space of each Dicke block.",
