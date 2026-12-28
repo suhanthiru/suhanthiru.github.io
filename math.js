@@ -872,7 +872,7 @@ const MATH = [
       {
         "at": "2026-12-28T09:21:03.331Z",
         "headline": "Adding three goods without breaking up old bundles",
-        "text": "A matching proof works for any number of people starting with an EFX allocation and nonnegative additive values. Everyone except one person must value each old good at least as much as each new one. The old bundles can change hands, but nobody loses value and the new allocation remains EFX.",
+        "text": "A matching proof works for any number of people starting with an EFX₀ allocation and nonnegative additive values. Everyone except one person must value each old good at least as much as each new one. The old bundles can change hands, but nobody loses value and the new allocation remains EFX₀.",
         "file": "research/third_matching.md"
       },
       {
