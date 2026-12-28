@@ -205,6 +205,12 @@ const MATH = [
     "pdf": "papers/quantum-penrose.pdf",
     "updates": [
       {
+        "at": "2026-12-28T01:49:19.259Z",
+        "headline": "How much does the lowest angular mode explain?",
+        "text": "The lowest angular mode accounts for about 90.6% of the entropy difference coefficient in an eight-mode scalar calculation. Including all eight raises the estimate from 0.00738 to 0.00815. This comparison keeps the black hole geometry fixed and leaves the full inequality open.",
+        "file": "continuum/partial-waves.md"
+      },
+      {
         "at": "2026-12-28T00:17:39.561Z",
         "headline": "How much does the scattering phase matter?",
         "text": "In a fixed Schwarzschild model, a 384-cell calculation gave an s-wave entropy difference rate of 0.00725, close to the reference estimate of 0.00738. Erasing the translation phase raised the result to 0.01716. This experiment measures a difference between two field states and leaves the absolute entropy needed for the conjecture unresolved.",
