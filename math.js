@@ -20,8 +20,14 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
-        "at": "2026-12-28T05:11:04.323Z",
+        "at": "2026-12-28T05:14:39.944Z",
         "milestone": true,
+        "headline": "Conjecture QC fails for every copy count from 14 onward",
+        "text": "A family of rank-two matrices has positive Werner values tending to zero. Every common plane compression raises the value by more than 1/30 at the chosen scale. Even a fixed multiplicative allowance cannot rescue the conjecture. The Werner endpoint remains open.",
+        "file": "endpoint/compression-family.md"
+      },
+      {
+        "at": "2026-12-28T05:11:04.323Z",
         "headline": "A 32-copy counterexample to Conjecture QC",
         "text": "For one rank-two matrix, every common plane compression at every site increases the Werner value by more than 1/12. This rules out the proposed compression step in general. The original value is positive at 417/2048, so the NPT question remains open.",
         "file": "endpoint/compression-counterexample.md"
