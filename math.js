@@ -2335,6 +2335,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T13:25:16.964Z",
+        "headline": "Equal weights can require different probabilities",
+        "text": "In a 15-city example, links of weight one third cannot all use the same omission probability in the partial-cycle construction. A shared end probability must be at most one sixth, while a central one must be at least one third. The existing four-thirds construction achieves both.",
+        "file": "research/terminal-pivots.md"
+      },
+      {
         "at": "2026-12-28T12:55:07.550Z",
         "headline": "From thirds to continuously varying link weights",
         "text": "The four-thirds construction now allows real weights on a trivalent tree of tight cuts. Each positive weight must be at least one quarter, and at most three links may cross between any two branches at a node. Four links of weight one quarter in the same angle remain outside this proof.",
