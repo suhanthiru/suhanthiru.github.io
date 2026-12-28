@@ -809,6 +809,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T05:52:14.294Z",
+        "headline": "An offer condition for any number of goods",
+        "text": "For four additive valuations with positive values and no ties, the draft gives a sufficient condition for a fair split. One chooser must value their best complete offer at least as highly as every offer leaving nine or more goods outside it.",
+        "file": "offer-bound/README.md"
+      },
+      {
         "at": "2026-12-28T03:22:07.930Z",
         "milestone": true,
         "headline": "A draft extends the fair split to eleven goods",
