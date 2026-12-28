@@ -2192,6 +2192,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T06:53:25.274Z",
+        "headline": "A two-terminal test for the four-thirds bound",
+        "text": "The draft shows how a violation of a local cost inequality would produce a finite counterexample by joining copies of a graph in a loop. Seven examples checked the construction, including two where a cut needed repair. None violated the bound.",
+        "file": "research/terminal-fragments.md"
+      },
+      {
         "at": "2026-12-28T04:21:17.926Z",
         "headline": "A cycle packing formulation of the four-thirds bound",
         "text": "The draft turns a fractional tour into rings of positions, one ring per city. The question becomes whether enough simple directed cycles can visit every ring. All 5,832 cycles in two examples passed the checks. A general packing bound remains open.",
