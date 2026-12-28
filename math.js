@@ -870,6 +870,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T09:21:03.331Z",
+        "headline": "Adding three goods without breaking up old bundles",
+        "text": "A matching proof works for any number of people starting with an EFX allocation and nonnegative additive values. Everyone except one person must value each old good at least as much as each new one. The old bundles can change hands, but nobody loses value and the new allocation remains EFX.",
+        "file": "research/third_matching.md"
+      },
+      {
         "at": "2026-12-28T08:51:02.526Z",
         "headline": "When fewer choices make a fair split easier to repair",
         "text": "In a twelve-good example, ten starting partitions each leave three choices for the fourth person. Keeping any two bundles fixed fails in all 39,576 assignments. From a different partition with just two choices, moving one good makes a fair split possible.",
