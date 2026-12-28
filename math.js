@@ -1027,6 +1027,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T16:09:18.605Z",
+        "headline": "Can one split work whichever bundle the fourth person takes?",
+        "text": "With a pair of goods set aside, two examples show that no single split of the other nine or ten goods works for every choice. This rules out a proposed shortcut. A fair allocation may still exist if the pair can be split.",
+        "file": "prescribed-choice/README.md"
+      },
+      {
         "at": "2026-12-28T14:08:54.614Z",
         "headline": "Can any two recipients leave one good unused?",
         "text": "Yes, under a condition on the third person. If a feasible pair exists and every complete split lets the omitted person reach their minimum after one deletion, any chosen pair can meet their minima and mutual EFX requirements with exactly one good left over. The four-person allocation remains open.",
