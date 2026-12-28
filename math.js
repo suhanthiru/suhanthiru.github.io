@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T03:05:12.100Z",
+        "headline": "One direction suffices for a four-copy test",
+        "text": "If a single local direction gives a three-by-three conditional matrix with a kernel of dimension at least two, the four-copy Werner test cannot be negative. An exact example meets this condition even though every vector in either support plane except zero is entangled across every one-site cut. The unrestricted case remains open.",
+        "file": "endpoint/two-row.md"
+      },
+      {
         "at": "2026-12-28T02:30:16.532Z",
         "headline": "When can a plane be described by qubits and a shared spectator?",
         "text": "A test using three replicas vanishes exactly when a two-dimensional subspace uses at most two local dimensions per active site and shares a common state on the remaining sites. Its lower bound depends on the number of sites but is uniform in their dimensions. Whether every four-copy Werner zero passes this test remains open.",
