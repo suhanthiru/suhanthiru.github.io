@@ -20,6 +20,13 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T05:11:04.323Z",
+        "milestone": true,
+        "headline": "A 32-copy counterexample to Conjecture QC",
+        "text": "For one rank-two matrix, every common plane compression at every site increases the Werner value by more than 1/12. This rules out the proposed compression step in general. The original value is positive at 417/2048, so the NPT question remains open.",
+        "file": "endpoint/compression-counterexample.md"
+      },
+      {
         "at": "2026-12-28T04:53:57.187Z",
         "headline": "Two negative directions are necessary at every site",
         "text": "A negative four-copy test would require at least two negative eigenvalues in the antisymmetric part of each local test matrix. An exact example has two at one site, yet the full test gives a positive value of 3/16.",
