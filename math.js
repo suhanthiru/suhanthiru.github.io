@@ -310,6 +310,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T09:52:06.109Z",
+        "headline": "How long can a ReLU stay inactive?",
+        "text": "At step 10,000, all 105 tracked activations had opened in one run and none had opened in the other. The runs started with identical weights and differed in how close same-class inputs were to orthogonal. The last activation in the slower run opened at step 72,678.",
+        "file": "dense/timing/opening-times.md"
+      },
+      {
         "at": "2026-12-28T06:21:35.629Z",
         "headline": "Nearly identical predictions can hide different features",
         "text": "Across 24 paired starts, AdamW and momentum SGD assigned class probabilities within 0.0000051 of each other. AdamW grouped classmates more tightly in one controlled task and SGD did so in the other. Both the data and width changed between tasks.",
