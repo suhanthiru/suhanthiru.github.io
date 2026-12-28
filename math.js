@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T15:06:32.552Z",
+        "headline": "Can one site carry almost all the weight?",
+        "text": "For a four-copy counterexample, at least two sites on each side must have determinant weights above 1/54,000. The proof uses three-copy nonnegativity. The same approach extends to more copies if nonnegativity holds for one fewer copy.",
+        "file": "endpoint/dominant-site.md"
+      },
+      {
         "at": "2026-12-28T15:00:09.093Z",
         "headline": "What survives when one local direction is removed?",
         "text": "A three-copy inequality limits the mixed wedges that can remain at a four-copy stationary point with nonpositive value. When the removed direction carries at most half a unit of joint mass, the bound scales with the square of that mass. It applies after deletion and leaves the general endpoint open.",
