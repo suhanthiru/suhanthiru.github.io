@@ -839,6 +839,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T07:25:11.908Z",
+        "headline": "A necessary three-good offer in the twelve-good case",
+        "text": "After breaking ties, any twelve-good counterexample would need a chooser who prefers an incomplete three-good offer to every complete offer. For that same chooser, no two-good offer could do better than the best complete one.",
+        "file": "twelve-triple/README.md"
+      },
+      {
         "at": "2026-12-28T05:52:14.294Z",
         "headline": "An offer condition for any number of goods",
         "text": "For four additive valuations with positive values and no ties, the draft gives a sufficient condition for a fair split. One chooser must value their best complete offer at least as highly as every offer leaving nine or more goods outside it.",
