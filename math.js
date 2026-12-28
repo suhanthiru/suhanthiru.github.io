@@ -328,6 +328,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T11:21:04.028Z",
+        "headline": "A tiny neuron can recover a million updates later",
+        "text": "One neuron had a weight norm below 10\u207b\u2075\u00b2 after 800,000 AdamW updates. It passed 0.15 at update 2,116,465. The experiment tracked four selected neurons, so it leaves open how often this happens.",
+        "file": "dense/returns/late-returns.md"
+      },
+      {
         "at": "2026-12-28T10:51:02.921Z",
         "headline": "What can four identical AdamW responses tell us?",
         "text": "For one coordinate with a known nonconstant gradient pattern and positive second-moment memory, four identical normalized responses leave at most four possible gradient scales. With three observations, every positive scale can fit one example. This tests a condition for settling into a fixed state.",
