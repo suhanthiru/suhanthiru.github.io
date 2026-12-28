@@ -316,6 +316,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T10:51:02.921Z",
+        "headline": "What can four identical AdamW responses tell us?",
+        "text": "For one coordinate with a known nonconstant gradient pattern and positive second-moment memory, four identical normalized responses leave at most four possible gradient scales. With three observations, every positive scale can fit one example. This tests a condition for settling into a fixed state.",
+        "file": "dense/response/four-responses.md"
+      },
+      {
         "at": "2026-12-28T09:52:06.109Z",
         "headline": "How long can a ReLU stay inactive?",
         "text": "At step 10,000, all 105 tracked activations had opened in one run and none had opened in the other. The runs started with identical weights and differed in how close same-class inputs were to orthogonal. The last activation in the slower run opened at step 72,678.",
