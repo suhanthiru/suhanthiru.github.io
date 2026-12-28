@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T15:31:45.391Z",
+        "headline": "Can one factor concentrate on a single local line?",
+        "text": "At a negative four-copy stationary point, at least two sites must retain a positive amount of mass outside every local line. The bound holds even as the negative value approaches zero. Exchanging the factors can change which two sites qualify.",
+        "file": "endpoint/common-factor.md"
+      },
+      {
         "at": "2026-12-28T15:06:32.552Z",
         "headline": "Can one site carry almost all the weight?",
         "text": "For a four-copy counterexample, at least two sites on each side must have determinant weights above 1/54,000. The proof uses three-copy nonnegativity. The same approach extends to more copies if nonnegativity holds for one fewer copy.",
