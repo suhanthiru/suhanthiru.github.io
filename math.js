@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T18:58:48.180Z",
+        "headline": "How far can the harmonic tests go?",
+        "text": "The spectral test passes through degree 313 for 10 sites and 198,986 for 20 sites. The guaranteed range grows exponentially with the number of sites. At any fixed size, infinitely many degrees remain unchecked.",
+        "file": "endpoint/harmonic-paths.md"
+      },
+      {
         "at": "2026-12-28T17:41:44.556Z",
         "headline": "Do the spin derivatives account for every missing direction?",
         "text": "One more independent direction satisfies all five matrix tests and the auxiliary equations. This raises the kernel lower bound to 2,327 and reduces the rank ceiling to 25,237. The extra direction is a signed operator and gives no physical counterexample.",
