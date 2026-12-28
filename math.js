@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T11:03:49.693Z",
+        "headline": "How far apart must the two support planes be?",
+        "text": "At a negative stationary point of the four-copy test, if the smaller singular value is at most three quarters of the larger one, the largest principal angle between the support planes must exceed 3.06 degrees. Whether any such negative point exists remains open.",
+        "file": "endpoint/plane-separation.md"
+      },
+      {
         "at": "2026-12-28T10:44:31.860Z",
         "headline": "A sharp four-copy bound on a common plane",
         "text": "The bound now covers every complex matrix on four qutrits whose range and adjoint range lie in the same two-dimensional subspace. The draft gives the exact minimum at each singular spectrum as the plane varies and classifies all endpoint zeros in this class. Distinct support planes remain open.",
