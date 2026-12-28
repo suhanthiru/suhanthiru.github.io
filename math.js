@@ -2322,6 +2322,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T12:55:07.550Z",
+        "headline": "From thirds to continuously varying link weights",
+        "text": "The four-thirds construction now allows real weights on a trivalent tree of tight cuts. Each positive weight must be at least one quarter, and at most three links may cross between any two branches at a node. Four links of weight one quarter in the same angle remain outside this proof.",
+        "file": "research/real-triples.md"
+      },
+      {
         "at": "2026-12-28T11:55:02.445Z",
         "milestone": true,
         "headline": "The four-thirds bound for weights in thirds on a tree of tight cuts",
