@@ -4,13 +4,15 @@ const MATH = [
     "title": "Can Four Copies Unlock Qutrit Entanglement?",
     "folder": "npt-bound-entanglement",
     "field": "Quantum information",
-    "formula": "α ≥ −0.499999999",
+    "formula": "α = −1/2 · Draft",
     "question": "At α = −1/2, can four copies of a qutrit Werner state yield usable entanglement, or is every allowed distillation test nonnegative?",
     "history": "Exact certificates settle the qutrit threshold for one, two and three copies. Tomar’s published four-copy certificate reaches α = −0.4979. Faisal’s independent existence result concerns a different question from this specific endpoint.",
-    "goal": "Extend the certified four-copy interval and identify classes of support planes that cannot witness distillation at the endpoint.",
+    "goal": "Check the four-copy proof and determine whether nonnegativity persists for any number of copies.",
     "impact": "Resolving this endpoint would pin down how much having several copies helps convert a noisy quantum resource into usable entanglement. A proof covering every copy count would explain why this particular state remains locked even with arbitrarily many copies.",
     "sources": {
-      "Latest bound": "endpoint/sharp-five.md",
+      "Replay report": "endpoint/four-replay-report.md",
+      "Proof draft": "endpoint/four-endpoint.md",
+      "Previous bound": "endpoint/sharp-five.md",
       "Split arithmetic": "endpoint/split-arithmetic.md",
       "Two additional tests": "endpoint/two-extra-cuts.md",
       "Four-copy bound": "endpoint/five-replica-bound.md",
@@ -24,6 +26,12 @@ const MATH = [
     "mainPaper": "note.pdf",
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
+      {
+        "at": "2026-12-28T19:13:10.224Z",
+        "headline": "Has the four-copy endpoint been reached?",
+        "text": "A computer-assisted proof draft for four qutrit copies at \u03b1 = \u22121/2 passed a fresh replay by the same project. The residual exceeded the initial target but fit a revised bound derived from the exact Euler norm. Outside review is pending. The arbitrary-copy question remains open.",
+        "file": "endpoint/four-replay-report.md"
+      },
       {
         "at": "2026-12-28T18:58:48.180Z",
         "headline": "How far can the harmonic tests go?",
@@ -419,7 +427,7 @@ const MATH = [
     "result": {
       "status": "partial",
       "title": "Can Four Copies Unlock Qutrit Entanglement?",
-      "summary": "The four-copy test is nonnegative for qutrit Werner states with −0.499999999 ≤ α ≤ 1. The endpoint α = −1/2 remains open.",
+      "summary": "A proof draft proposes nonnegativity at α = −1/2 for four qutrit copies. A same-project replay passed under stated floating-point assumptions. Outside review is pending, and arbitrary copy counts remain open.",
       "verification": "The replay checks 18 input files, integer inequalities and matrix bounds under the stated binary64 arithmetic assumptions.",
       "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
       "issued": "2026",
