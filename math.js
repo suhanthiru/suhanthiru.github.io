@@ -175,6 +175,12 @@ const MATH = [
     "pdf": "papers/quantum-penrose.pdf",
     "updates": [
       {
+        "at": "2026-12-28T00:17:39.561Z",
+        "headline": "How much does the scattering phase matter?",
+        "text": "In a fixed Schwarzschild model, a 384-cell calculation gave an s-wave entropy difference rate of 0.00725, close to the reference estimate of 0.00738. Erasing the translation phase raised the result to 0.01716. This experiment measures a difference between two field states and leaves the absolute entropy needed for the conjecture unresolved.",
+        "file": "continuum/rate-check.md"
+      },
+      {
         "at": "2026-12-27T21:00:45.511Z",
         "headline": "Fixed-mass packet model reproduced",
         "text": "In a finite geometric-optics model, correlating two infalling fields at fixed mean energy increases the gap in the proposed mass bound by their mutual information. The four-dimensional conjecture remains open.",
