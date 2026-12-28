@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T11:14:21.948Z",
+        "headline": "An orthogonal pair suffices for the full Werner minimum",
+        "text": "For any number of copies, the search can impose one constraint such as orthogonality without changing the minimum. For four qutrits each candidate pair gives a 161 by 161 Hermitian matrix. The pairs still vary continuously, and the sign of the minimum remains open.",
+        "file": "endpoint/anchor-conic.md"
+      },
+      {
         "at": "2026-12-28T11:03:49.693Z",
         "headline": "How far apart must the two support planes be?",
         "text": "At a negative stationary point of the four-copy test, if the smaller singular value is at most three quarters of the larger one, the largest principal angle between the support planes must exceed 3.06 degrees. Whether any such negative point exists remains open.",
