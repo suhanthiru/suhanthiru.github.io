@@ -20,10 +20,10 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
-        "at": "2026-12-28T10:28:47.345Z",
-        "headline": "When does the four-copy Werner test vanish for positive matrices?",
-        "text": "For positive semidefinite matrices of rank at most two on four qutrits, the draft gives a sharp bound throughout the Werner interval from t = 0 to t = 1/2. At the endpoint, every nonzero matrix attaining zero has equal nonzero eigenvalues and a spin pair on one or three active sites. The unrestricted case remains open.",
-        "file": "endpoint/positive-four.md"
+        "at": "2026-12-28T10:44:31.860Z",
+        "headline": "A sharp four-copy bound on a common plane",
+        "text": "The bound now covers every complex matrix on four qutrits whose range and adjoint range lie in the same two-dimensional subspace. The draft gives the exact minimum at each singular spectrum as the plane varies and classifies all endpoint zeros in this class. Distinct support planes remain open.",
+        "file": "endpoint/tn-four-plane.md"
       },
       {
         "at": "2026-12-28T09:47:40.370Z",
