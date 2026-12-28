@@ -23,6 +23,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T13:18:40.979Z",
+        "headline": "How much weight must the two support planes carry together?",
+        "text": "If a stationary four-copy test has value \u2212h after normalization, the two support planes together must carry weight in every local direction at every site. The lower bound scales as the square root of h near zero. Whether a negative stationary point exists remains open.",
+        "file": "endpoint/joint-floor.md"
+      },
+      {
         "at": "2026-12-28T13:16:18.755Z",
         "headline": "A sharp bound with at most two unrestricted sites",
         "text": "The trace-norm bound holds for any number of copies when all but at most two sites use at most two local dimensions on one side. The side can change from site to site. Choosing measurement bases from the input lets the proof remove each restricted site in turn.",
