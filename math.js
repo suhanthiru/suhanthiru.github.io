@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T00:05:16.563Z",
+        "headline": "Which three-copy tests land exactly at zero?",
+        "text": "At \u03b1 = \u22121/2, the computer-assisted proof classifies all nonzero three-copy qutrit tests of rank at most two that give exactly zero. Each has two equal nonzero singular values. The classification extends to four-copy zeros when either side contains a vector that factors across a one-versus-three split. The unrestricted four-copy question remains open.",
+        "file": "endpoint/zeros-three.md"
+      },
+      {
         "at": "2026-12-27T23:30:30.972Z",
         "headline": "A single factored vector rules out a negative test",
         "text": "At \u03b1 = \u22121/2, a four-copy counterexample would need every nonzero vector in both its range and co-range to be entangled across every one-versus-three split. Even one vector that factors across one such split rules it out. The remaining case is open.",
