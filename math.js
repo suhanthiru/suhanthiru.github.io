@@ -204,6 +204,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T03:52:47.469Z",
+        "headline": "Regular gate visits after training errors disappear",
+        "text": "In 12 deliberately initialized AdamW runs, a gate reopened every 2,606 to 4,364 updates, with a fixed interval in each run. It stayed closed in the other 12 AdamW runs and all 24 momentum SGD runs during the same observation window.",
+        "file": "gate-memory/README.md"
+      },
+      {
         "at": "2026-12-28T02:51:19.294Z",
         "headline": "Which gates keep switching after training errors disappear?",
         "text": "In 92 paired settings, 676 AdamW units briefly activated on an example from another class. No momentum SGD units did. Two rules predicted the same outcomes, leaving the switching threshold unresolved.",
