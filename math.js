@@ -2410,6 +2410,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T15:40:16.757Z",
+        "headline": "Can one walk distribution control many groups of roads?",
+        "text": "A construction replaces each city with smaller sites so that nested groups of roads can be tracked together. If the expanded graph admits a balanced distribution, every prescribed group of weight one has odd total multiplicity with probability two-thirds. Existence remains open.",
+        "file": "research/incidence-groups.md"
+      },
+      {
         "at": "2026-12-28T14:38:19.768Z",
         "headline": "Can doubled links always be kept separate?",
         "text": "An eleven-city family shows why reserving separate outcomes for doubled links can fail. A different construction with 960 connected walks still meets the four-thirds bound throughout the family. The general conjecture remains open.",
