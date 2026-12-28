@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T05:28:43.162Z",
+        "headline": "One symmetric side suffices for a reduction",
+        "text": "If every vector in the range is unchanged by permuting the copies, projecting the other side onto the symmetric subspace cannot increase the Werner value. At rank at most two, it decreases strictly unless that side was already symmetric.",
+        "file": "endpoint/symmetric-split.md"
+      },
+      {
         "at": "2026-12-28T05:14:39.944Z",
         "milestone": true,
         "headline": "Conjecture QC fails for every copy count from 14 onward",
