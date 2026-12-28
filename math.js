@@ -170,6 +170,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T02:51:19.294Z",
+        "headline": "Which gates keep switching after training errors disappear?",
+        "text": "Across 92 paired settings, 676 AdamW units briefly activated on an example from another class. The corresponding momentum SGD count was zero. Two different rules predicted the same outcomes on this grid, so the experiment leaves the switching threshold unresolved.",
+        "file": "wide-gates/README.md"
+      },
+      {
         "at": "2026-12-28T00:46:23.121Z",
         "headline": "Perfect accuracy, different hidden features",
         "text": "All 288 controlled AdamW runs classified every training example correctly from the first update. At the two smaller learning rates all 192 final activation patterns matched their targets. At the largest rate none of 96 matched. The starting weights were deliberately structured, so these counts do not predict typical random starts.",
