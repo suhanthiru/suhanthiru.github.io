@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T14:42:16.691Z",
+        "headline": "What does a small three-copy signal tell us?",
+        "text": "For a two-dimensional subspace of four qutrits, at least one site has a smallest eigenvalue no larger than 7,710,000 times the signal from the three-copy test. This limits how much weight that site can have outside its best two-dimensional approximation. The Werner endpoint remains open.",
+        "file": "endpoint/variation.md"
+      },
+      {
         "at": "2026-12-28T14:30:31.369Z",
         "headline": "How often does exactly one swap give an antisymmetric outcome?",
         "text": "For four qutrits, the probability is at least 25/72 when the two copies form the antisymmetric state of any two-dimensional subspace. The proof works for any number of sites and gives a sharp bound for qubits. The Werner endpoint remains open.",
