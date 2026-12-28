@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T17:41:44.556Z",
+        "headline": "Do the spin derivatives account for every missing direction?",
+        "text": "One more independent direction satisfies all five matrix tests and the auxiliary equations. This raises the kernel lower bound to 2,327 and reduces the rank ceiling to 25,237. The extra direction is a signed operator and gives no physical counterexample.",
+        "file": "endpoint/physical-kernel.md"
+      },
+      {
         "at": "2026-12-28T16:54:28.769Z",
         "headline": "How many independent constraints can the remaining equations impose?",
         "text": "The first of five matrix tests leaves 27,564 coordinates. At least 2,326 independent directions satisfy all the equations, so the remaining constraints have rank at most 25,238. Whether they reach this upper bound is open.",
