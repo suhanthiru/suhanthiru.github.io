@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T14:30:31.369Z",
+        "headline": "How often does exactly one swap give an antisymmetric outcome?",
+        "text": "For four qutrits, the probability is at least 25/72 when the two copies form the antisymmetric state of any two-dimensional subspace. The proof works for any number of sites and gives a sharp bound for qubits. The Werner endpoint remains open.",
+        "file": "endpoint/single-swap.md"
+      },
+      {
         "at": "2026-12-28T14:13:45.787Z",
         "headline": "How much farther from a known zero does the guarantee hold?",
         "text": "The certified radius around every normalized spin-wedge zero grew from 1/6,100,000 to 1/6,000 in Frobenius distance. The four-copy test stays nonnegative throughout these neighborhoods for normalized matrices of rank at most two. Outside them, the endpoint remains open.",
