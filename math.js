@@ -2271,6 +2271,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T10:21:06.308Z",
+        "headline": "When local choices must depart from the average",
+        "text": "On eight cities, a mixture of 27 partial cycle configurations achieves the target average for every link. Forcing each active tree node to choose links in proportion to their fractional weights makes the same target impossible. Two enumerations agreed on all 39 eligible configurations.",
+        "file": "research/local-angles.md"
+      },
+      {
         "at": "2026-12-28T08:21:20.766Z",
         "headline": "When keeping a cycle cover costs too much",
         "text": "On a 999-city example, three walks each meet the four-thirds target. Every walk that retains a spanning collection of disjoint cycles after expansion costs more, even if doubled edges count as cycles. This rules out a construction strategy and leaves the general conjecture open.",
