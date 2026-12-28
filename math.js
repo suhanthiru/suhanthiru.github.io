@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T07:13:33.705Z",
+        "headline": "A limitation of the four-vector determinant test",
+        "text": "For three or more copies and 0.49 \u2264 t \u2264 0.5, the relaxed four-vector test admits negative determinants even with the derivative constraints imposed. It also does so at three copies, where the physical inequality is known to hold.",
+        "file": "endpoint/determinant-obstruction.md"
+      },
+      {
         "at": "2026-12-28T06:55:49.245Z",
         "headline": "An exact four-copy minimum through 0.399",
         "text": "For four qutrit copies, the draft gives the exact minimum over normalized complex tests of rank at most two for 0 \u2264 t \u2264 0.399, where t = \u2212\u03b1. This sharper statement requires no symmetry. The endpoint at t = 0.5 remains open.",
