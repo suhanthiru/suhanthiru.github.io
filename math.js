@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T03:46:55.746Z",
+        "headline": "A tighter exchange bound at a stationary zero",
+        "text": "At a stationary zero for four copies, the upper bound on the exchange ratio v/P falls from 1/6 to 1/9 when P is positive. Two further inequalities link the same exchange term to the conditional determinants.",
+        "file": "endpoint/exchange.md"
+      },
+      {
         "at": "2026-12-28T03:36:18.254Z",
         "headline": "Two determinant tests for four qutrit copies",
         "text": "The draft separates the four-copy test into two averages of determinants at a chosen site. If either average is zero, the test cannot be negative. At a stationary zero, exchanging the two inputs gives a further bound.",
