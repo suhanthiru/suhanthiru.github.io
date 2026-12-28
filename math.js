@@ -431,6 +431,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T16:40:02.593Z",
+        "headline": "Can perfect accuracy hide a shrinking margin?",
+        "text": "Shortening one input by 4% reduced its final margin from 0.0594 to about 1.84 \u00d7 10\u207b\u00b9\u00b3. Both runs classified all six examples correctly from update 4 through 40,000. This comparison uses one shared initialization.",
+        "file": "dense/matched-length.md"
+      },
+      {
         "at": "2026-12-28T15:10:01.405Z",
         "headline": "Can rounding make a network look as if it learned?",
         "text": "Two of 91 apparent successes in 512 fixed starts came from rounding. In exact arithmetic, both runs permanently lose a class after one step. The two classification tables agree on 89 fits without momentum.",
