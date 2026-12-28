@@ -25,6 +25,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T16:35:03.065Z",
+        "headline": "How many more directions do spectator sites reveal?",
+        "text": "Including sites outside the active spin system adds at least 570 independent directions that the correction equations miss. This raises the lower bound from 1,756 to 2,326. The calculation leaves the sign of the four-copy test open.",
+        "file": "endpoint/spectator-derivatives.md"
+      },
+      {
         "at": "2026-12-28T15:53:35.313Z",
         "headline": "Why can the correction equations miss entire directions?",
         "text": "The five-replica calculation leaves at least 1,756 independent directions undetected even after both Euler conditions. This rules out a direct inversion of the proposed correction system. The sign of the four-copy test remains open.",
