@@ -27,6 +27,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T19:26:22.310Z",
+        "headline": "Which five-copy cases can the four-copy draft rule out?",
+        "text": "If the four-copy proof holds, a five-copy counterexample must stay a positive distance from every case where either side uses only two levels at one site. The argument gives no numerical radius. The unrestricted five-copy case remains open.",
+        "file": "endpoint/common-plane-gap.md"
+      },
+      {
         "at": "2026-12-28T19:13:10.224Z",
         "headline": "Has the four-copy endpoint been reached?",
         "text": "A computer-assisted proof draft for four qutrit copies at \u03b1 = \u22121/2 passed a fresh replay by the same project. The residual exceeded the initial target but fit a revised bound derived from the exact Euler norm. Outside review is pending. The arbitrary-copy question remains open.",
