@@ -4,7 +4,7 @@ const MATH = [
     "title": "Can Four Copies Unlock Qutrit Entanglement?",
     "folder": "npt-bound-entanglement",
     "field": "Quantum information",
-    "formula": "α ≥ −0.4979122768",
+    "formula": "α ≥ −0.497912279097",
     "question": "At α = −1/2, can four copies of a qutrit Werner state yield usable entanglement, or is every allowed distillation test nonnegative?",
     "history": "Exact certificates settle the qutrit threshold for one, two and three copies. Tomar’s published four-copy certificate reaches α = −0.4979. Faisal’s independent existence result concerns a different question from this specific endpoint.",
     "goal": "Extend the certified four-copy interval and identify classes of support planes that cannot witness distillation at the endpoint.",
@@ -19,6 +19,12 @@ const MATH = [
     "mainPaper": "note.pdf",
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
+      {
+        "at": "2026-12-28T11:25:00.702Z",
+        "headline": "A small extension of the four-copy interval",
+        "text": "Combining two exact bounds extends the certified interval to \u03b1 \u2265 \u22120.497912279097 for all four-copy qutrit tests. The gain is about 2.29 billionths. One trillionth farther, these two bounds alone no longer suffice. The endpoint at \u03b1 = \u22121/2 remains open.",
+        "file": "endpoint/sector-extension.md"
+      },
       {
         "at": "2026-12-28T11:14:21.948Z",
         "headline": "An orthogonal pair suffices for the full Werner minimum",
@@ -288,7 +294,7 @@ const MATH = [
           "status": "partial",
           "title": "A four-copy bound for qutrit Werner states",
           "summary": "An exact certificate gives four-copy undistillability for qutrit Werner states at α ≥ −0.4979122768. At α = −1/2, a separate proof covers support planes containing a product over disjoint pairs and single sites for any number of copies. The unrestricted four-copy endpoint remains open in this work.",
-          "verification": "Replayed both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
+          "verification": "Replayed the sector combination, the one-identity bound, both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
           "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
           "issued": "2026",
           "at": "2026-12-27T21:17:53.974Z"
@@ -298,8 +304,8 @@ const MATH = [
     "result": {
       "status": "partial",
       "title": "Can Four Copies Unlock Qutrit Entanglement?",
-      "summary": "An exact certificate extends the four-copy undistillability interval for qutrit Werner states to α ≥ −0.4979122768. A separate argument covers restricted witness families at the still-open four-copy endpoint.",
-      "verification": "Replayed both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
+      "summary": "An exact certificate extends the four-copy undistillability interval for qutrit Werner states to α ≥ −0.497912279097. A separate argument covers restricted witness families at the still-open four-copy endpoint.",
+      "verification": "Replayed the sector combination, the one-identity bound, both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
       "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
       "issued": "2026",
       "at": "2026-12-27T21:17:53.974Z"
