@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T00:16:15.439Z",
+        "headline": "A four-copy counterexample would need two substantial singular values",
+        "text": "At \u03b1 = \u22121/2, the four-copy test is strictly positive whenever the smaller singular value is at most 43.5% of the larger one, for any nonzero matrix of rank at most two. This works for arbitrary support planes. Ratios above 43.5% remain open in general.",
+        "file": "endpoint/ratio.md"
+      },
+      {
         "at": "2026-12-28T00:13:19.154Z",
         "headline": "How far above zero must a three-copy test be?",
         "text": "For a rank-two three-copy test normalized to unit Frobenius norm, the value at \u03b1 = \u22121/2 is at least 1/2150 times the larger of two alternating projection weights, one for each side. The bound can vanish even for a positive test. It does not settle four copies.",
