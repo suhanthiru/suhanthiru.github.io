@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T01:44:47.963Z",
+        "headline": "A four-copy test that works even with full local rank",
+        "text": "A new sufficient condition checks two rank-one terms separately and guarantees a nonnegative result for every complex combination. An exact example passes even though every nonzero vector on either side has Schmidt rank three across all four one-versus-three splits. The condition does not cover all four-copy tests.",
+        "file": "endpoint/dyad-shapes.md"
+      },
+      {
         "at": "2026-12-28T01:23:07.311Z",
         "headline": "Unequal singular values force a positive three-copy test",
         "text": "For a three-copy qutrit test of rank at most two at \u03b1 = \u22121/2, the value is at least the squared difference of the two singular values divided by 13,000. The proof also gives two additional nonnegative terms. It leaves the proposed sharper coefficient of 1/8 and the general four-copy case open.",
