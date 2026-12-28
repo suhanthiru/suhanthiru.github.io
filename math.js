@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T09:11:17.496Z",
+        "headline": "Combining small Dicke states across many copies",
+        "text": "The Werner test is nonnegative whenever either support plane contains a product of the specified three-, four- or five-site Dicke states, with optional single sites and pairs. The other plane is unrestricted. The proof also covers small changes within the two-level space of each Dicke block.",
+        "file": "endpoint/dicke-reference.md"
+      },
+      {
         "at": "2026-12-28T08:56:29.253Z",
         "headline": "Why a two-level correction fails for four copies",
         "text": "For the four-site W state, a proposed proof cannot work if its correction uses only two local levels. An exact calculation gives a negative value of \u2212183/1820 in the proof test. This leaves open both corrections using the third level and the original entanglement question.",
