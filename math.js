@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T04:53:57.187Z",
+        "headline": "Two negative directions are necessary at every site",
+        "text": "A negative four-copy test would require at least two negative eigenvalues in the antisymmetric part of each local test matrix. An exact example has two at one site, yet the full test gives a positive value of 3/16.",
+        "file": "endpoint/marginal-spectrum.md"
+      },
+      {
         "at": "2026-12-28T04:16:32.448Z",
         "headline": "Why the two-copy argument cannot simply be repeated",
         "text": "An auxiliary operator matches the Werner pair\u2019s marginals and passes the plane tests. Combining it with two Werner copies still gives a negative test value of \u2212125/292. This example uses different operators, so the identical-copy question remains open.",
