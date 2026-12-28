@@ -20,6 +20,18 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T02:07:55.388Z",
+        "headline": "A stronger lower bound for three copies",
+        "text": "For three qutrit copies at α = −1/2, every test of rank at most two has value at least 2/17 times the squared difference between the two singular values. This improves the earlier coefficient of 1/13,000 to about 94.1% of the proposed sharp value of 1/8. The sharp constant and the unrestricted four-copy question remain open.",
+        "file": "endpoint/trace-bound.md"
+      },
+      {
+        "at": "2026-12-28T02:07:55.337Z",
+        "headline": "A zero that the two-term test misses",
+        "text": "An explicit four-copy matrix gives exactly zero, yet no splitting into two rank-one terms passes the earlier sufficient condition, even after optimization. This limits that proof method. The example does not violate the inequality.",
+        "file": "endpoint/shape-limit.md"
+      },
+      {
         "at": "2026-12-28T01:44:47.963Z",
         "headline": "A four-copy test that works even with full local rank",
         "text": "A new sufficient condition checks two rank-one terms separately and guarantees a nonnegative result for every complex combination. An exact example passes even though every nonzero vector on either side has Schmidt rank three across all four one-versus-three splits. The condition does not cover all four-copy tests.",
