@@ -20,6 +20,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T02:19:00.982Z",
+        "headline": "A counterexample must stay a positive distance away",
+        "text": "For a negative four-copy test at \u03b1 = \u22121/2, both the range and co-range must stay a uniform positive distance from two families of planes. One family contains a vector that factors across a one-versus-three split. The other uses at most two local dimensions at some site. The proof gives no numerical distance and leaves the general case open.",
+        "file": "endpoint/spin-neighborhood.md"
+      },
+      {
         "at": "2026-12-28T02:07:55.388Z",
         "headline": "A stronger lower bound for three copies",
         "text": "For three qutrit copies at α = −1/2, every test of rank at most two has value at least 2/17 times the squared difference between the two singular values. This improves the earlier coefficient of 1/13,000 to about 94.1% of the proposed sharp value of 1/8. The sharp constant and the unrestricted four-copy question remain open.",
