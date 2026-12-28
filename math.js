@@ -236,6 +236,12 @@ const MATH = [
     "pdf": "papers/neural-collapse.pdf",
     "updates": [
       {
+        "at": "2026-12-28T05:21:21.227Z",
+        "headline": "Predicting which feature survives from the starting weights",
+        "text": "A numerical threshold combined with the starting weights predicted whether one hidden unit survived in all 384 controlled AdamW runs. The simpler rule matched 178. The experiment reused 64 seeds across six settings.",
+        "file": "initial-weights/README.md"
+      },
+      {
         "at": "2026-12-28T03:52:47.469Z",
         "headline": "Regular gate visits after training errors disappear",
         "text": "In 12 deliberately initialized AdamW runs, a gate reopened every 2,606 to 4,364 updates, with a fixed interval in each run. It stayed closed in the other 12 AdamW runs and all 24 momentum SGD runs during the same observation window.",
