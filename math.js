@@ -4,13 +4,15 @@ const MATH = [
     "title": "Can Four Copies Unlock Qutrit Entanglement?",
     "folder": "npt-bound-entanglement",
     "field": "Quantum information",
-    "formula": "α ≥ −0.497912484228",
+    "formula": "α ≥ −0.4999939",
     "question": "At α = −1/2, can four copies of a qutrit Werner state yield usable entanglement, or is every allowed distillation test nonnegative?",
     "history": "Exact certificates settle the qutrit threshold for one, two and three copies. Tomar’s published four-copy certificate reaches α = −0.4979. Faisal’s independent existence result concerns a different question from this specific endpoint.",
     "goal": "Extend the certified four-copy interval and identify classes of support planes that cannot witness distillation at the endpoint.",
     "impact": "Resolving this endpoint would pin down how much having several copies helps convert a noisy quantum resource into usable entanglement. A proof covering every copy count would explain why this particular state remains locked even with arbitrarily many copies.",
     "sources": {
-      "Manuscript": "draft.md",
+      "Four-copy bound": "endpoint/five-replica-bound.md",
+      "Certificate replay": "endpoint/replay-five.md",
+      "Earlier manuscript": "draft.md",
       "Replay instructions": "README.md",
       "Verification notes": "verification.md",
       "Stability near pair products": "neighborhood.md"
@@ -19,6 +21,13 @@ const MATH = [
     "mainPaper": "note.pdf",
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
+      {
+        "at": "2026-12-28T12:46:49.358Z",
+        "milestone": true,
+        "headline": "The four-copy bound reaches \u03b1 = \u22120.4999939",
+        "text": "The remaining gap to \u22121/2 is 0.0000061. The proof covers all rank-two tests on four qutrit copies. A fifth auxiliary replica helps bound the worst possible negative value. The check combines integer identities with explicit rounding-error bounds for double precision.",
+        "file": "endpoint/five-replica-bound.md"
+      },
       {
         "at": "2026-12-28T12:01:49.952Z",
         "headline": "Local projections tighten the four-copy bound",
@@ -304,8 +313,8 @@ const MATH = [
     "result": {
       "status": "partial",
       "title": "Can Four Copies Unlock Qutrit Entanglement?",
-      "summary": "An exact certificate extends the four-copy undistillability interval for qutrit Werner states to α ≥ −0.497912484228. A separate argument covers restricted witness families at the still-open four-copy endpoint.",
-      "verification": "Replayed the projection bounds, the three-certificate combination and the 600 block comparisons, the one-identity bound, both input certificates, the signed positive-semidefinite differences, the rational spectral comparisons, and the pair and singleton checks.",
+      "summary": "The four-copy test is nonnegative for qutrit Werner states with −0.4999939 ≤ α ≤ 1. The endpoint α = −1/2 remains open.",
+      "verification": "The replay checks 16 input files, integer inequalities and matrix bounds under the stated binary64 arithmetic assumptions.",
       "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
       "issued": "2026",
       "at": "2026-12-27T21:17:53.974Z"
