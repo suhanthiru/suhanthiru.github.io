@@ -20,9 +20,15 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T00:42:12.931Z",
+        "headline": "Two thresholds for four-copy tests",
+        "text": "At \u03b1 = \u22121/2, every nonzero test of rank at most two is strictly positive when the smaller singular value is at most 47.3% of the larger one. For stationary points of the normalized test, the bound reaches 54.7%. A negative global minimum would therefore require a ratio above 54.7%. The higher threshold does not apply to arbitrary tests.",
+        "file": "endpoint/euler-ratio.md"
+      },
+      {
         "at": "2026-12-28T00:31:22.331Z",
         "headline": "The four-copy threshold rises to 46.6%",
-        "text": "At \u03b1 = \u22121/2, a nonzero rank-at-most-two test is strictly positive whenever the smaller singular value is at most 46.6% of the larger one. Two exact checks agree on a lower bound of 0.000059 times the larger singular value squared. No restriction on the singular vectors is needed. Larger ratios remain open in general.",
+        "text": "At \u03b1 = \u22121/2, a nonzero rank-at-most-two test is strictly positive whenever the smaller singular value is at most 46.6% of the larger one. Two exact checks agree on a lower bound of 0.000059 times the larger singular value squared. No restriction on the singular vectors is needed. A later result extends the general bound to 47.3%.",
         "file": "endpoint/ratio-maps.md"
       },
       {
