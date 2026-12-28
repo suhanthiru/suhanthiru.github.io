@@ -27,6 +27,12 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T19:43:29.972Z",
+        "headline": "How does the swap test scale with more sites?",
+        "text": "For an antisymmetric pair formed from two orthonormal states on n sites, the draft bounds the chance of exactly one antisymmetric swap outcome below by 2^(2\u2212n), regardless of local dimension. The five-copy application relies on the four-copy draft. The general problem remains open.",
+        "file": "endpoint/replica-monogamy.md"
+      },
+      {
         "at": "2026-12-28T19:26:22.310Z",
         "headline": "Which five-copy cases can the four-copy draft rule out?",
         "text": "If the four-copy proof holds, a five-copy counterexample must stay a positive distance from every case where either side uses only two levels at one site. The argument gives no numerical radius. The unrestricted five-copy case remains open.",
@@ -1088,6 +1094,12 @@ const MATH = [
       "Lean": "Lifting.lean"
     },
     "updates": [
+      {
+        "at": "2026-12-28T19:43:29.836Z",
+        "headline": "Can four people divide up to twelve goods fairly?",
+        "text": "A computer-assisted proof draft covers four people with nonnegative additive values and up to twelve goods. Both checkers passed the final 96 cases. The proof awaits outside review and the unrestricted question remains open.",
+        "file": "twelve-goods/README.md"
+      },
       {
         "at": "2026-12-28T16:09:18.605Z",
         "headline": "Can one split work whichever bundle the fourth person takes?",
