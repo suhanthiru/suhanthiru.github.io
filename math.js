@@ -20,6 +20,18 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
+        "at": "2026-12-28T06:01:22.604Z",
+        "headline": "What a counterexample could look like at large copy counts",
+        "text": "If any finite counterexample exists, every sufficiently large copy count admits one with a real rank-two projector. Every state in its range would look maximally mixed on any subset of up to about 3.66% of the sites. The construction assumes a counterexample to start with.",
+        "file": "endpoint/uniform-flags.md"
+      },
+      {
+        "at": "2026-12-28T06:01:21.604Z",
+        "headline": "Removing an antisymmetric pair",
+        "text": "The four-copy test is nonnegative when one side is antisymmetric across a pair of sites. For a symmetric pair or triple, the draft reduces the problem to matching symmetry on both sides. That smaller problem remains open.",
+        "file": "endpoint/partial-symmetry.md"
+      },
+      {
         "at": "2026-12-28T05:44:09.879Z",
         "milestone": true,
         "headline": "Four copies with one symmetric side",
