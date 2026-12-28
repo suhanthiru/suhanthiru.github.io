@@ -4,12 +4,13 @@ const MATH = [
     "title": "Can Four Copies Unlock Qutrit Entanglement?",
     "folder": "npt-bound-entanglement",
     "field": "Quantum information",
-    "formula": "α ≥ −0.4999939",
+    "formula": "α ≥ −0.4999999",
     "question": "At α = −1/2, can four copies of a qutrit Werner state yield usable entanglement, or is every allowed distillation test nonnegative?",
     "history": "Exact certificates settle the qutrit threshold for one, two and three copies. Tomar’s published four-copy certificate reaches α = −0.4979. Faisal’s independent existence result concerns a different question from this specific endpoint.",
     "goal": "Extend the certified four-copy interval and identify classes of support planes that cannot witness distillation at the endpoint.",
     "impact": "Resolving this endpoint would pin down how much having several copies helps convert a noisy quantum resource into usable entanglement. A proof covering every copy count would explain why this particular state remains locked even with arbitrarily many copies.",
     "sources": {
+      "Improved interval": "endpoint/two-extra-cuts.md",
       "Four-copy bound": "endpoint/five-replica-bound.md",
       "Certificate replay": "endpoint/replay-five.md",
       "Earlier manuscript": "draft.md",
@@ -22,11 +23,11 @@ const MATH = [
     "pdf": "papers/npt-bound-entanglement.pdf",
     "updates": [
       {
-        "at": "2026-12-28T12:46:49.358Z",
+        "at": "2026-12-28T13:05:12.092Z",
         "milestone": true,
-        "headline": "The four-copy bound reaches \u03b1 = \u22120.4999939",
-        "text": "The remaining gap to \u22121/2 is 0.0000061. The proof covers all rank-two tests on four qutrit copies. A fifth auxiliary replica helps bound the worst possible negative value. The check combines integer identities with explicit rounding-error bounds for double precision.",
-        "file": "endpoint/five-replica-bound.md"
+        "headline": "The four-copy bound reaches \u03b1 = \u22120.4999999",
+        "text": "Two additional tests reduce the remaining gap to \u22121/2 by a factor of 61, to 0.0000001. The proof covers all rank-at-most-two tests on four qutrit copies. It uses integer inequalities and explicit rounding-error bounds for double precision. The exact endpoint remains open.",
+        "file": "endpoint/two-extra-cuts.md"
       },
       {
         "at": "2026-12-28T12:01:49.952Z",
@@ -313,8 +314,8 @@ const MATH = [
     "result": {
       "status": "partial",
       "title": "Can Four Copies Unlock Qutrit Entanglement?",
-      "summary": "The four-copy test is nonnegative for qutrit Werner states with −0.4999939 ≤ α ≤ 1. The endpoint α = −1/2 remains open.",
-      "verification": "The replay checks 16 input files, integer inequalities and matrix bounds under the stated binary64 arithmetic assumptions.",
+      "summary": "The four-copy test is nonnegative for qutrit Werner states with −0.4999999 ≤ α ≤ 1. The endpoint α = −1/2 remains open.",
+      "verification": "The replay checks 19 input files, integer inequalities and matrix bounds under the stated binary64 arithmetic assumptions.",
       "paper": "A four-copy bound for qutrit Werner states and a class of witnesses at the endpoint",
       "issued": "2026",
       "at": "2026-12-27T21:17:53.974Z"
