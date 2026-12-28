@@ -443,6 +443,12 @@ const MATH = [
     "pdf": "papers/quantum-penrose.pdf",
     "updates": [
       {
+        "at": "2026-12-28T12:25:15.073Z",
+        "headline": "Which angular modes survive a shrinking shell?",
+        "text": "Under stated assumptions on the geometry, each fixed angular mode loses its angular contribution as the shell shrinks. Modes whose degree grows like the inverse square root of the radius keep a finite contribution. The wave equation alone leaves the entropy undetermined.",
+        "file": "continuum/shell-limit.md"
+      },
+      {
         "at": "2026-12-28T07:52:18.310Z",
         "headline": "How long does it take to cross the scalar benchmark?",
         "text": "In a fixed Schwarzschild model, the optimized scalar rate lies between 0.00764334 and 0.00855868. Two units of logarithmic time fall short of the stationary benchmark of 1/45, while three exceed it. The comparison still needs a model of how the black hole mass responds.",
