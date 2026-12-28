@@ -2223,6 +2223,12 @@ const MATH = [
     },
     "updates": [
       {
+        "at": "2026-12-28T08:21:20.766Z",
+        "headline": "When keeping a cycle cover costs too much",
+        "text": "On a 999-city example, three walks each meet the four-thirds target. Every walk that retains a spanning collection of disjoint cycles after expansion costs more, even if doubled edges count as cycles. This rules out a construction strategy and leaves the general conjecture open.",
+        "file": "research/no-two-factor.md"
+      },
+      {
         "at": "2026-12-28T06:53:25.274Z",
         "headline": "A two-terminal test for the four-thirds bound",
         "text": "The draft shows how a violation of a local cost inequality would produce a finite counterexample by joining copies of a graph in a loop. Seven examples checked the construction, including two where a cut needed repair. None violated the bound.",
