@@ -28,6 +28,7 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-28T22:09:09.933Z",
+        "majorMilestone": true,
         "headline": "A larger interval for every number of qutrit copies",
         "text": "The revised certificate improves on the original parameter of Faisal by about 0.00000912. The draft reports undistillability through t = 0.34389778 for every copy count. Independent review is pending. The endpoint at 0.5 remains open for arbitrary copy counts.",
         "file": "endpoint/qutrit-gain.md"
@@ -64,6 +65,7 @@ const MATH = [
       },
       {
         "at": "2026-12-28T20:09:02.775Z",
+        "majorMilestone": true,
         "headline": "Can entangling more copies lower the minimum in Conjecture S1?",
         "text": "A proposed proof gives the exact minimum for every copy count and dimension in the conjecture. A state entangled on just one pair attains it. For qutrits this concerns t = 1/3. The general NPT question at t = 1/2 remains open. The proof awaits independent review.",
         "file": "endpoint/sharp-ppt-margin.md"
@@ -82,6 +84,7 @@ const MATH = [
       },
       {
         "at": "2026-12-28T19:13:10.224Z",
+        "majorMilestone": true,
         "headline": "Has the four-copy endpoint been reached?",
         "text": "A computer-assisted proof draft for four qutrit copies at \u03b1 = \u22121/2 passed a fresh replay by the same project. The residual exceeded the initial target but fit a revised bound derived from the exact Euler norm. Outside review is pending. The arbitrary-copy question remains open.",
         "file": "endpoint/four-replay-report.md"
@@ -297,6 +300,7 @@ const MATH = [
       {
         "at": "2026-12-28T05:14:39.944Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "Conjecture QC fails for every copy count from 14 onward",
         "text": "A family of rank-two matrices has positive Werner values tending to zero. Every common plane compression raises the value by more than 1/30 at the chosen scale. Even a fixed multiplicative allowance cannot rescue the conjecture. The Werner endpoint remains open.",
         "file": "endpoint/compression-family.md"
@@ -591,6 +595,7 @@ const MATH = [
       {
         "at": "2026-12-27T22:31:34.465Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "When exact collapse is impossible",
         "text": "For almost all inputs, a bias-free two-layer ReLU network cannot reach exact nonzero feature collapse under the stated fixed-step, decay and convergence assumptions. The proof needs two examples per class for momentum SGD and SGDW and three for AdamW.",
         "file": "dense/01-generic-obstruction.md"
@@ -683,6 +688,7 @@ const MATH = [
       {
         "at": "2026-12-27T21:00:45.511Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "Fixed-mass packet model reproduced",
         "text": "In a finite geometric-optics model, correlating two infalling fields at fixed mean energy increases the gap in the proposed mass bound by their mutual information. The four-dimensional conjecture remains open.",
         "file": "README.md",
@@ -723,6 +729,7 @@ const MATH = [
       {
         "at": "2026-12-18T11:38:09.728Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "A separate preprint reports a proof for every color count",
         "text": "Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer report a proof for every integer from three onward in Hexagon preprint 2612.03219v1. Their argument is separate from the finite counts and large-color estimates developed here.",
         "result": {
@@ -1056,6 +1063,7 @@ const MATH = [
         "at": "2026-12-15T23:57:01.815Z",
         "file": "paper/removable.tex",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "Every short circuit supplies removable edges",
         "text": "The manuscript finds at least two removable edges on each even circuit and three on each odd circuit of length at most 13."
       },
@@ -1138,6 +1146,7 @@ const MATH = [
     "updates": [
       {
         "at": "2026-12-28T19:43:29.836Z",
+        "majorMilestone": true,
         "headline": "Can four people divide up to twelve goods fairly?",
         "text": "A computer-assisted proof draft covers four people with nonnegative additive values and up to twelve goods. Both checkers passed the final 96 cases. The proof awaits outside review and the unrestricted question remains open.",
         "file": "twelve-goods/README.md"
@@ -1566,6 +1575,7 @@ const MATH = [
       {
         "at": "2026-12-16T19:33:19.670Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "The 17-clique bound extends beyond regular colorings",
         "text": "The draft strengthens the earlier threshold of 18. In any coloring on 45 vertices that avoids a monochromatic five, some edge belongs to at most 17 monochromatic four-cliques. The argument no longer requires every vertex to have 22 red neighbors.",
         "file": "glue45/seventeen.tex"
@@ -1901,6 +1911,7 @@ const MATH = [
       {
         "at": "2026-12-16T22:11:24.676Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "A tighter upper bound for tetrahedron density",
         "text": "The new certificate lowers the reported upper bound from 0.557302552175469 to 0.557196563282232. The argument uses second derivatives along directions obtained by averaging over groups of vertices. The conjectured five ninths remains below this bound.",
         "result": {
@@ -2176,6 +2187,7 @@ const MATH = [
       {
         "at": "2026-12-16T19:14:02.379Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "The draft limits any qutrit overcount to less than 3.507%",
         "text": "For a nonproduct state, the new estimate puts the sum of the two measured correlations below 1.03507 times the total quantum mutual information. The conjecture asks whether the factor can be brought all the way down to one.",
         "file": "manuscript/ratio3.tex"
@@ -2362,6 +2374,7 @@ const MATH = [
       {
         "at": "2026-12-16T22:39:42.001Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "The plane bound now covers every type",
         "text": "Two additional calculations handle plane types 411 and 413. In a binary W expansion, every plane through the center now has a reported limit of five occurrences, counting both copies of the center.",
         "result": {
@@ -2576,6 +2589,7 @@ const MATH = [
       {
         "at": "2026-12-28T11:55:02.445Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "The four-thirds bound for weights in thirds on a tree of tight cuts",
         "text": "Suppose the cities are leaves of a tree whose internal nodes each have three branches. If every tree cut has total link weight two and every link weight is a multiple of one third, the construction gives 648 walks averaging exactly four thirds of the fractional cost. Shortcutting the cheapest gives a tour within the bound. The general conjecture remains open.",
         "file": "research/third-weights.md"
@@ -2793,6 +2807,7 @@ const MATH = [
         "at": "2026-12-16T14:25:01.406Z",
         "file": "barrier/proof.tex",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "A limit to what three-point tests can prove",
         "text": "The three-point relaxation studied in the note permits a value of 44.7 at every degree. Increasing the degree alone cannot give an upper bound of 43."
       },
@@ -2993,6 +3008,7 @@ const MATH = [
       {
         "at": "2026-12-17T01:03:54.971Z",
         "milestone": true,
+        "majorMilestone": true,
         "headline": "The reverse search raises the size threshold",
         "text": "The two catalogue checks put a lower bound of 40 vertices on the central snark. Adding the reverse search through torus triangulations raises that bound to 42, or 60 vertices after gluing.",
         "result": {

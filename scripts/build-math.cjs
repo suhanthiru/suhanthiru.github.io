@@ -87,7 +87,8 @@ function resultList() {
     root.append(section);
   }
   const record=el("ol",{class:"record"});
-  const events=MATH.flatMap(p=>p.updates.filter(u=>u.headline||u.result).map(u=>({u,p}))).sort((a,b)=>b.u.at.localeCompare(a.u.at));
+  // Only explicitly selected breakthroughs and published papers belong in the global chronology.
+  const events=MATH.flatMap(p=>p.updates.filter(u=>u.publication || (u.majorMilestone === true && (u.headline || u.result))).map(u=>({u,p}))).sort((a,b)=>b.u.at.localeCompare(a.u.at));
   for (const {p,u} of events) record.append(el("li",{},el("time",{class:"meta",datetime:u.at,text:shortDate(u.at)}),
     el("div",{},el("a",{href:pathFor(p)+"#event-"+Date.parse(u.at),text:u.headline||u.result.title}),el("div",{class:"meta",text:p.title}))));
   root.append(el("section",{id:"record"},el("h2",{text:"Milestones by date"}),record));
