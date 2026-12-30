@@ -496,6 +496,12 @@ const MATH = [
   },
   {
     "slug": "neural-collapse",
+    "resources": [
+      {
+        "file": "dense/orientation.pdf",
+        "pdf": "papers/neural-collapse-5682e771aed7.pdf"
+      }
+    ],
     "title": "When Do Neural Features Collapse?",
     "folder": "neural-collapse",
     "field": "Machine learning",
